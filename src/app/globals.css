@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  /* Pure OKLCH Monochrome Architectural Scale (inspired by Cà Kể / Sey / April) */
+  --neutral-0: oklch(100% 0 0);
+  --neutral-1: oklch(99% 0 0);
+  --neutral-2: oklch(97.6% 0 0);
+  --neutral-3: oklch(95.4% 0 0);
+  --neutral-4: oklch(91.5% 0 0);
+  --neutral-5: oklch(84% 0 0);
+  --neutral-6: oklch(70% 0 0);
+  --neutral-7: oklch(56% 0 0);
+  --neutral-8: oklch(44% 0 0);
+  --neutral-9: oklch(30% 0 0);
+  --neutral-10: oklch(20% 0 0);
+  --neutral-11: oklch(14% 0 0);
+
+  --bg: var(--neutral-0);
+  --surface: var(--neutral-2);
+  --surface-subtle: var(--neutral-1);
+  --ink: var(--neutral-11);
+  --ink-2: var(--neutral-8);
+  --ink-3: var(--neutral-7);
+  --line: oklch(92% 0 0);
+  --line-strong: oklch(82% 0 0);
+
+  /* Single Disciplined Brand Signature: 6 Thọ Highland Leaf Green (from official emblem) */
+  --brand: #1f5210;
+  --brand-hover: #163d0b;
+  --brand-soft: #edf4ea;
+  --brand-muted: #2f6b1e;
+}
+
+@theme inline {
+  --font-sans: var(--font-be-vietnam), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-ibm-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* Crisp Editorial Typography Rules */
+.display-hero {
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.display-section {
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.eyebrow-mono {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--line);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--line);
+}
+
+.hairline-box {
+  border: 1px solid var(--line);
+}
+
+/* Mechanical Rolling Odometer Digits */
+.odo-digit-window {
+  display: inline-flex;
+  overflow: hidden;
+  height: 1.08em;
+  line-height: 1.08em;
+  vertical-align: bottom;
+}
+
+.odo-digit-reel {
+  display: flex;
+  flex-direction: column;
+  transition: transform 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.odo-digit-reel > span {
+  height: 1.08em;
+  line-height: 1.08em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Subtle architectural image hover */
+.photo-frame {
+  overflow: hidden;
+  background-color: var(--surface);
+}
+
+.photo-frame img {
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-frame:hover img {
+  transform: scale(1.03);
+}
+
+/* Hide scrollbars on clean horizontal tab strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,411 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+import { ArrowUpRight, Check, Copy, MapPin, Phone, Mail } from "lucide-react";
+import type { Lang } from "@/data/brand";
+import { BRAND_LINKS, COMPANY_META } from "@/data/brand";
+
+interface PartnerSectionProps {
+  lang: Lang;
+}
+
+const TOPICS = [
+  { id: "cafe", vi: "Nguồn hạt cho quán", en: "Cafe Wholesale" },
+  { id: "microlot", vi: "Nhân xanh / Lô đặc sản", en: "Green / Micro-lots" },
+  { id: "blend", vi: "Blend riêng theo gu", en: "Custom Blend" },
+  { id: "coldbrew", vi: "Cold Brew & Phin giấy", en: "Cold Brew & Drip Bags" },
+  { id: "farmvisit", vi: "Ghé thăm Farm Di Linh", en: "Di Linh Farm Visit" },
+];
+
+const AFTER_STEPS = [
+  {
+    num: "01",
+    title: { vi: "6 Thọ liên hệ trao đổi", en: "Direct consultation" },
+    desc: {
+      vi: "Trao đổi trực tiếp về gu uống, máy pha, sản lượng hoặc nhu cầu thử lô chế biến.",
+      en: "We align on your taste target, equipment, monthly volume, or green-lot specs.",
+    },
+  },
+  {
+    num: "02",
+    title: { vi: "Rang mới & gửi mẫu thử", en: "Fresh sample roast & dispatch" },
+    desc: {
+      vi: "Rang mới trong ngày và gửi mẫu thử 25g–500g để bạn trực tiếp nếm thử trước khi chốt.",
+      en: "Roasted fresh on order day and dispatched (25g–500g) for hands-on cupping.",
+    },
+  },
+  {
+    num: "03",
+    title: { vi: "Báo giá minh bạch theo vụ", en: "Transparent seasonal pricing" },
+    desc: {
+      vi: "Chốt giá sỉ theo sản lượng, lịch rang giao định kỳ và xuất hóa đơn Công ty TNHH 6 Thọ Coffee.",
+      en: "Volume-based pricing, recurring roast schedule, and formal VAT invoicing.",
+    },
+  },
+];
+
+export default function PartnerSection({ lang }: PartnerSectionProps) {
+  const [selectedTopics, setSelectedTopics] = useState<string[]>(["cafe"]);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [org, setOrg] = useState("");
+  const [volume, setVolume] = useState("");
+  const [note, setNote] = useState("");
+  const [submittedText, setSubmittedText] = useState<string | null>(null);
+  const [copied, setCopied] = useState(false);
+
+  const toggleTopic = (id: string) => {
+    setSelectedTopics((prev) =>
+      prev.includes(id)
+        ? prev.length > 1
+          ? prev.filter((t) => t !== id)
+          : prev
+        : [...prev, id]
+    );
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const topicLabels = TOPICS.filter((t) => selectedTopics.includes(t.id))
+      .map((t) => t[lang])
+      .join(", ");
+
+    const summary =
+      lang === "vi"
+        ? `YÊU CẦU HỢP TÁC / MẪU THỬ — 6 THỌ COFFEE\n• Nhu cầu: ${topicLabels}\n• Họ tên: ${name || "(chưa điền)"}\n• SĐT / Zalo: ${phone || "(chưa điền)"}\n• Quán / Đơn vị: ${org || "Cá nhân"}\n• Sản lượng dự kiến: ${volume || "Trao đổi thêm"}\n• Ghi chú: ${note || "Không có"}`
+        : `PARTNERSHIP / SAMPLE REQUEST — 6 THO COFFEE\n• Interests: ${topicLabels}\n• Name: ${name || "(blank)"}\n• Phone / Zalo: ${phone || "(blank)"}\n• Cafe / Company: ${org || "Individual"}\n• Est. monthly volume: ${volume || "To discuss"}\n• Notes: ${note || "None"}`;
+
+    setSubmittedText(summary);
+  };
+
+  const copySummary = async () => {
+    if (!submittedText) return;
+    try {
+      await navigator.clipboard.writeText(submittedText);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <section id="hop-tac" className="border-b border-[var(--line)] bg-white">
+      <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 sm:py-28">
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
+          {/* Left Column: Direct Contacts + 3-Step Process + Farm Address (Cà Kể structure) */}
+          <div className="flex flex-col justify-between lg:col-span-5">
+            <div>
+              <p className="eyebrow-mono">
+                {lang === "vi"
+                  ? "07 · Hợp tác & Ghé thăm nông trại"
+                  : "07 · Partnership & Farm Visit"}
+              </p>
+              <h2 className="display-section mt-3 text-[clamp(2rem,3.8vw,3.1rem)] font-medium text-[var(--ink)]">
+                {lang === "vi"
+                  ? "Hợp tác cùng 6 Thọ Coffee."
+                  : "Work directly with 6 Tho Coffee."}
+              </h2>
+              <p className="mt-4 text-[15px] leading-[1.7] text-[var(--ink-2)]">
+                {lang === "vi"
+                  ? "Cần nguồn hạt rang mộc ổn định cho quán, tìm lô sơ chế Di Linh theo vụ, hay muốn ghé thăm mảnh vườn 9 ha vào mùa hái chín — hãy để lại thông tin hoặc nhắn trực tiếp qua Zalo."
+                  : "Whether sourcing consistent roast-to-order coffee for your cafe, cupping seasonal Di Linh micro-lots, or planning a farm visit — send a brief or reach us directly."}
+              </p>
+
+              {/* Direct Quick Buttons */}
+              <div className="mt-7 flex flex-wrap gap-2.5">
+                <a
+                  href={BRAND_LINKS.hotlineTel}
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--ink)] px-5 text-[13px] font-medium text-white transition-colors hover:bg-[var(--brand)]"
+                >
+                  <Phone className="h-3.5 w-3.5" />
+                  <span>
+                    {lang === "vi" ? "Gọi" : "Call"} {BRAND_LINKS.hotlineDisplay}
+                  </span>
+                </a>
+                <a
+                  href={BRAND_LINKS.zaloUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--line)] px-5 text-[13px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
+                >
+                  <span>Zalo {BRAND_LINKS.zaloDisplay}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+
+              {/* 3-Step "Sau khi bạn gửi" */}
+              <div className="mt-10 border-t border-[var(--line)] pt-7">
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-3)]">
+                  {lang === "vi" ? "Sau khi bạn gửi yêu cầu" : "What happens next"}
+                </h3>
+                <ol className="mt-5 space-y-5">
+                  {AFTER_STEPS.map((s) => (
+                    <li key={s.num} className="flex items-start gap-4">
+                      <span className="font-mono text-[12px] font-semibold text-[var(--brand)] pt-0.5">
+                        {s.num}
+                      </span>
+                      <div>
+                        <p className="text-[14.5px] font-semibold text-[var(--ink)]">
+                          {s.title[lang]}
+                        </p>
+                        <p className="mt-0.5 text-[13px] leading-[1.6] text-[var(--ink-2)]">
+                          {s.desc[lang]}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+
+            {/* Farm & Mill Address Card */}
+            <div className="mt-10 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] p-5">
+              <div className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand)]" />
+                <div className="text-[13.5px]">
+                  <p className="font-semibold text-[var(--ink)]">
+                    {lang === "vi"
+                      ? "Nông trại & Xưởng rang 6 Thọ Coffee"
+                      : "6 Tho Coffee Farm & Roastery"}
+                  </p>
+                  <p className="mt-1 text-[var(--ink-2)]">
+                    {COMPANY_META.addressCurrent[lang]}
+                  </p>
+                  <p className="mt-0.5 text-[12px] text-[var(--ink-3)]">
+                    {COMPANY_META.addressNote[lang]}
+                  </p>
+                  <div className="mt-3 flex flex-wrap items-center gap-4 font-mono text-[11.5px]">
+                    <a
+                      href={BRAND_LINKS.mapsQuery}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[var(--brand)] underline decoration-[var(--brand)]/35 underline-offset-4 hover:text-[var(--ink)]"
+                    >
+                      {lang === "vi" ? "Mở chỉ đường Maps" : "Open Google Maps"}
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                    <a
+                      href={`mailto:${BRAND_LINKS.email}`}
+                      className="inline-flex items-center gap-1 text-[var(--ink-2)] hover:text-[var(--ink)]"
+                    >
+                      <Mail className="h-3.5 w-3.5" />
+                      {BRAND_LINKS.email}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Interactive Minimal Form */}
+          <div className="rounded-[4px] border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-9 lg:col-span-7">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div>
+                <label className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-3)]">
+                  {lang === "vi"
+                    ? "Bạn cần trao đổi về điều gì? (chọn một hoặc nhiều)"
+                    : "What are you looking for? (select one or more)"}
+                </label>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {TOPICS.map((topic) => {
+                    const active = selectedTopics.includes(topic.id);
+                    return (
+                      <button
+                        key={topic.id}
+                        type="button"
+                        onClick={() => toggleTopic(topic.id)}
+                        className={`cursor-pointer rounded-full px-3.5 py-2 text-[12.5px] font-medium transition-colors ${
+                          active
+                            ? "bg-[var(--ink)] text-white"
+                            : "border border-[var(--line)] bg-white text-[var(--ink-2)] hover:border-[var(--ink)]"
+                        }`}
+                      >
+                        {topic[lang]}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="partner-name"
+                    className="block text-[12.5px] font-medium text-[var(--ink)]"
+                  >
+                    {lang === "vi" ? "Họ và tên *" : "Full name *"}
+                  </label>
+                  <input
+                    id="partner-name"
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder={lang === "vi" ? "Nguyễn Văn A" : "Your name"}
+                    className="mt-1.5 h-11 w-full rounded-[4px] border border-[var(--line)] bg-white px-3.5 text-[14px] text-[var(--ink)] outline-none transition-colors focus:border-[var(--ink)]"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="partner-phone"
+                    className="block text-[12.5px] font-medium text-[var(--ink)]"
+                  >
+                    {lang === "vi" ? "Số điện thoại hoặc Zalo *" : "Phone or Zalo *"}
+                  </label>
+                  <input
+                    id="partner-phone"
+                    type="tel"
+                    required
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="09xx xxx xxx"
+                    className="mt-1.5 h-11 w-full rounded-[4px] border border-[var(--line)] bg-white px-3.5 text-[14px] text-[var(--ink)] outline-none transition-colors focus:border-[var(--ink)]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="partner-org"
+                    className="block text-[12.5px] font-medium text-[var(--ink)]"
+                  >
+                    {lang === "vi" ? "Tên quán / Doanh nghiệp" : "Cafe / Company"}
+                  </label>
+                  <input
+                    id="partner-org"
+                    type="text"
+                    value={org}
+                    onChange={(e) => setOrg(e.target.value)}
+                    placeholder={
+                      lang === "vi" ? "Tùy chọn (nếu đại diện quán)" : "Optional"
+                    }
+                    className="mt-1.5 h-11 w-full rounded-[4px] border border-[var(--line)] bg-white px-3.5 text-[14px] text-[var(--ink)] outline-none transition-colors focus:border-[var(--ink)]"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="partner-vol"
+                    className="block text-[12.5px] font-medium text-[var(--ink)]"
+                  >
+                    {lang === "vi" ? "Nhu cầu dự kiến / tháng" : "Est. monthly volume"}
+                  </label>
+                  <select
+                    id="partner-vol"
+                    value={volume}
+                    onChange={(e) => setVolume(e.target.value)}
+                    className="mt-1.5 h-11 w-full rounded-[4px] border border-[var(--line)] bg-white px-3.5 text-[14px] text-[var(--ink)] outline-none transition-colors focus:border-[var(--ink)]"
+                  >
+                    <option value="">
+                      {lang === "vi" ? "Chọn ước lượng…" : "Select estimate…"}
+                    </option>
+                    <option value="Mẫu thử 200g–1kg">
+                      {lang === "vi" ? "Mẫu thử (200g – 1kg)" : "Sample (200g – 1kg)"}
+                    </option>
+                    <option value="10 – 30 kg / tháng">10 – 30 kg / month</option>
+                    <option value="30 – 100 kg / tháng">30 – 100 kg / month</option>
+                    <option value="Trên 100 kg / Theo vụ">
+                      {lang === "vi" ? "Trên 100 kg / Đặt theo vụ" : "100 kg+ / Harvest lot"}
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="partner-note"
+                  className="block text-[12.5px] font-medium text-[var(--ink)]"
+                >
+                  {lang === "vi"
+                    ? "Ghi chú thêm (gu uống, loại máy pha, thời gian dự kiến ghé farm…)"
+                    : "Additional notes (taste target, espresso machine, visit dates…)"}
+                </label>
+                <textarea
+                  id="partner-note"
+                  rows={3}
+                  value={note}
+                  onChange={(e) => setNote(e.target.value)}
+                  className="mt-1.5 w-full rounded-[4px] border border-[var(--line)] bg-white p-3.5 text-[14px] text-[var(--ink)] outline-none transition-colors focus:border-[var(--ink)]"
+                />
+              </div>
+
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <p className="text-[12px] text-[var(--ink-3)]">
+                  {lang === "vi"
+                    ? "Thông tin được chuyển thẳng qua Email/Zalo của 6 Thọ Coffee — không lưu trung gian."
+                    : "Sent directly to 6 Tho Coffee via Email or Zalo — zero third-party spam."}
+                </p>
+                <button
+                  type="submit"
+                  className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--ink)] px-7 text-[13.5px] font-medium text-white transition-colors hover:bg-[var(--brand)]"
+                >
+                  {lang === "vi" ? "Tạo phiếu yêu cầu" : "Prepare request"}
+                </button>
+              </div>
+            </form>
+
+            {/* Instant Working Handoff Panel (Email + Zalo + Copy) */}
+            {submittedText && (
+              <div className="mt-6 rounded-[4px] border border-[var(--brand)]/35 bg-white p-5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--brand)]">
+                    {lang === "vi"
+                      ? "✓ Phiếu yêu cầu đã sẵn sàng gửi"
+                      : "✓ Request brief ready to send"}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={copySummary}
+                    className="inline-flex cursor-pointer items-center gap-1 font-mono text-[11px] text-[var(--ink-2)] hover:text-[var(--ink)]"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-[var(--brand)]" />
+                        {lang === "vi" ? "Đã chép" : "Copied"}
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        {lang === "vi" ? "Chép nội dung" : "Copy text"}
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <pre className="mt-3 whitespace-pre-wrap rounded-[3px] bg-[var(--surface)] p-3 font-mono text-[11.5px] leading-[1.6] text-[var(--ink-2)]">
+                  {submittedText}
+                </pre>
+
+                <div className="mt-4 flex flex-wrap gap-2.5">
+                  <a
+                    href={`mailto:${BRAND_LINKS.email}?subject=${encodeURIComponent(
+                      "Yêu cầu hợp tác / Mẫu thử — 6 Thọ Coffee"
+                    )}&body=${encodeURIComponent(submittedText)}`}
+                    className="inline-flex h-10 items-center justify-center rounded-full bg-[var(--brand)] px-5 text-[12.5px] font-medium text-white transition-colors hover:bg-[var(--brand-hover)]"
+                  >
+                    {lang === "vi"
+                      ? `Gửi Email tới ${BRAND_LINKS.email}`
+                      : `Send Email to ${BRAND_LINKS.email}`}
+                  </a>
+                  <a
+                    href={BRAND_LINKS.zaloUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={copySummary}
+                    className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-[var(--ink)] px-5 text-[12.5px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-white"
+                  >
+                    {lang === "vi"
+                      ? "Mở Zalo 0966 229 704 (tự chép phiếu)"
+                      : "Open Zalo 0966 229 704 (auto-copy)"}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,417 @@
+"use client";
+
+import { useState } from "react";
+import { ArrowUpRight, X, Copy, Check } from "lucide-react";
+import type { Lang, PortfolioLot, ProductCategory } from "@/data/brand";
+import { PORTFOLIO_LOTS, BRAND_LINKS } from "@/data/brand";
+
+interface PortfolioSectionProps {
+  lang: Lang;
+}
+
+const FILTERS: { key: ProductCategory; vi: string; en: string }[] = [
+  { key: "all", vi: "Tất cả", en: "All Lots" },
+  { key: "roasted", vi: "Rang mộc theo Gu", en: "Pure Roasted" },
+  { key: "coldbrew", vi: "Cold Brew túi lọc", en: "Cold Brew Packs" },
+  { key: "special", vi: "Lô đặc sản & Phối riêng", en: "Micro-lots & Custom" },
+];
+
+function MiniMeter({ label, val }: { label: string; val: number }) {
+  return (
+    <div className="flex items-center justify-between gap-3 text-[11.5px]">
+      <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--ink-3)]">
+        {label}
+      </span>
+      <div className="flex items-center gap-1">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <span
+            key={n}
+            className={`h-1.5 w-3.5 ${
+              n <= val ? "bg-[var(--ink)]" : "bg-[var(--line)]"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function PortfolioSection({ lang }: PortfolioSectionProps) {
+  const [filter, setFilter] = useState<ProductCategory>("all");
+  const [selectedLot, setSelectedLot] = useState<PortfolioLot | null>(null);
+
+  // Minimalist Cold Brew Ratio Calculator (upgraded from original 6thocoffee.com guide)
+  const [waterMl, setWaterMl] = useState(1000);
+  const [ratio, setRatio] = useState<12 | 10 | 6>(10);
+  const [copied, setCopied] = useState(false);
+
+  const visibleLots =
+    filter === "all"
+      ? PORTFOLIO_LOTS
+      : PORTFOLIO_LOTS.filter((item) => item.category === filter);
+
+  const coffeeGrams = Math.round(waterMl / ratio);
+  const yieldMl = Math.round((waterMl * 0.85) / 10) * 10;
+  const steepHours = ratio === 12 ? "14–16h" : ratio === 10 ? "16–20h" : "18–24h";
+
+  const handleCopyRecipe = async () => {
+    const text =
+      lang === "vi"
+        ? `COLD BREW 6 THỌ COFFEE (1:${ratio})\n• Cà phê xay thô: ${coffeeGrams}g\n• Nước lọc mát: ${waterMl}ml\n• Ủ ngăn mát: ${steepHours}\n• Thành phẩm: ~${yieldMl}ml`
+        : `6 THO COFFEE COLD BREW (1:${ratio})\n• Coarse ground coffee: ${coffeeGrams}g\n• Cold filtered water: ${waterMl}ml\n• Fridge steep: ${steepHours}\n• Estimated yield: ~${yieldMl}ml`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
+  };
+
+  return (
+    <section
+      id="portfolio"
+      className="border-b border-[var(--line)] bg-[var(--surface)]"
+    >
+      <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 sm:py-28">
+        {/* Heading + Filter Row */}
+        <div className="flex flex-col justify-between gap-6 pb-10 lg:flex-row lg:items-end">
+          <div>
+            <p className="eyebrow-mono">
+              {lang === "vi"
+                ? "06 · Portfolio Cà phê chuẩn Specialty"
+                : "06 · Specialty Coffee Portfolio"}
+            </p>
+            <h2 className="display-section mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium text-[var(--ink)]">
+              {lang === "vi"
+                ? "Hồ sơ từng dòng cà phê của nhà 6 Thọ."
+                : "Every release, transparently profiled."}
+            </h2>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {FILTERS.map((f) => {
+              const active = filter === f.key;
+              return (
+                <button
+                  key={f.key}
+                  type="button"
+                  onClick={() => setFilter(f.key)}
+                  className={`cursor-pointer rounded-full px-4 py-2 text-[12.5px] font-medium transition-colors ${
+                    active
+                      ? "bg-[var(--ink)] text-white"
+                      : "border border-[var(--line)] bg-white text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
+                  }`}
+                >
+                  {f[lang]}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Architectural Portfolio Grid (Zero discount noise, pure Specialty Tasting Cards) */}
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {visibleLots.map((lot) => (
+            <article
+              key={lot.id}
+              onClick={() => setSelectedLot(lot)}
+              className="group flex cursor-pointer flex-col overflow-hidden rounded-[4px] border border-[var(--line)] bg-white transition-colors hover:border-[var(--ink)]"
+            >
+              <div className="photo-frame relative aspect-[4/3] w-full border-b border-[var(--line)]">
+                <img
+                  src={lot.image}
+                  alt={lot.name[lang]}
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute left-3 top-3 flex items-center gap-1.5">
+                  <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[var(--ink)]">
+                    {lot.code}
+                  </span>
+                  {lot.badge && (
+                    <span className="rounded-full bg-[var(--brand)] px-2.5 py-0.5 font-mono text-[10px] font-medium text-white">
+                      {lot.badge[lang]}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="flex flex-1 flex-col justify-between p-5">
+                <div>
+                  <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[var(--ink-3)]">
+                    {lot.process[lang]}
+                  </p>
+                  <h3 className="mt-1.5 text-[17px] font-semibold tracking-[-0.02em] text-[var(--ink)] group-hover:text-[var(--brand)] transition-colors">
+                    {lot.name[lang]}
+                  </h3>
+                  <p className="mt-1 text-[13px] text-[var(--ink-2)]">
+                    {lot.subtitle[lang]}
+                  </p>
+
+                  {/* Flavor Notes */}
+                  <div className="mt-3.5 flex flex-wrap gap-1.5">
+                    {lot.notes.map((n, idx) => (
+                      <span
+                        key={idx}
+                        className="rounded-[3px] border border-[var(--line)] bg-[var(--surface)] px-2 py-0.5 text-[11px] text-[var(--ink-2)]"
+                      >
+                        {n[lang]}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-5 space-y-1.5 border-t border-[var(--line)] pt-4">
+                  <MiniMeter
+                    label={lang === "vi" ? "Đậm đắng" : "Body"}
+                    val={lot.sensory.bitterness}
+                  />
+                  <MiniMeter
+                    label={lang === "vi" ? "Chua thanh" : "Acidity"}
+                    val={lot.sensory.acidity}
+                  />
+                  <div className="flex items-center justify-between pt-2.5 font-mono text-[11px] text-[var(--ink)]">
+                    <span>{lang === "vi" ? "Xem hồ sơ hạt" : "View tasting sheet"}</span>
+                    <span className="transition-transform group-hover:translate-x-0.5">
+                      →
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Minimalist Cold Brew Calculator Utility Strip (Preserves real existing tool in Crisp Nordic style) */}
+        <div className="mt-14 rounded-[4px] border border-[var(--line)] bg-white p-6 sm:p-8">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5">
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[var(--brand)]">
+                {lang === "vi"
+                  ? "Tiện ích pha chế · Cold Brew 6 Thọ"
+                  : "Brew Utility · 6 Tho Cold Brew"}
+              </span>
+              <h3 className="mt-2 text-[21px] font-medium tracking-[-0.025em] text-[var(--ink)]">
+                {lang === "vi"
+                  ? "Tính nhanh công thức ủ lạnh tại nhà"
+                  : "Quick Cold Brew ratio calculator"}
+              </h3>
+              <p className="mt-2 text-[13.5px] leading-[1.6] text-[var(--ink-2)]">
+                {lang === "vi"
+                  ? "Chọn dung tích bình nước và độ đậm mong muốn (1:12 thanh nhẹ · 1:10 chuẩn uống liền · 1:6 cốt đậm pha sữa/trái cây)."
+                  : "Pick your batch volume and strength (1:12 light · 1:10 ready-to-drink · 1:6 concentrate for milk or fruit)."}
+              </p>
+            </div>
+
+            <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+              <div className="space-y-4">
+                <div>
+                  <div className="flex items-center justify-between font-mono text-[11.5px]">
+                    <span className="text-[var(--ink-3)]">
+                      {lang === "vi" ? "Lượng nước lọc" : "Filtered water"}
+                    </span>
+                    <span className="font-semibold text-[var(--ink)]">
+                      {waterMl} ml
+                    </span>
+                  </div>
+                  <input
+                    type="range"
+                    min={300}
+                    max={2000}
+                    step={100}
+                    value={waterMl}
+                    onChange={(e) => setWaterMl(Number(e.target.value))}
+                    className="mt-2 w-full accent-[var(--brand)]"
+                  />
+                </div>
+
+                <div className="flex items-center gap-2">
+                  {([12, 10, 6] as const).map((r) => (
+                    <button
+                      key={r}
+                      type="button"
+                      onClick={() => setRatio(r)}
+                      className={`flex-1 cursor-pointer rounded-[4px] py-2 font-mono text-[12px] font-medium transition-colors ${
+                        ratio === r
+                          ? "bg-[var(--ink)] text-white"
+                          : "border border-[var(--line)] bg-[var(--surface)] text-[var(--ink-2)] hover:border-[var(--ink)]"
+                      }`}
+                    >
+                      1 : {r}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-col justify-between rounded-[4px] border border-[var(--line)] bg-[var(--surface)] p-4">
+                <div className="grid grid-cols-3 gap-2 text-center">
+                  <div>
+                    <div className="font-mono text-[18px] font-semibold text-[var(--ink)]">
+                      {coffeeGrams}g
+                    </div>
+                    <div className="font-mono text-[10px] uppercase text-[var(--ink-3)]">
+                      {lang === "vi" ? "Cà phê thô" : "Coffee"}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="font-mono text-[18px] font-semibold text-[var(--ink)]">
+                      {steepHours}
+                    </div>
+                    <div className="font-mono text-[10px] uppercase text-[var(--ink-3)]">
+                      {lang === "vi" ? "Ủ ngăn mát" : "Steep"}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="font-mono text-[18px] font-semibold text-[var(--brand)]">
+                      ~{yieldMl}ml
+                    </div>
+                    <div className="font-mono text-[10px] uppercase text-[var(--ink-3)]">
+                      {lang === "vi" ? "Thành phẩm" : "Yield"}
+                    </div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyRecipe}
+                  className="mt-3 flex h-9 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[4px] border border-[var(--line)] bg-white font-mono text-[11.5px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-[var(--brand)]" />
+                      {lang === "vi" ? "Đã chép công thức" : "Recipe copied"}
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      {lang === "vi" ? "Sao chép công thức" : "Copy recipe"}
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Slide-over Specialty Tasting Sheet Drawer */}
+      {selectedLot && (
+        <div
+          className="fixed inset-0 z-50 flex justify-end bg-black/55 backdrop-blur-xs"
+          onClick={() => setSelectedLot(null)}
+          role="dialog"
+          aria-modal="true"
+        >
+          <div
+            className="flex h-full w-full max-w-xl flex-col overflow-y-auto bg-white p-6 sm:p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] pb-5">
+              <div>
+                <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em]">
+                  <span className="text-[var(--brand)] font-semibold">
+                    {selectedLot.code}
+                  </span>
+                  <span className="text-[var(--ink-3)]">·</span>
+                  <span className="text-[var(--ink-3)]">
+                    {selectedLot.process[lang]}
+                  </span>
+                </div>
+                <h3 className="mt-1.5 text-[24px] font-semibold tracking-[-0.025em] text-[var(--ink)]">
+                  {selectedLot.name[lang]}
+                </h3>
+                <p className="mt-1 text-[14px] text-[var(--ink-2)]">
+                  {selectedLot.subtitle[lang]}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedLot(null)}
+                className="cursor-pointer rounded-full border border-[var(--line)] p-2 text-[var(--ink)] hover:bg-[var(--surface)]"
+                aria-label="Close"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="mt-5 overflow-hidden rounded-[4px] border border-[var(--line)]">
+              <img
+                src={selectedLot.image}
+                alt={selectedLot.name[lang]}
+                className="aspect-[16/10] w-full object-cover"
+              />
+            </div>
+
+            {/* Technical Spec Table */}
+            <dl className="mt-6 divide-y divide-[var(--line)] border-y border-[var(--line)] text-[13.5px]">
+              {[
+                { k: lang === "vi" ? "Vùng trồng" : "Origin", v: selectedLot.origin[lang] },
+                { k: lang === "vi" ? "Thành phần" : "Composition", v: selectedLot.composition[lang] },
+                { k: lang === "vi" ? "Sơ chế" : "Process", v: selectedLot.process[lang] },
+                { k: lang === "vi" ? "Mức rang" : "Roast", v: selectedLot.roast[lang] },
+                { k: lang === "vi" ? "Quy cách" : "Packaging", v: selectedLot.packSizes[lang] },
+                { k: lang === "vi" ? "Giá tham chiếu" : "Reference Price", v: selectedLot.priceRef[lang] },
+              ].map((row) => (
+                <div key={row.k} className="grid grid-cols-12 gap-3 py-2.5">
+                  <dt className="col-span-4 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-3)]">
+                    {row.k}
+                  </dt>
+                  <dd className="col-span-8 font-medium text-[var(--ink)]">
+                    {row.v}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            {/* Sensory Breakdown */}
+            <div className="mt-5 grid grid-cols-2 gap-3 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] p-4">
+              <MiniMeter
+                label={lang === "vi" ? "Đậm đắng" : "Body"}
+                val={selectedLot.sensory.bitterness}
+              />
+              <MiniMeter
+                label={lang === "vi" ? "Chua thanh" : "Acidity"}
+                val={selectedLot.sensory.acidity}
+              />
+              <MiniMeter
+                label={lang === "vi" ? "Hương thơm" : "Aroma"}
+                val={selectedLot.sensory.aroma}
+              />
+              <MiniMeter label="Caffeine" val={selectedLot.sensory.caffeine} />
+            </div>
+
+            {/* Brew Tip */}
+            <div className="mt-5 rounded-[4px] border-l-2 border-[var(--brand)] bg-[var(--surface)] px-4 py-3.5">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--brand)]">
+                {lang === "vi" ? "Gợi ý chọn gu & pha chế" : "Brewing & selection note"}
+              </p>
+              <p className="mt-1 text-[13.5px] leading-[1.6] text-[var(--ink-2)]">
+                {selectedLot.brewTip[lang]}
+              </p>
+            </div>
+
+            {/* Clean CTAs */}
+            <div className="mt-7 grid gap-2.5 sm:grid-cols-2">
+              <a
+                href={BRAND_LINKS.zaloUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-11 items-center justify-center rounded-full bg-[var(--ink)] px-5 text-[13px] font-medium text-white transition-colors hover:bg-[var(--brand)]"
+              >
+                {lang === "vi" ? "Đặt / Xin mẫu qua Zalo" : "Order / Sample via Zalo"}
+              </a>
+              <a
+                href={BRAND_LINKS.shopee}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-11 items-center justify-center gap-1.5 rounded-full border border-[var(--line)] px-5 text-[13px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
+              >
+                {lang === "vi" ? "Mua lẻ trên Shopee" : "Buy Retail on Shopee"}
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
