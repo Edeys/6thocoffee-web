@@ -1,0 +1,24 @@
+{
+  "name": "6 Thọ Coffee · Nông trại & Xưởng chế biến Di Linh",
+  "short_name": "6 Thọ Coffee",
+  "description": "Công ty TNHH 6 Thọ Coffee — Nông trại 2 thế hệ 9 ha tại triền núi Blah Yằng, Di Linh, Lâm Đồng. OCOP 3 Sao, sơ chế Natural, Honey, Anaerobic & rang Hot Air 5 Không.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f5210",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

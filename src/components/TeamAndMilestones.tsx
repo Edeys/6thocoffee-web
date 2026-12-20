@@ -7,7 +7,7 @@ interface TeamAndMilestonesProps {
 
 export default function TeamAndMilestones({ lang }: TeamAndMilestonesProps) {
   return (
-    <section id="nhan-su" className="border-b border-[var(--line)] bg-white">
+    <section id="nhan-su" className="cv-auto border-b border-[var(--line)] bg-white">
       <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 sm:py-28">
         {/* Heading */}
         <div className="grid gap-6 pb-14 lg:grid-cols-12 lg:items-end">
@@ -38,6 +38,10 @@ export default function TeamAndMilestones({ lang }: TeamAndMilestonesProps) {
                 {member.image ? (
                   <img
                     src={member.image}
+                    width={720}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
                     alt={member.name[lang]}
                     className={`h-full w-full object-cover ${member.objectPosition ?? "object-top"}`}
                   />
@@ -103,6 +107,10 @@ export default function TeamAndMilestones({ lang }: TeamAndMilestonesProps) {
                 <div className="photo-frame aspect-[16/10] w-full">
                   <img
                     src={ev.image}
+                    width={1100}
+                    height={688}
+                    loading="lazy"
+                    decoding="async"
                     alt={ev.caption[lang]}
                     className="h-full w-full object-cover object-top"
                   />

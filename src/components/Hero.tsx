@@ -12,6 +12,9 @@ interface HeroProps {
 const SLIDES = [
   {
     src: "/images/real/hero-drying.webp",
+    srcSet: "/images/real/hero-drying-800.webp 800w, /images/real/hero-drying.webp 1440w",
+    width: 1440,
+    height: 960,
     altVi: "Giàn phơi cà phê thực tế tại nông trại 9 ha 6 Thọ Coffee, Di Linh",
     altEn: "Sun-drying raised beds at 6 Tho Coffee's 9-hectare farm in Di Linh",
     captionVi: "Giàn phơi nắng tự nhiên giữa vườn 9 ha · Triền núi Blah Yằng, Di Linh",
@@ -19,6 +22,9 @@ const SLIDES = [
   },
   {
     src: "/images/real/hero-cherries.webp",
+    srcSet: "/images/real/hero-cherries-800.webp 800w, /images/real/hero-cherries.webp 1600w",
+    width: 1600,
+    height: 1067,
     altVi: "Rổ cà phê chín đỏ tuyển chọn trên nông trại 6 Thọ Coffee, Di Linh",
     altEn: "Basket of hand-selected ripe red cherries at 6 Tho Coffee Farm, Di Linh",
     captionVi: "Thu hái chọn lọc quả chín đỏ >95–98% ngay tại nông trại",
@@ -30,6 +36,11 @@ export default function Hero({ lang }: HeroProps) {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) return;
+
     const id = window.setInterval(() => {
       setActive((prev) => (prev + 1) % SLIDES.length);
     }, 6500);
@@ -42,21 +53,31 @@ export default function Hero({ lang }: HeroProps) {
       className="relative flex min-h-[88svh] max-h-[960px] w-full flex-col justify-end overflow-hidden bg-[#121210] text-white"
     >
       {/* Crossfading Full-Bleed Authentic 6 Thọ Farm Photography */}
-      {SLIDES.map((slide, idx) => (
-        <div
-          key={slide.src}
-          className={`absolute inset-0 transition-opacity duration-[1400ms] ease-out ${
-            idx === active ? "opacity-100" : "opacity-0"
-          }`}
-          aria-hidden={idx !== active}
-        >
-          <img
-            src={slide.src}
-            alt={lang === "vi" ? slide.altVi : slide.altEn}
-            className="h-full w-full object-cover object-center scale-[1.01]"
-          />
-        </div>
-      ))}
+      {SLIDES.map((slide, idx) => {
+        const isFirst = idx === 0;
+        return (
+          <div
+            key={slide.src}
+            className={`absolute inset-0 transition-opacity duration-[1400ms] ease-out ${
+              idx === active ? "opacity-100" : "opacity-0"
+            }`}
+            aria-hidden={idx !== active}
+          >
+            <img
+              src={slide.src}
+              srcSet={slide.srcSet}
+              sizes="100vw"
+              width={slide.width}
+              height={slide.height}
+              fetchPriority={isFirst ? "high" : "low"}
+              loading={isFirst ? "eager" : "lazy"}
+              decoding={isFirst ? "sync" : "async"}
+              alt={lang === "vi" ? slide.altVi : slide.altEn}
+              className="h-full w-full object-cover object-center scale-[1.01]"
+            />
+          </div>
+        );
+      })}
 
       {/* Disciplined Architectural Scrim */}
       <div
@@ -142,8 +163,9 @@ export default function Hero({ lang }: HeroProps) {
                     key={idx}
                     type="button"
                     onClick={() => setActive(idx)}
-                    aria-label={`Slide ${idx + 1}`}
-                    className={`h-0.5 cursor-pointer transition-all ${
+                    aria-label={lang === "vi" ? `Xem ảnh ${idx + 1}` : `View slide ${idx + 1}`}
+                    aria-pressed={idx === active}
+                    className={`h-1 cursor-pointer transition-all ${
                       idx === active ? "w-8 bg-white" : "w-4 bg-white/35 hover:bg-white/60"
                     }`}
                   />
@@ -156,7 +178,7 @@ export default function Hero({ lang }: HeroProps) {
               className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/80 transition-colors hover:text-white"
             >
               <span>{lang === "vi" ? "Cuộn xuống" : "Scroll"}</span>
-              <ArrowDown className="h-3.5 w-3.5" />
+              <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
             </a>
           </div>
         </div>

@@ -44,6 +44,8 @@ const AFTER_STEPS = [
   },
 ];
 
+const PHONE_REGEX = /^[0-9+\s().-]{8,16}$/;
+
 export default function PartnerSection({ lang }: PartnerSectionProps) {
   const [selectedTopics, setSelectedTopics] = useState<string[]>(["cafe"]);
   const [name, setName] = useState("");
@@ -51,8 +53,18 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
   const [org, setOrg] = useState("");
   const [volume, setVolume] = useState("");
   const [note, setNote] = useState("");
+  const [touched, setTouched] = useState<{ name: boolean; phone: boolean }>({
+    name: false,
+    phone: false,
+  });
+  const [submittedOnce, setSubmittedOnce] = useState(false);
   const [submittedText, setSubmittedText] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+
+  const nameInvalid = name.trim().length < 2;
+  const phoneInvalid = !PHONE_REGEX.test(phone.trim());
+  const showNameError = (touched.name || submittedOnce) && nameInvalid;
+  const showPhoneError = (touched.phone || submittedOnce) && phoneInvalid;
 
   const toggleTopic = (id: string) => {
     setSelectedTopics((prev) =>
@@ -64,16 +76,23 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
     );
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setSubmittedOnce(true);
+
+    if (nameInvalid || phoneInvalid) {
+      setSubmittedText(null);
+      return;
+    }
+
     const topicLabels = TOPICS.filter((t) => selectedTopics.includes(t.id))
       .map((t) => t[lang])
       .join(", ");
 
     const summary =
       lang === "vi"
-        ? `YÊU CẦU HỢP TÁC / MẪU THỬ — 6 THỌ COFFEE\n• Nhu cầu: ${topicLabels}\n• Họ tên: ${name || "(chưa điền)"}\n• SĐT / Zalo: ${phone || "(chưa điền)"}\n• Quán / Đơn vị: ${org || "Cá nhân"}\n• Sản lượng dự kiến: ${volume || "Trao đổi thêm"}\n• Ghi chú: ${note || "Không có"}`
-        : `PARTNERSHIP / SAMPLE REQUEST — 6 THO COFFEE\n• Interests: ${topicLabels}\n• Name: ${name || "(blank)"}\n• Phone / Zalo: ${phone || "(blank)"}\n• Cafe / Company: ${org || "Individual"}\n• Est. monthly volume: ${volume || "To discuss"}\n• Notes: ${note || "None"}`;
+        ? `YÊU CẦU HỢP TÁC / MẪU THỬ — 6 THỌ COFFEE\n• Nhu cầu: ${topicLabels}\n• Họ tên: ${name.trim()}\n• SĐT / Zalo: ${phone.trim()}\n• Quán / Đơn vị: ${org.trim() || "Cá nhân"}\n• Sản lượng dự kiến: ${volume || "Trao đổi thêm"}\n• Ghi chú: ${note.trim() || "Không có"}`
+        : `PARTNERSHIP / SAMPLE REQUEST — 6 THO COFFEE\n• Interests: ${topicLabels}\n• Name: ${name.trim()}\n• Phone / Zalo: ${phone.trim()}\n• Cafe / Company: ${org.trim() || "Individual"}\n• Est. monthly volume: ${volume || "To discuss"}\n• Notes: ${note.trim() || "None"}`;
 
     setSubmittedText(summary);
   };
@@ -89,17 +108,27 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
     }
   };
 
+  // WebMCP declarative agentic form metadata (human stays in full control; no toolautosubmit)
+  const webMcpFormAttrs = {
+    toolname: "request_6tho_coffee_sample",
+    tooldescription:
+      "Prepare a direct wholesale inquiry, custom cafe blend consultation, sample roast request, or Di Linh farm visit brief for 6 Tho Coffee Co., Ltd.",
+  } as Record<string, string>;
+
   return (
-    <section id="hop-tac" className="border-b border-[var(--line)] bg-white">
+    <section
+      id="hop-tac"
+      className="cv-auto border-b border-[var(--line)] bg-[var(--surface)]"
+    >
       <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 sm:py-28">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-12">
-          {/* Left Column: Direct Contacts + 3-Step Process + Farm Address (Cà Kể structure) */}
+          {/* Left Column: Direct Contacts + 3-Step Process + Farm Address */}
           <div className="flex flex-col justify-between lg:col-span-5">
             <div>
               <p className="eyebrow-mono">
                 {lang === "vi"
-                  ? "07 · Hợp tác & Ghé thăm nông trại"
-                  : "07 · Partnership & Farm Visit"}
+                  ? "08 · Hợp tác & Ghé thăm nông trại"
+                  : "08 · Partnership & Farm Visit"}
               </p>
               <h2 className="display-section mt-3 text-[clamp(2rem,3.8vw,3.1rem)] font-medium text-[var(--ink)]">
                 {lang === "vi"
@@ -118,7 +147,7 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
                   href={BRAND_LINKS.hotlineTel}
                   className="inline-flex h-11 items-center gap-2 rounded-full bg-[var(--ink)] px-5 text-[13px] font-medium text-white transition-colors hover:bg-[var(--brand)]"
                 >
-                  <Phone className="h-3.5 w-3.5" />
+                  <Phone className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>
                     {lang === "vi" ? "Gọi" : "Call"} {BRAND_LINKS.hotlineDisplay}
                   </span>
@@ -127,10 +156,10 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
                   href={BRAND_LINKS.zaloUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--line)] px-5 text-[13px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
+                  className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--line)] bg-white px-5 text-[13px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
                 >
                   <span>Zalo {BRAND_LINKS.zaloDisplay}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
 
@@ -160,9 +189,9 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
             </div>
 
             {/* Farm & Mill Address Card */}
-            <div className="mt-10 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] p-5">
+            <div className="mt-10 rounded-[4px] border border-[var(--line)] bg-white p-5">
               <div className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand)]" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand)]" aria-hidden="true" />
                 <div className="text-[13.5px]">
                   <p className="font-semibold text-[var(--ink)]">
                     {lang === "vi"
@@ -183,13 +212,13 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
                       className="inline-flex items-center gap-1 text-[var(--brand)] underline decoration-[var(--brand)]/35 underline-offset-4 hover:text-[var(--ink)]"
                     >
                       {lang === "vi" ? "Mở chỉ đường Maps" : "Open Google Maps"}
-                      <ArrowUpRight className="h-3.5 w-3.5" />
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                     <a
                       href={`mailto:${BRAND_LINKS.email}`}
                       className="inline-flex items-center gap-1 text-[var(--ink-2)] hover:text-[var(--ink)]"
                     >
-                      <Mail className="h-3.5 w-3.5" />
+                      <Mail className="h-3.5 w-3.5" aria-hidden="true" />
                       {BRAND_LINKS.email}
                     </a>
                   </div>
@@ -198,35 +227,49 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
             </div>
           </div>
 
-          {/* Right Column: Interactive Minimal Form */}
-          <div className="rounded-[4px] border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-9 lg:col-span-7">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div>
-                <label className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-3)]">
+          {/* Right Column: Interactive Minimal Form (Post-Interaction Validation + WebMCP Ready) */}
+          <div className="rounded-[4px] border border-[var(--line)] bg-white p-6 sm:p-9 lg:col-span-7">
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              className="space-y-6"
+              {...webMcpFormAttrs}
+            >
+              <fieldset>
+                <legend className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-3)]">
                   {lang === "vi"
                     ? "Bạn cần trao đổi về điều gì? (chọn một hoặc nhiều)"
                     : "What are you looking for? (select one or more)"}
-                </label>
+                </legend>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {TOPICS.map((topic) => {
                     const active = selectedTopics.includes(topic.id);
                     return (
-                      <button
+                      <label
                         key={topic.id}
-                        type="button"
-                        onClick={() => toggleTopic(topic.id)}
-                        className={`cursor-pointer rounded-full px-3.5 py-2 text-[12.5px] font-medium transition-colors ${
+                        className={`cursor-pointer rounded-full px-3.5 py-2 text-[12.5px] font-medium transition-colors select-none ${
                           active
                             ? "bg-[var(--ink)] text-white"
-                            : "border border-[var(--line)] bg-white text-[var(--ink-2)] hover:border-[var(--ink)]"
+                            : "border border-[var(--line)] bg-[var(--surface)] text-[var(--ink-2)] hover:border-[var(--ink)]"
                         }`}
                       >
+                        <input
+                          type="checkbox"
+                          name="topics"
+                          value={topic.id}
+                          checked={active}
+                          onChange={() => toggleTopic(topic.id)}
+                          className="sr-only"
+                          {...({
+                            toolparamdescription: `Include topic: ${topic.en}`,
+                          } as Record<string, string>)}
+                        />
                         {topic[lang]}
-                      </button>
+                      </label>
                     );
                   })}
                 </div>
-              </div>
+              </fieldset>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
@@ -238,14 +281,37 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
                   </label>
                   <input
                     id="partner-name"
+                    name="full_name"
                     type="text"
                     required
+                    minLength={2}
+                    autoComplete="name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
+                    onBlur={() => setTouched((t) => ({ ...t, name: true }))}
+                    aria-invalid={showNameError}
+                    aria-describedby={showNameError ? "partner-name-error" : undefined}
                     placeholder={lang === "vi" ? "Nguyễn Văn A" : "Your name"}
-                    className="mt-1.5 h-11 w-full rounded-[4px] border border-[var(--line)] bg-white px-3.5 text-[14px] text-[var(--ink)] outline-none transition-colors focus:border-[var(--ink)]"
+                    className={`field-control mt-1.5 h-11 w-full rounded-[4px] border border-[var(--line)] bg-white px-3.5 text-[14px] text-[var(--ink)] focus:border-[var(--ink)] ${
+                      showNameError ? "user-invalid-fallback" : ""
+                    }`}
+                    {...({
+                      toolparamdescription: "Contact person's full name (required)",
+                    } as Record<string, string>)}
                   />
+                  {showNameError && (
+                    <p
+                      id="partner-name-error"
+                      role="alert"
+                      className="mt-1.5 text-[12px] text-[var(--error)]"
+                    >
+                      {lang === "vi"
+                        ? "Vui lòng nhập họ tên (ít nhất 2 ký tự)."
+                        : "Please enter your name (at least 2 characters)."}
+                    </p>
+                  )}
                 </div>
+
                 <div>
                   <label
                     htmlFor="partner-phone"
@@ -255,13 +321,35 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
                   </label>
                   <input
                     id="partner-phone"
+                    name="phone"
                     type="tel"
                     required
+                    pattern="[0-9+\s().-]{8,16}"
+                    autoComplete="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
+                    onBlur={() => setTouched((t) => ({ ...t, phone: true }))}
+                    aria-invalid={showPhoneError}
+                    aria-describedby={showPhoneError ? "partner-phone-error" : undefined}
                     placeholder="09xx xxx xxx"
-                    className="mt-1.5 h-11 w-full rounded-[4px] border border-[var(--line)] bg-white px-3.5 text-[14px] text-[var(--ink)] outline-none transition-colors focus:border-[var(--ink)]"
+                    className={`field-control mt-1.5 h-11 w-full rounded-[4px] border border-[var(--line)] bg-white px-3.5 text-[14px] text-[var(--ink)] focus:border-[var(--ink)] ${
+                      showPhoneError ? "user-invalid-fallback" : ""
+                    }`}
+                    {...({
+                      toolparamdescription: "Vietnamese phone or Zalo number (8-16 digits, required)",
+                    } as Record<string, string>)}
                   />
+                  {showPhoneError && (
+                    <p
+                      id="partner-phone-error"
+                      role="alert"
+                      className="mt-1.5 text-[12px] text-[var(--error)]"
+                    >
+                      {lang === "vi"
+                        ? "Vui lòng nhập số điện thoại / Zalo hợp lệ (8–16 chữ số)."
+                        : "Please enter a valid phone or Zalo number (8–16 digits)."}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -275,13 +363,18 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
                   </label>
                   <input
                     id="partner-org"
+                    name="organization"
                     type="text"
+                    autoComplete="organization"
                     value={org}
                     onChange={(e) => setOrg(e.target.value)}
                     placeholder={
                       lang === "vi" ? "Tùy chọn (nếu đại diện quán)" : "Optional"
                     }
-                    className="mt-1.5 h-11 w-full rounded-[4px] border border-[var(--line)] bg-white px-3.5 text-[14px] text-[var(--ink)] outline-none transition-colors focus:border-[var(--ink)]"
+                    className="field-control mt-1.5 h-11 w-full rounded-[4px] border border-[var(--line)] bg-white px-3.5 text-[14px] text-[var(--ink)] focus:border-[var(--ink)]"
+                    {...({
+                      toolparamdescription: "Optional cafe, roastery, or company name",
+                    } as Record<string, string>)}
                   />
                 </div>
                 <div>
@@ -293,9 +386,13 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
                   </label>
                   <select
                     id="partner-vol"
+                    name="monthly_volume"
                     value={volume}
                     onChange={(e) => setVolume(e.target.value)}
-                    className="mt-1.5 h-11 w-full rounded-[4px] border border-[var(--line)] bg-white px-3.5 text-[14px] text-[var(--ink)] outline-none transition-colors focus:border-[var(--ink)]"
+                    className="field-control mt-1.5 h-11 w-full rounded-[4px] border border-[var(--line)] bg-white px-3.5 text-[14px] text-[var(--ink)] focus:border-[var(--ink)]"
+                    {...({
+                      toolparamdescription: "Estimated monthly coffee volume tier",
+                    } as Record<string, string>)}
                   >
                     <option value="">
                       {lang === "vi" ? "Chọn ước lượng…" : "Select estimate…"}
@@ -323,10 +420,15 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
                 </label>
                 <textarea
                   id="partner-note"
+                  name="notes"
                   rows={3}
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  className="mt-1.5 w-full rounded-[4px] border border-[var(--line)] bg-white p-3.5 text-[14px] text-[var(--ink)] outline-none transition-colors focus:border-[var(--ink)]"
+                  className="field-control mt-1.5 w-full rounded-[4px] border border-[var(--line)] bg-white p-3.5 text-[14px] text-[var(--ink)] focus:border-[var(--ink)]"
+                  {...({
+                    toolparamdescription:
+                      "Taste preference, brewing equipment, grind size, or requested Di Linh farm visit dates",
+                  } as Record<string, string>)}
                 />
               </div>
 
@@ -347,7 +449,10 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
 
             {/* Instant Working Handoff Panel (Email + Zalo + Copy) */}
             {submittedText && (
-              <div className="mt-6 rounded-[4px] border border-[var(--brand)]/35 bg-white p-5">
+              <div
+                className="mt-6 rounded-[4px] border border-[var(--brand)]/35 bg-[var(--surface-subtle)] p-5"
+                aria-live="polite"
+              >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--brand)]">
                     {lang === "vi"
@@ -361,19 +466,19 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
                   >
                     {copied ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[var(--brand)]" />
+                        <Check className="h-3.5 w-3.5 text-[var(--brand)]" aria-hidden="true" />
                         {lang === "vi" ? "Đã chép" : "Copied"}
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3.5 w-3.5" />
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                         {lang === "vi" ? "Chép nội dung" : "Copy text"}
                       </>
                     )}
                   </button>
                 </div>
 
-                <pre className="mt-3 whitespace-pre-wrap rounded-[3px] bg-[var(--surface)] p-3 font-mono text-[11.5px] leading-[1.6] text-[var(--ink-2)]">
+                <pre className="mt-3 whitespace-pre-wrap rounded-[3px] border border-[var(--line)] bg-white p-3 font-mono text-[11.5px] leading-[1.6] text-[var(--ink-2)]">
                   {submittedText}
                 </pre>
 
@@ -398,7 +503,7 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
                     {lang === "vi"
                       ? "Mở Zalo 0966 229 704 (tự chép phiếu)"
                       : "Open Zalo 0966 229 704 (auto-copy)"}
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>
               </div>

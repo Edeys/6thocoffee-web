@@ -8,7 +8,7 @@ interface FooterProps {
 
 export default function Footer({ lang }: FooterProps) {
   return (
-    <footer className="bg-[#141412] text-white">
+    <footer className="cv-auto bg-[#141412] text-white">
       {/* Quiet Monumental Closing Statement (Cà Kể architectural finale) */}
       <div className="border-b border-white/12">
         <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 sm:py-24">
@@ -49,6 +49,10 @@ export default function Footer({ lang }: FooterProps) {
               <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-white">
                 <img
                   src="/images/logo.png"
+                  width={36}
+                  height={36}
+                  loading="lazy"
+                  decoding="async"
                   alt="Logo 6 Thọ Coffee"
                   className="h-9 w-9 object-contain"
                 />
@@ -92,6 +96,7 @@ export default function Footer({ lang }: FooterProps) {
                 { href: "#nang-luc", vi: "Năng lực & Chứng nhận", en: "Capabilities & Proof" },
                 { href: "#nhan-su", vi: "Đội ngũ & Dấu ấn", en: "People & Milestones" },
                 { href: "#portfolio", vi: "Portfolio cà phê", en: "Coffee Portfolio" },
+                { href: "#kien-thuc", vi: "Cỡ xay & Kiến thức", en: "Grind Guide & FAQ" },
               ].map((link) => (
                 <li key={link.href}>
                   <a

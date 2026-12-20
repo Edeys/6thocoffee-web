@@ -7,7 +7,7 @@ interface ManifestoSectionProps {
 
 export default function ManifestoSection({ lang }: ManifestoSectionProps) {
   return (
-    <section id="cau-chuyen" className="border-b border-[var(--line)] bg-white">
+    <section id="cau-chuyen" className="cv-auto border-b border-[var(--line)] bg-white">
       <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 sm:py-28">
         {/* Top Split Editorial Narrative */}
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
@@ -56,6 +56,10 @@ export default function ManifestoSection({ lang }: ManifestoSectionProps) {
             <div className="photo-frame aspect-[16/10] w-full rounded-[4px]">
               <img
                 src="/images/real/process-display.webp"
+                width={1200}
+                height={800}
+                loading="lazy"
+                decoding="async"
                 alt={
                   lang === "vi"
                     ? "Các dòng túi cà phê rang mộc 6 Thọ Coffee trưng bày tại sự kiện"
@@ -78,6 +82,10 @@ export default function ManifestoSection({ lang }: ManifestoSectionProps) {
             <div className="photo-frame aspect-[16/10] lg:aspect-[11/10] w-full rounded-[4px]">
               <img
                 src="/images/real/process-harvest.webp"
+                width={1100}
+                height={1100}
+                loading="lazy"
+                decoding="async"
                 alt={
                   lang === "vi"
                     ? "Bàn tay người nông dân Di Linh tuyển lựa trái cà phê chín đỏ trên giàn phơi"

@@ -29,7 +29,7 @@ export default function TerroirExplorer({ lang }: TerroirExplorerProps) {
     TERROIR_PROFILES.find((p) => p.id === selectedId) ?? TERROIR_PROFILES[0];
 
   return (
-    <section id="vung-trong" className="border-b border-[var(--line)] bg-white">
+    <section id="vung-trong" className="cv-auto border-b border-[var(--line)] bg-white">
       <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 sm:py-28">
         {/* Header */}
         <div className="grid gap-6 pb-12 lg:grid-cols-12 lg:items-end">
@@ -118,6 +118,10 @@ export default function TerroirExplorer({ lang }: TerroirExplorerProps) {
               <div className="photo-frame aspect-square w-full rounded-[4px] border border-[var(--line)]">
                 <img
                   src={current.image}
+                  width={900}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
                   alt={current.title[lang]}
                   className="h-full w-full object-cover"
                 />

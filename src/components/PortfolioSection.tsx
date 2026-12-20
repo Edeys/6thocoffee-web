@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, X, Copy, Check } from "lucide-react";
 import type { Lang, PortfolioLot, ProductCategory } from "@/data/brand";
 import { PORTFOLIO_LOTS, BRAND_LINKS } from "@/data/brand";
@@ -22,7 +22,7 @@ function MiniMeter({ label, val }: { label: string; val: number }) {
       <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--ink-3)]">
         {label}
       </span>
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1" aria-label={`${label}: ${val}/5`}>
         {[1, 2, 3, 4, 5].map((n) => (
           <span
             key={n}
@@ -39,11 +39,23 @@ function MiniMeter({ label, val }: { label: string; val: number }) {
 export default function PortfolioSection({ lang }: PortfolioSectionProps) {
   const [filter, setFilter] = useState<ProductCategory>("all");
   const [selectedLot, setSelectedLot] = useState<PortfolioLot | null>(null);
+  const drawerRef = useRef<HTMLDialogElement>(null);
+  const pointerDownOnBackdrop = useRef(false);
 
   // Minimalist Cold Brew Ratio Calculator (upgraded from original 6thocoffee.com guide)
   const [waterMl, setWaterMl] = useState(1000);
   const [ratio, setRatio] = useState<12 | 10 | 6>(10);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const drawer = drawerRef.current;
+    if (!drawer) return;
+    if (selectedLot) {
+      if (!drawer.open) drawer.showModal();
+    } else if (drawer.open) {
+      drawer.close();
+    }
+  }, [selectedLot]);
 
   const visibleLots =
     filter === "all"
@@ -71,7 +83,7 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
   return (
     <section
       id="portfolio"
-      className="border-b border-[var(--line)] bg-[var(--surface)]"
+      className="cv-auto border-b border-[var(--line)] bg-[var(--surface)]"
     >
       <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 sm:py-28">
         {/* Heading + Filter Row */}
@@ -89,13 +101,18 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div
+            className="flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label={lang === "vi" ? "Lọc danh mục cà phê" : "Filter coffee portfolio"}
+          >
             {FILTERS.map((f) => {
               const active = filter === f.key;
               return (
                 <button
                   key={f.key}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setFilter(f.key)}
                   className={`cursor-pointer rounded-full px-4 py-2 text-[12.5px] font-medium transition-colors ${
                     active
@@ -115,74 +132,83 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
           {visibleLots.map((lot) => (
             <article
               key={lot.id}
-              onClick={() => setSelectedLot(lot)}
-              className="group flex cursor-pointer flex-col overflow-hidden rounded-[4px] border border-[var(--line)] bg-white transition-colors hover:border-[var(--ink)]"
+              className="group flex flex-col overflow-hidden rounded-[4px] border border-[var(--line)] bg-white transition-colors hover:border-[var(--ink)]"
             >
-              <div className="photo-frame relative aspect-[4/3] w-full border-b border-[var(--line)]">
-                <img
-                  src={lot.image}
-                  alt={lot.name[lang]}
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute left-3 top-3 flex items-center gap-1.5">
-                  <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[var(--ink)]">
-                    {lot.code}
-                  </span>
-                  {lot.badge && (
-                    <span className="rounded-full bg-[var(--brand)] px-2.5 py-0.5 font-mono text-[10px] font-medium text-white">
-                      {lot.badge[lang]}
+              <button
+                type="button"
+                onClick={() => setSelectedLot(lot)}
+                className="flex h-full w-full cursor-pointer flex-col text-left"
+              >
+                <div className="photo-frame relative aspect-[4/3] w-full border-b border-[var(--line)]">
+                  <img
+                    src={lot.image}
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    alt={lot.name[lang]}
+                    className="h-full w-full object-cover"
+                  />
+                  <div className="absolute left-3 top-3 flex items-center gap-1.5">
+                    <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[var(--ink)]">
+                      {lot.code}
                     </span>
-                  )}
-                </div>
-              </div>
-
-              <div className="flex flex-1 flex-col justify-between p-5">
-                <div>
-                  <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[var(--ink-3)]">
-                    {lot.process[lang]}
-                  </p>
-                  <h3 className="mt-1.5 text-[17px] font-semibold tracking-[-0.02em] text-[var(--ink)] group-hover:text-[var(--brand)] transition-colors">
-                    {lot.name[lang]}
-                  </h3>
-                  <p className="mt-1 text-[13px] text-[var(--ink-2)]">
-                    {lot.subtitle[lang]}
-                  </p>
-
-                  {/* Flavor Notes */}
-                  <div className="mt-3.5 flex flex-wrap gap-1.5">
-                    {lot.notes.map((n, idx) => (
-                      <span
-                        key={idx}
-                        className="rounded-[3px] border border-[var(--line)] bg-[var(--surface)] px-2 py-0.5 text-[11px] text-[var(--ink-2)]"
-                      >
-                        {n[lang]}
+                    {lot.badge && (
+                      <span className="rounded-full bg-[var(--brand)] px-2.5 py-0.5 font-mono text-[10px] font-medium text-white">
+                        {lot.badge[lang]}
                       </span>
-                    ))}
+                    )}
                   </div>
                 </div>
 
-                <div className="mt-5 space-y-1.5 border-t border-[var(--line)] pt-4">
-                  <MiniMeter
-                    label={lang === "vi" ? "Đậm đắng" : "Body"}
-                    val={lot.sensory.bitterness}
-                  />
-                  <MiniMeter
-                    label={lang === "vi" ? "Chua thanh" : "Acidity"}
-                    val={lot.sensory.acidity}
-                  />
-                  <div className="flex items-center justify-between pt-2.5 font-mono text-[11px] text-[var(--ink)]">
-                    <span>{lang === "vi" ? "Xem hồ sơ hạt" : "View tasting sheet"}</span>
-                    <span className="transition-transform group-hover:translate-x-0.5">
-                      →
-                    </span>
+                <div className="flex flex-1 flex-col justify-between p-5 w-full">
+                  <div>
+                    <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[var(--ink-3)]">
+                      {lot.process[lang]}
+                    </p>
+                    <h3 className="mt-1.5 text-[17px] font-semibold tracking-[-0.02em] text-[var(--ink)] group-hover:text-[var(--brand)] transition-colors">
+                      {lot.name[lang]}
+                    </h3>
+                    <p className="mt-1 text-[13px] text-[var(--ink-2)]">
+                      {lot.subtitle[lang]}
+                    </p>
+
+                    {/* Flavor Notes */}
+                    <div className="mt-3.5 flex flex-wrap gap-1.5">
+                      {lot.notes.map((n, idx) => (
+                        <span
+                          key={idx}
+                          className="rounded-[3px] border border-[var(--line)] bg-[var(--surface)] px-2 py-0.5 text-[11px] text-[var(--ink-2)]"
+                        >
+                          {n[lang]}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-5 space-y-1.5 border-t border-[var(--line)] pt-4">
+                    <MiniMeter
+                      label={lang === "vi" ? "Đậm đắng" : "Body"}
+                      val={lot.sensory.bitterness}
+                    />
+                    <MiniMeter
+                      label={lang === "vi" ? "Chua thanh" : "Acidity"}
+                      val={lot.sensory.acidity}
+                    />
+                    <div className="flex items-center justify-between pt-2.5 font-mono text-[11px] text-[var(--ink)]">
+                      <span>{lang === "vi" ? "Xem hồ sơ hạt" : "View tasting sheet"}</span>
+                      <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+                        →
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </button>
             </article>
           ))}
         </div>
 
-        {/* Minimalist Cold Brew Calculator Utility Strip (Preserves real existing tool in Crisp Nordic style) */}
+        {/* Minimalist Cold Brew Calculator Utility Strip */}
         <div className="mt-14 rounded-[4px] border border-[var(--line)] bg-white p-6 sm:p-8">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5">
@@ -207,14 +233,15 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
               <div className="space-y-4">
                 <div>
                   <div className="flex items-center justify-between font-mono text-[11.5px]">
-                    <span className="text-[var(--ink-3)]">
+                    <label htmlFor="coldbrew-water-slider" className="text-[var(--ink-3)]">
                       {lang === "vi" ? "Lượng nước lọc" : "Filtered water"}
-                    </span>
+                    </label>
                     <span className="font-semibold text-[var(--ink)]">
                       {waterMl} ml
                     </span>
                   </div>
                   <input
+                    id="coldbrew-water-slider"
                     type="range"
                     min={300}
                     max={2000}
@@ -225,11 +252,16 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
                   />
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div
+                  className="flex items-center gap-2"
+                  role="group"
+                  aria-label={lang === "vi" ? "Chọn tỉ lệ ủ lạnh" : "Select Cold Brew ratio"}
+                >
                   {([12, 10, 6] as const).map((r) => (
                     <button
                       key={r}
                       type="button"
+                      aria-pressed={ratio === r}
                       onClick={() => setRatio(r)}
                       className={`flex-1 cursor-pointer rounded-[4px] py-2 font-mono text-[12px] font-medium transition-colors ${
                         ratio === r
@@ -244,7 +276,7 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
               </div>
 
               <div className="flex flex-col justify-between rounded-[4px] border border-[var(--line)] bg-[var(--surface)] p-4">
-                <div className="grid grid-cols-3 gap-2 text-center">
+                <div className="grid grid-cols-3 gap-2 text-center" aria-live="polite">
                   <div>
                     <div className="font-mono text-[18px] font-semibold text-[var(--ink)]">
                       {coffeeGrams}g
@@ -277,12 +309,12 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
                 >
                   {copied ? (
                     <>
-                      <Check className="h-3.5 w-3.5 text-[var(--brand)]" />
+                      <Check className="h-3.5 w-3.5 text-[var(--brand)]" aria-hidden="true" />
                       {lang === "vi" ? "Đã chép công thức" : "Recipe copied"}
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3.5 w-3.5" />
+                      <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                       {lang === "vi" ? "Sao chép công thức" : "Copy recipe"}
                     </>
                   )}
@@ -293,18 +325,25 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
         </div>
       </div>
 
-      {/* Slide-over Specialty Tasting Sheet Drawer */}
-      {selectedLot && (
-        <div
-          className="fixed inset-0 z-50 flex justify-end bg-black/55 backdrop-blur-xs"
-          onClick={() => setSelectedLot(null)}
-          role="dialog"
-          aria-modal="true"
-        >
-          <div
-            className="flex h-full w-full max-w-xl flex-col overflow-y-auto bg-white p-6 sm:p-8"
-            onClick={(e) => e.stopPropagation()}
-          >
+      {/* Native <dialog> Slide-Over Specialty Tasting Sheet Drawer */}
+      <dialog
+        ref={drawerRef}
+        className="native-drawer"
+        aria-labelledby="lot-drawer-title"
+        onClose={() => setSelectedLot(null)}
+        onPointerDown={(e) => {
+          pointerDownOnBackdrop.current = e.target === drawerRef.current;
+        }}
+        onClick={(e) => {
+          if (e.target === drawerRef.current && pointerDownOnBackdrop.current) {
+            drawerRef.current?.close();
+          }
+          pointerDownOnBackdrop.current = false;
+        }}
+        {...({ closedby: "any" } as Record<string, string>)}
+      >
+        {selectedLot && (
+          <div className="flex h-full flex-col overflow-y-auto bg-white p-6 sm:p-8">
             <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] pb-5">
               <div>
                 <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em]">
@@ -316,26 +355,33 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
                     {selectedLot.process[lang]}
                   </span>
                 </div>
-                <h3 className="mt-1.5 text-[24px] font-semibold tracking-[-0.025em] text-[var(--ink)]">
+                <h3
+                  id="lot-drawer-title"
+                  className="mt-1.5 text-[24px] font-semibold tracking-[-0.025em] text-[var(--ink)]"
+                >
                   {selectedLot.name[lang]}
                 </h3>
                 <p className="mt-1 text-[14px] text-[var(--ink-2)]">
                   {selectedLot.subtitle[lang]}
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={() => setSelectedLot(null)}
-                className="cursor-pointer rounded-full border border-[var(--line)] p-2 text-[var(--ink)] hover:bg-[var(--surface)]"
-                aria-label="Close"
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <form method="dialog">
+                <button
+                  type="submit"
+                  className="cursor-pointer rounded-full border border-[var(--line)] p-2 text-[var(--ink)] hover:bg-[var(--surface)]"
+                  aria-label={lang === "vi" ? "Đóng hồ sơ hạt" : "Close tasting sheet"}
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </form>
             </div>
 
             <div className="mt-5 overflow-hidden rounded-[4px] border border-[var(--line)]">
               <img
                 src={selectedLot.image}
+                width={900}
+                height={560}
+                decoding="async"
                 alt={selectedLot.name[lang]}
                 className="aspect-[16/10] w-full object-cover"
               />
@@ -406,12 +452,12 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
                 className="flex h-11 items-center justify-center gap-1.5 rounded-full border border-[var(--line)] px-5 text-[13px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
               >
                 {lang === "vi" ? "Mua lẻ trên Shopee" : "Buy Retail on Shopee"}
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </dialog>
     </section>
   );
 }

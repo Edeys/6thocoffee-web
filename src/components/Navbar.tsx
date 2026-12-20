@@ -17,6 +17,7 @@ const NAV_ITEMS = [
   { href: "#nang-luc", vi: "Năng lực", en: "Capabilities" },
   { href: "#nhan-su", vi: "Đội ngũ", en: "People" },
   { href: "#portfolio", vi: "Portfolio", en: "Portfolio" },
+  { href: "#kien-thuc", vi: "Kiến thức", en: "Guide" },
 ];
 
 export default function Navbar({ lang, onLangChange }: NavbarProps) {
@@ -55,6 +56,9 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
             <img
               src="/images/logo.png"
               alt="Logo 6 Thọ Coffee"
+              width={32}
+              height={32}
+              decoding="async"
               className="h-8 w-8 object-contain"
             />
           </span>
@@ -73,7 +77,7 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-7">
+        <nav aria-label={lang === "vi" ? "Điều hướng chính" : "Primary navigation"} className="hidden lg:flex items-center gap-6">
           {NAV_ITEMS.map((item) => (
             <a
               key={item.href}
@@ -163,9 +167,10 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
             className="cursor-pointer p-2"
-            aria-label="Toggle menu"
+            aria-label={lang === "vi" ? "Mở hoặc đóng menu" : "Toggle navigation menu"}
+            aria-expanded={menuOpen}
           >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {menuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -173,7 +178,7 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
       {/* Mobile Drawer */}
       {menuOpen && (
         <div className="border-t border-[var(--line)] bg-white px-5 py-6 text-[var(--ink)] md:hidden">
-          <nav className="flex flex-col divide-y divide-[var(--line)]">
+          <nav aria-label={lang === "vi" ? "Điều hướng di động" : "Mobile navigation"} className="flex flex-col divide-y divide-[var(--line)]">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}

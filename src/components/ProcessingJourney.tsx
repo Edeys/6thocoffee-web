@@ -37,7 +37,7 @@ export default function ProcessingJourney({ lang }: ProcessingJourneyProps) {
   return (
     <section
       id="quy-trinh"
-      className="border-b border-[var(--line)] bg-[var(--surface)]"
+      className="cv-auto border-b border-[var(--line)] bg-[var(--surface)]"
     >
       <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 sm:py-28">
         {/* Section Heading */}
@@ -71,6 +71,10 @@ export default function ProcessingJourney({ lang }: ProcessingJourneyProps) {
                   <img
                     key={step.num}
                     src={step.image}
+                    width={1200}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
                     alt={step.imageAlt[lang]}
                     className={`absolute inset-0 h-full w-full object-cover transition-all duration-700 ease-out ${
                       idx === activeIndex
@@ -131,6 +135,10 @@ export default function ProcessingJourney({ lang }: ProcessingJourneyProps) {
                   <div className="mb-5 overflow-hidden rounded-[4px] border border-[var(--line)] lg:hidden">
                     <img
                       src={step.image}
+                      width={1200}
+                      height={750}
+                      loading="lazy"
+                      decoding="async"
                       alt={step.imageAlt[lang]}
                       className="aspect-[16/10] w-full object-cover"
                     />
