@@ -55,7 +55,7 @@ export default function ManifestoSection({ lang }: ManifestoSectionProps) {
           <figure className="lg:col-span-7">
             <div className="photo-frame aspect-[16/10] w-full rounded-[4px]">
               <img
-                src="/images/real/process-display.webp"
+                src="/images/real/process-display.webp?v=2"
                 width={1200}
                 height={800}
                 loading="lazy"
@@ -81,7 +81,7 @@ export default function ManifestoSection({ lang }: ManifestoSectionProps) {
           <figure className="lg:col-span-5">
             <div className="photo-frame aspect-[16/10] lg:aspect-[11/10] w-full rounded-[4px]">
               <img
-                src="/images/real/process-harvest.webp"
+                src="/images/real/process-harvest.webp?v=2"
                 width={1100}
                 height={1100}
                 loading="lazy"

@@ -11,8 +11,8 @@ interface HeroProps {
 
 const SLIDES = [
   {
-    src: "/images/real/hero-drying.webp",
-    srcSet: "/images/real/hero-drying-800.webp 800w, /images/real/hero-drying.webp 1440w",
+    src: "/images/real/hero-drying.webp?v=2",
+    srcSet: "/images/real/hero-drying-800.webp 800w, /images/real/hero-drying.webp?v=2 1440w",
     width: 1440,
     height: 960,
     altVi: "Giàn phơi cà phê thực tế tại nông trại 9 ha 6 Thọ Coffee, Di Linh",
@@ -21,8 +21,8 @@ const SLIDES = [
     captionEn: "Natural raised drying beds across 9 ha · Blah Yang slopes, Di Linh",
   },
   {
-    src: "/images/real/hero-cherries.webp",
-    srcSet: "/images/real/hero-cherries-800.webp 800w, /images/real/hero-cherries.webp 1600w",
+    src: "/images/real/hero-cherries.webp?v=2",
+    srcSet: "/images/real/hero-cherries-800.webp 800w, /images/real/hero-cherries.webp?v=2 1600w",
     width: 1600,
     height: 1067,
     altVi: "Rổ cà phê chín đỏ tuyển chọn trên nông trại 6 Thọ Coffee, Di Linh",

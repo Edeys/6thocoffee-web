@@ -297,8 +297,8 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/images/real/hero-drying.webp"
-          imageSrcSet="/images/real/hero-drying-800.webp 800w, /images/real/hero-drying.webp 1440w"
+          href="/images/real/hero-drying.webp?v=2"
+          imageSrcSet="/images/real/hero-drying-800.webp 800w, /images/real/hero-drying.webp?v=2 1440w"
           imageSizes="100vw"
           fetchPriority="high"
         />
