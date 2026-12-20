@@ -1,5 +1,6 @@
 import type { Lang } from "@/data/brand";
 import { PILLARS } from "@/data/brand";
+import { PillarIcon } from "@/components/CoffeeVisuals";
 
 interface ManifestoSectionProps {
   lang: Lang;
@@ -51,7 +52,7 @@ export default function ManifestoSection({ lang }: ManifestoSectionProps) {
         </div>
 
         {/* Asymmetric Editorial Photo Diptych — 100% Authentic 6 Thọ Photography */}
-        <div className="mt-14 grid gap-5 lg:grid-cols-12">
+        <div className="scroll-reveal mt-14 grid gap-5 lg:grid-cols-12">
           <figure className="lg:col-span-7">
             <div className="photo-frame aspect-[16/10] w-full rounded-[4px]">
               <img
@@ -105,14 +106,17 @@ export default function ManifestoSection({ lang }: ManifestoSectionProps) {
           </figure>
         </div>
 
-        {/* 5 Architectural Pillars */}
-        <div className="mt-16 grid gap-8 border-t border-[var(--line)] pt-10 sm:grid-cols-2 lg:grid-cols-5">
+        {/* 5 Architectural Pillars with Thin-Line Micro-Motion Icons */}
+        <div className="scroll-reveal mt-16 grid gap-8 border-t border-[var(--line)] pt-10 sm:grid-cols-2 lg:grid-cols-5">
           {PILLARS.map((pillar) => (
-            <div key={pillar.num} className="flex flex-col">
-              <span className="font-mono text-[11px] text-[var(--brand)]">
-                {pillar.num}
-              </span>
-              <h3 className="mt-2 text-[16px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
+            <div key={pillar.num} className="icon-card group flex flex-col">
+              <div className="flex items-center justify-between">
+                <PillarIcon num={pillar.num} />
+                <span className="font-mono text-[11px] text-[var(--ink-3)] transition-colors group-hover:text-[var(--brand)]">
+                  {pillar.num}
+                </span>
+              </div>
+              <h3 className="mt-4 text-[16px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
                 {pillar.title[lang]}
               </h3>
               <p className="mt-2 text-[13.5px] leading-[1.6] text-[var(--ink-2)]">

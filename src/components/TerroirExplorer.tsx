@@ -53,7 +53,7 @@ export default function TerroirExplorer({ lang }: TerroirExplorerProps) {
         </div>
 
         {/* Interactive Split Switcher */}
-        <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="scroll-reveal grid gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Selector List */}
           <div className="flex flex-col divide-y divide-[var(--line)] border-y border-[var(--line)] lg:col-span-4">
             {TERROIR_PROFILES.map((item) => {

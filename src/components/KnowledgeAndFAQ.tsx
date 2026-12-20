@@ -4,6 +4,7 @@ import {
   PURITY_COMPARISON,
   FAQ_ITEMS,
 } from "@/data/brand";
+import { GrindVisual, PuritySwatch } from "@/components/CoffeeVisuals";
 
 interface KnowledgeAndFAQProps {
   lang: Lang;
@@ -32,13 +33,13 @@ export default function KnowledgeAndFAQ({ lang }: KnowledgeAndFAQProps) {
           </div>
           <p className="text-[14.5px] leading-[1.65] text-[var(--ink-2)] lg:col-span-5 lg:text-right">
             {lang === "vi"
-              ? "Tài liệu thực tế từ xưởng rang 6 Thọ Di Linh giúp bạn chọn cỡ hạt chuẩn dụng cụ và phân biệt cà phê rang mộc nguyên chất."
-              : "Practical standards straight from our Di Linh roastery to match grind size to your brewer and spot true pure-roasted beans."}
+              ? "Nhìn nhanh cỡ hạt chuẩn dụng cụ và 5 dấu hiệu nhận biết cà phê rang mộc nguyên chất tại nhà."
+              : "Visual guide to match grind coarseness to your brewer and spot true pure-roasted coffee in seconds."}
           </p>
         </div>
 
-        {/* PART A: 5 Grind Calibration Levels */}
-        <div>
+        {/* PART A: 5 Visual Grind Calibration Cards */}
+        <div className="scroll-reveal">
           <div className="flex flex-col justify-between gap-2 pb-6 sm:flex-row sm:items-end">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--brand)]">
@@ -48,12 +49,12 @@ export default function KnowledgeAndFAQ({ lang }: KnowledgeAndFAQProps) {
               </p>
               <h3 className="mt-1.5 text-[20px] font-medium tracking-[-0.02em] text-[var(--ink)]">
                 {lang === "vi"
-                  ? "Xay mới ngay trước khi đóng túi van 1 chiều"
-                  : "Ground fresh to order before valve sealing"}
+                  ? "Từ nguyên hạt đến mịn Espresso — xay mới ngay trước khi đóng van 1 chiều"
+                  : "Whole bean to Espresso fine — ground fresh right before valve sealing"}
               </h3>
             </div>
             <span className="font-mono text-[11px] text-[var(--ink-3)]">
-              01 — 05
+              {lang === "vi" ? "THÔ → RẤT MỊN" : "COARSE → EXTRA FINE"}
             </span>
           </div>
 
@@ -61,22 +62,27 @@ export default function KnowledgeAndFAQ({ lang }: KnowledgeAndFAQProps) {
             {GRIND_LEVELS.map((g) => (
               <div
                 key={g.step}
-                className="flex flex-col justify-between border-r border-b border-[var(--line)] p-5 sm:p-6"
+                className="grind-card group flex flex-col justify-between border-r border-b border-[var(--line)] bg-white p-5 transition-colors hover:bg-[var(--surface-subtle)] sm:p-6"
               >
                 <div>
-                  <span className="font-mono text-[11px] font-semibold text-[var(--brand)]">
-                    {g.step}
-                  </span>
-                  <h4 className="mt-2 text-[15.5px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
-                    {g.name[lang]}
-                  </h4>
-                  <p className="mt-1 font-mono text-[11.5px] text-[var(--ink-3)]">
+                  <GrindVisual step={g.step} />
+
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[11px] font-semibold text-[var(--brand)]">
+                      {g.step}
+                    </span>
+                    <h4 className="text-[15.5px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
+                      {g.name[lang]}
+                    </h4>
+                  </div>
+                  <p className="mt-1 font-mono text-[11px] text-[var(--ink-3)]">
                     {g.texture[lang]}
                   </p>
-                  <p className="mt-3 text-[13px] leading-[1.6] text-[var(--ink-2)]">
+                  <p className="mt-2.5 text-[13px] leading-[1.55] text-[var(--ink-2)]">
                     {g.note[lang]}
                   </p>
                 </div>
+
                 <div className="mt-4 border-t border-[var(--line)] pt-3 font-mono text-[11px] font-medium text-[var(--ink)]">
                   {g.methods[lang]}
                 </div>
@@ -85,69 +91,98 @@ export default function KnowledgeAndFAQ({ lang }: KnowledgeAndFAQProps) {
           </div>
         </div>
 
-        {/* PART B: Pure vs Adulterated Coffee Comparison (Semantic Table) */}
-        <div className="mt-16 border-t border-[var(--line)] pt-14">
-          <div className="pb-6">
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--brand)]">
-              {lang === "vi"
-                ? "B · Cách phân biệt cà phê nguyên chất & cà phê trộn"
-                : "B · Pure Roasted vs. Adulterated Coffee"}
-            </p>
-            <h3 className="mt-1.5 text-[20px] font-medium tracking-[-0.02em] text-[var(--ink)]">
-              {lang === "vi"
-                ? "5 dấu hiệu nhận diện ngay trên ly cà phê mỗi sáng"
-                : "5 sensory checks right in your daily cup"}
-            </h3>
+        {/* PART B: Visual Pure vs Adulterated Coffee Comparison (No Horizontal Scroll!) */}
+        <div className="scroll-reveal mt-16 border-t border-[var(--line)] pt-14">
+          <div className="flex flex-col justify-between gap-2 pb-6 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--brand)]">
+                {lang === "vi"
+                  ? "B · Nhận diện cà phê nguyên chất & cà phê trộn"
+                  : "B · Pure Roasted vs. Adulterated Coffee"}
+              </p>
+              <h3 className="mt-1.5 text-[20px] font-medium tracking-[-0.02em] text-[var(--ink)]">
+                {lang === "vi"
+                  ? "5 dấu hiệu nhìn là thấy ngay trên ly cà phê mỗi sáng"
+                  : "5 instant visual & sensory checks in your daily cup"}
+              </h3>
+            </div>
+            <div className="flex items-center gap-4 font-mono text-[11px]">
+              <span className="inline-flex items-center gap-1.5 text-[var(--brand)]">
+                <span className="h-2 w-2 rounded-full bg-[var(--brand)]" aria-hidden="true" />
+                {lang === "vi" ? "Nguyên chất 5 Không" : "Five-Zero Pure"}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[var(--ink-3)]">
+                <span className="h-2 w-2 rounded-full bg-[var(--ink-3)]" aria-hidden="true" />
+                {lang === "vi" ? "Trộn / Tẩm" : "Adulterated"}
+              </span>
+            </div>
           </div>
 
-          <div className="overflow-x-auto rounded-[4px] border border-[var(--line)] bg-white">
-            <table className="w-full min-w-[680px] border-collapse text-left text-[13.5px]">
-              <caption className="sr-only">
+          <div className="divide-y divide-[var(--line)] rounded-[4px] border border-[var(--line)] bg-white">
+            {/* Desktop Column Header */}
+            <div className="hidden grid-cols-12 bg-[var(--surface)] font-mono text-[11px] uppercase tracking-[0.1em] md:grid">
+              <div className="col-span-2 px-5 py-3 font-medium text-[var(--ink-3)]">
+                {lang === "vi" ? "Tiêu chí" : "Check"}
+              </div>
+              <div className="col-span-5 border-l border-[var(--line)] px-5 py-3 font-semibold text-[var(--brand)]">
                 {lang === "vi"
-                  ? "So sánh 5 tiêu chí nhận biết cà phê nguyên chất rang mộc 6 Thọ và cà phê trộn tẩm"
-                  : "Comparison of 5 criteria between 6 Tho pure roasted coffee and adulterated coffee"}
-              </caption>
-              <thead>
-                <tr className="border-b border-[var(--line)] bg-[var(--surface)] font-mono text-[11px] uppercase tracking-[0.1em]">
-                  <th scope="col" className="w-1/5 px-5 py-3.5 font-medium text-[var(--ink-3)]">
-                    {lang === "vi" ? "Tiêu chí" : "Criterion"}
-                  </th>
-                  <th scope="col" className="w-2/5 px-5 py-3.5 font-semibold text-[var(--brand)]">
-                    {lang === "vi"
-                      ? "Cà phê Nguyên chất 6 Thọ (5 Không)"
-                      : "6 Tho Pure Roasted (Five-Zero)"}
-                  </th>
-                  <th scope="col" className="w-2/5 px-5 py-3.5 font-medium text-[var(--ink-3)]">
-                    {lang === "vi"
-                      ? "Cà phê trộn / tẩm hương liệu"
-                      : "Adulterated / Flavored Coffee"}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--line)]">
-                {PURITY_COMPARISON.map((row) => (
-                  <tr
-                    key={row.criterion.vi}
-                    className="transition-colors hover:bg-[var(--surface-subtle)]"
-                  >
-                    <th scope="row" className="px-5 py-4 font-semibold text-[var(--ink)]">
-                      {row.criterion[lang]}
-                    </th>
-                    <td className="px-5 py-4 font-medium text-[var(--ink)]">
+                  ? "Cà phê Nguyên chất 6 Thọ (5 Không)"
+                  : "6 Tho Pure Roasted (Five-Zero)"}
+              </div>
+              <div className="col-span-5 border-l border-[var(--line)] px-5 py-3 font-medium text-[var(--ink-3)]">
+                {lang === "vi"
+                  ? "Cà phê trộn / tẩm hương liệu"
+                  : "Adulterated / Flavored"}
+              </div>
+            </div>
+
+            {PURITY_COMPARISON.map((row, idx) => (
+              <div
+                key={row.criterion.vi}
+                className="grid grid-cols-1 md:grid-cols-12"
+              >
+                {/* Criterion Label */}
+                <div className="flex items-center gap-2 bg-[var(--surface-subtle)] px-5 py-3 md:col-span-2 md:bg-transparent md:py-4">
+                  <span className="font-mono text-[10.5px] text-[var(--brand)]">
+                    0{idx + 1}
+                  </span>
+                  <span className="text-[13.5px] font-semibold text-[var(--ink)]">
+                    {row.criterion[lang]}
+                  </span>
+                </div>
+
+                {/* Pure Side with Visual Swatch */}
+                <div className="flex items-center gap-3.5 border-t border-[var(--line)] px-5 py-3.5 md:col-span-5 md:border-t-0 md:border-l md:py-4">
+                  <PuritySwatch index={idx} isPure />
+                  <div>
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--brand)] md:hidden">
+                      {lang === "vi" ? "Nguyên chất 6 Thọ" : "6 Tho Pure"}
+                    </span>
+                    <p className="text-[13.5px] font-medium leading-[1.5] text-[var(--ink)]">
                       {row.pure[lang]}
-                    </td>
-                    <td className="px-5 py-4 text-[var(--ink-3)]">
+                    </p>
+                  </div>
+                </div>
+
+                {/* Adulterated Side with Visual Swatch */}
+                <div className="flex items-center gap-3.5 border-t border-[var(--line)] bg-[var(--surface-subtle)]/60 px-5 py-3.5 md:col-span-5 md:border-t-0 md:border-l md:bg-transparent md:py-4">
+                  <PuritySwatch index={idx} isPure={false} />
+                  <div>
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--ink-3)] md:hidden">
+                      {lang === "vi" ? "Cà phê trộn / tẩm" : "Adulterated"}
+                    </span>
+                    <p className="text-[13.5px] leading-[1.5] text-[var(--ink-3)]">
                       {row.adulterated[lang]}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
         {/* PART C: Native <details> / <summary> Accessible Accordion FAQ */}
-        <div className="mt-16 grid gap-10 border-t border-[var(--line)] pt-14 lg:grid-cols-12">
+        <div className="scroll-reveal mt-16 grid gap-10 border-t border-[var(--line)] pt-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--brand)]">
               {lang === "vi" ? "C · Câu hỏi thường gặp" : "C · Frequently Asked Questions"}
@@ -159,7 +194,7 @@ export default function KnowledgeAndFAQ({ lang }: KnowledgeAndFAQProps) {
             </h3>
             <p className="mt-3 text-[13.5px] leading-[1.65] text-[var(--ink-2)]">
               {lang === "vi"
-                ? "Tất cả thông tin đều minh bạch từ quy chuẩn rang Hot Air, cách ủ Cold Brew đến chính sách xuất hóa đơn VAT cho quán."
+                ? "Mọi thông tin đều rõ ràng từ quy chuẩn rang Hot Air, cách ủ Cold Brew đến chính sách xuất hóa đơn VAT cho quán."
                 : "Clear answers covering Hot Air purity, Cold Brew steeping, custom cafe blends, and VAT invoicing."}
             </p>
           </div>
@@ -172,7 +207,7 @@ export default function KnowledgeAndFAQ({ lang }: KnowledgeAndFAQProps) {
                 open={idx === 0}
                 className="faq-item py-5"
               >
-                <summary className="text-[15.5px] font-medium tracking-[-0.015em] text-[var(--ink)] hover:text-[var(--brand)] transition-colors">
+                <summary className="text-[15.5px] font-medium tracking-[-0.015em] text-[var(--ink)] transition-colors hover:text-[var(--brand)]">
                   <span>{item.question[lang]}</span>
                 </summary>
                 <p className="pt-3.5 pr-8 text-[14px] leading-[1.72] text-[var(--ink-2)]">

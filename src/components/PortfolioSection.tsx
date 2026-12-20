@@ -128,7 +128,7 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
         </div>
 
         {/* Architectural Portfolio Grid (Zero discount noise, pure Specialty Tasting Cards) */}
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="scroll-reveal grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {visibleLots.map((lot) => (
             <article
               key={lot.id}

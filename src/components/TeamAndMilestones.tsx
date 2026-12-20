@@ -31,7 +31,7 @@ export default function TeamAndMilestones({ lang }: TeamAndMilestonesProps) {
         </div>
 
         {/* Team Portrait Grid — 100% Real Portraits */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="scroll-reveal grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {TEAM_MEMBERS.map((member) => (
             <article key={member.id} className="flex flex-col">
               <div className="photo-frame relative aspect-[4/5] w-full rounded-[4px] border border-[var(--line)] bg-[var(--surface)]">
@@ -79,7 +79,7 @@ export default function TeamAndMilestones({ lang }: TeamAndMilestonesProps) {
         </div>
 
         {/* Real Events & Delegations Photo Strip (Cà Kể-style Social Proof) */}
-        <div className="mt-20 border-t border-[var(--line)] pt-14">
+        <div className="scroll-reveal mt-20 border-t border-[var(--line)] pt-14">
           <div className="flex flex-col justify-between gap-3 pb-8 sm:flex-row sm:items-end">
             <div>
               <p className="eyebrow-mono">

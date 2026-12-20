@@ -27,8 +27,11 @@ export default function SiteClient() {
       {/* Pure CSS Scroll-Driven Reading Progress Indicator */}
       <div id="scroll-progress" aria-hidden="true" />
 
-      {/* Keyboard Skip Link (Accessible Landmark Navigation) */}
-      <a href="#main-content" className="skip-link visually-hidden">
+      {/* Keyboard Skip Link (Accessible Landmark Navigation — strictly hidden until keyboard focus) */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[9999] focus:inline-flex focus:items-center focus:rounded-full focus:bg-[var(--brand)] focus:px-4 focus:py-2.5 focus:text-[13px] focus:font-medium focus:text-white focus:shadow-lg"
+      >
         {lang === "vi" ? "Chuyển thẳng tới nội dung chính" : "Skip to main content"}
       </a>
 

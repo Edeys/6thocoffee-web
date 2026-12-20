@@ -9,6 +9,7 @@ import {
   CERTIFICATES,
   WHOLESALE_MATRIX,
 } from "@/data/brand";
+import { BlendRatioBar, QcIcon } from "@/components/CoffeeVisuals";
 
 interface ProductionAndQCProps {
   lang: Lang;
@@ -150,8 +151,8 @@ export default function ProductionAndQC({ lang }: ProductionAndQCProps) {
           </div>
         </div>
 
-        {/* PART B: B2B Wholesale Matrix (from official BẢNG GIÁ SỈ specs) */}
-        <div className="mt-16 border-t border-[var(--line)] pt-14">
+        {/* PART B: Visual B2B Wholesale Matrix (Proportional Bean Ratio Bars, Mobile-Friendly) */}
+        <div className="scroll-reveal mt-16 border-t border-[var(--line)] pt-14">
           <div className="flex flex-col justify-between gap-3 pb-7 sm:flex-row sm:items-end">
             <div>
               <p className="eyebrow-mono">
@@ -173,65 +174,45 @@ export default function ProductionAndQC({ lang }: ProductionAndQCProps) {
             </a>
           </div>
 
-          <div className="overflow-x-auto rounded-[4px] border border-[var(--line)] bg-white">
-            <table className="w-full min-w-[760px] border-collapse text-left text-[13.5px]">
-              <caption className="sr-only">
-                {lang === "vi"
-                  ? "Bảng quy chuẩn thành phần, hồ sơ hương vị và phương pháp pha cho 6 dòng sỉ của 6 Thọ Coffee"
-                  : "Composition, flavor profile, and brew method specifications for 6 Tho Coffee wholesale lines"}
-              </caption>
-              <thead>
-                <tr className="border-b border-[var(--line)] bg-[var(--surface-subtle)] font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--ink-3)]">
-                  <th scope="col" className="px-5 py-3.5 font-medium">
-                    {lang === "vi" ? "Dòng sản phẩm" : "Line"}
-                  </th>
-                  <th scope="col" className="px-5 py-3.5 font-medium">
-                    {lang === "vi" ? "Tỷ lệ & Nguồn hạt" : "Composition"}
-                  </th>
-                  <th scope="col" className="px-5 py-3.5 font-medium">
-                    {lang === "vi" ? "Hồ sơ hương vị" : "Flavor Profile"}
-                  </th>
-                  <th scope="col" className="px-5 py-3.5 font-medium">
-                    {lang === "vi" ? "Gợi ý menu pha" : "Recommended Brew"}
-                  </th>
-                  <th scope="col" className="px-5 py-3.5 font-medium">
-                    {lang === "vi" ? "Quy cách" : "Format"}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--line)]">
-                {WHOLESALE_MATRIX.map((row) => (
-                  <tr
-                    key={row.code}
-                    className="transition-colors hover:bg-[var(--surface-subtle)]"
-                  >
-                    <th scope="row" className="px-5 py-4 font-semibold text-[var(--ink)]">
-                      <span className="block font-mono text-[10.5px] font-medium text-[var(--brand)]">
-                        {row.code}
-                      </span>
-                      {row.name[lang]}
-                    </th>
-                    <td className="px-5 py-4 text-[var(--ink-2)]">
-                      {row.composition[lang]}
-                    </td>
-                    <td className="px-5 py-4 text-[var(--ink-2)]">
-                      {row.profile[lang]}
-                    </td>
-                    <td className="px-5 py-4 text-[var(--ink-2)]">
-                      {row.brew[lang]}
-                    </td>
-                    <td className="px-5 py-4 font-mono text-[12px] text-[var(--ink-3)]">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {WHOLESALE_MATRIX.map((row) => (
+              <article
+                key={row.code}
+                className="flex flex-col justify-between rounded-[4px] border border-[var(--line)] bg-white p-5 transition-colors hover:border-[var(--ink)]"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[var(--brand)]">
+                      {row.code}
+                    </span>
+                    <span className="font-mono text-[10.5px] text-[var(--ink-3)]">
                       {row.format[lang]}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    </span>
+                  </div>
+                  <h4 className="mt-1.5 text-[16.5px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
+                    {row.name[lang]}
+                  </h4>
+
+                  {/* Visual Bean Blend Ratio Bar */}
+                  <div className="mt-3.5">
+                    <BlendRatioBar segments={row.segments} lang={lang} />
+                  </div>
+
+                  <p className="mt-3.5 text-[13px] leading-[1.55] text-[var(--ink-2)]">
+                    {row.profile[lang]}
+                  </p>
+                </div>
+
+                <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--line)] pt-3 font-mono text-[11px] text-[var(--ink)]">
+                  <span>{row.brew[lang]}</span>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
 
-        {/* PART C: 6-Step QC Precision Grid (Cà Kể "Đam mê và sự chính xác") */}
-        <div className="mt-20 border-t border-[var(--line)] pt-16">
+        {/* PART C: 6-Step QC Precision Grid with Thin-Line Micro-Motion Icons */}
+        <div className="scroll-reveal mt-20 border-t border-[var(--line)] pt-16">
           <div className="grid gap-6 pb-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6">
               <p className="eyebrow-mono">
@@ -256,12 +237,15 @@ export default function ProductionAndQC({ lang }: ProductionAndQCProps) {
             {QC_DISCIPLINES.map((qc) => (
               <div
                 key={qc.num}
-                className="border-r border-b border-[var(--line)] p-6 sm:p-7"
+                className="icon-card group border-r border-b border-[var(--line)] p-6 sm:p-7"
               >
-                <span className="font-mono text-[11.5px] font-medium text-[var(--brand)]">
-                  {qc.num}
-                </span>
-                <h4 className="mt-2.5 text-[16px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
+                <div className="flex items-center justify-between">
+                  <QcIcon num={qc.num} />
+                  <span className="font-mono text-[11.5px] font-medium text-[var(--ink-3)] transition-colors group-hover:text-[var(--brand)]">
+                    {qc.num}
+                  </span>
+                </div>
+                <h4 className="mt-4 text-[16px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
                   {qc.title[lang]}
                 </h4>
                 <p className="mt-2 text-[13.5px] leading-[1.65] text-[var(--ink-2)]">

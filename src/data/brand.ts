@@ -944,10 +944,17 @@ export const PORTFOLIO_LOTS: PortfolioLot[] = [
    Verified Technical Guides & B2B Matrix (from official 6 Thọ Coffee files)
    ========================================================================= */
 
+export interface BlendSegmentSpec {
+  bean: "robusta" | "arabica" | "culi" | "liberica";
+  pct: number;
+  label: LocalizedText;
+}
+
 export interface WholesaleLine {
   code: string;
   name: LocalizedText;
   composition: LocalizedText;
+  segments: BlendSegmentSpec[];
   profile: LocalizedText;
   brew: LocalizedText;
   format: LocalizedText;
@@ -958,49 +965,68 @@ export const WHOLESALE_MATRIX: WholesaleLine[] = [
     code: "ST-01",
     name: { vi: "Gu Nguyên Bản (OCOP 3★)", en: "Gu Nguyen Ban (OCOP 3★)" },
     composition: { vi: "100% Robusta Núi Blah Yằng", en: "100% Blah Yang Robusta" },
-    profile: { vi: "Đậm đà truyền thống, hậu ngọt, không chua · Chocolate đen, trà đen, caramel", en: "Classic rich body, sweet finish, zero sourness · Dark chocolate, black tea, caramel" },
-    brew: { vi: "Phin, Espresso, đen / sữa / bạc xỉu", en: "Phin, Espresso, black / milk / Bac Xiu" },
-    format: { vi: "250g · 500g · 1kg (Hạt / Xay)", en: "250g · 500g · 1kg (Whole / Ground)" },
+    segments: [{ bean: "robusta", pct: 100, label: { vi: "Robusta Blah Yằng", en: "Blah Yang Robusta" } }],
+    profile: { vi: "Đậm đà, hậu ngọt, không chua · Chocolate đen, caramel", en: "Rich body, sweet finish, zero sourness · Dark chocolate, caramel" },
+    brew: { vi: "Phin · Espresso · Đen / Sữa", en: "Phin · Espresso · Milk Coffee" },
+    format: { vi: "250g · 500g · 1kg", en: "250g · 500g · 1kg" },
   },
   {
     code: "ST-02",
     name: { vi: "Gu Sành Điệu", en: "Gu Sanh Dieu" },
     composition: { vi: "70% Robusta Blah Yằng · 30% Arabica Cầu Đất", en: "70% Blah Yang Robusta · 30% Cau Dat Arabica" },
-    profile: { vi: "Cân bằng, êm mượt, ít đắng, chua nhẹ hậu ngọt · Hoa trắng, trái cây, gỗ ấm", en: "Balanced, smooth, mild acidity · White floral, fruit, warm wood" },
-    brew: { vi: "Đen / sữa / bạc xỉu, Cold Brew, Pour-over", en: "Black / milk, Cold Brew, Pour-over" },
-    format: { vi: "250g · 500g · 1kg (Hạt / Xay)", en: "250g · 500g · 1kg (Whole / Ground)" },
+    segments: [
+      { bean: "robusta", pct: 70, label: { vi: "Robusta", en: "Robusta" } },
+      { bean: "arabica", pct: 30, label: { vi: "Arabica Cầu Đất", en: "Cau Dat Arabica" } },
+    ],
+    profile: { vi: "Cân bằng, êm mượt, chua nhẹ · Hoa trắng, trái cây", en: "Balanced, smooth, mild acidity · White floral, fruit" },
+    brew: { vi: "Đen / Sữa · Cold Brew · Pour-over", en: "Black / Milk · Cold Brew · Pour-over" },
+    format: { vi: "250g · 500g · 1kg", en: "250g · 500g · 1kg" },
   },
   {
     code: "ST-03",
     name: { vi: "Gu Phê Mạnh", en: "Gu Phe Manh" },
     composition: { vi: "80% Robusta Blah Yằng · 20% Culi", en: "80% Blah Yang Robusta · 20% Peaberry" },
-    profile: { vi: "Đậm đà mạnh mẽ, hậu ngọt, không chua, caffeine > 4% · Chocolate, khói nhẹ", en: "Bold intensity, >4% natural caffeine, zero sourness · Chocolate, light smoke" },
-    brew: { vi: "Đen / sữa / bạc xỉu, Cà phê muối", en: "Black / milk coffee, Salted coffee" },
-    format: { vi: "500g · 1kg (Hạt / Xay)", en: "500g · 1kg (Whole / Ground)" },
+    segments: [
+      { bean: "robusta", pct: 80, label: { vi: "Robusta", en: "Robusta" } },
+      { bean: "culi", pct: 20, label: { vi: "Culi chín 98%", en: "98%-Ripe Peaberry" } },
+    ],
+    profile: { vi: "Mạnh mẽ, caffeine > 4%, không chua · Chocolate, khói nhẹ", en: "Bold, >4% caffeine, zero sourness · Chocolate, light smoke" },
+    brew: { vi: "Đen / Sữa · Cà phê muối", en: "Strong Black / Milk · Salted Coffee" },
+    format: { vi: "500g · 1kg", en: "500g · 1kg" },
   },
   {
     code: "ST-04",
     name: { vi: "Gu Hoàn Hảo", en: "Gu Hoan Hao" },
     composition: { vi: "100% Arabica Cầu Đất (Honey)", en: "100% Cau Dat Arabica (Honey)" },
-    profile: { vi: "Thơm, chua thanh, hậu ngọt tinh tế · Trái cây, hoa rừng, mật ong, trà trắng", en: "Aromatic, bright acidity, refined sweetness · Fruit, wild blossom, honey, white tea" },
-    brew: { vi: "Pour-over, Drip, Cold Brew, Moka Pot, Espresso", en: "Pour-over, Drip, Cold Brew, Moka Pot, Espresso" },
-    format: { vi: "250g · 500g (Hạt / Xay)", en: "250g · 500g (Whole / Ground)" },
+    segments: [{ bean: "arabica", pct: 100, label: { vi: "Arabica Cầu Đất Honey", en: "Cau Dat Honey Arabica" } }],
+    profile: { vi: "Thơm, chua thanh, tinh tế · Hoa rừng, mật ong, trà trắng", en: "Aromatic, bright acidity · Wild blossom, honey, white tea" },
+    brew: { vi: "Pour-over · Drip · Cold Brew · Moka", en: "Pour-over · Drip · Cold Brew · Moka" },
+    format: { vi: "250g · 500g", en: "250g · 500g" },
   },
   {
     code: "ST-05",
     name: { vi: "Cold Brew Hoa Đất", en: "Hoa Dat Cold Brew" },
     composition: { vi: "60% Robusta Anaerobic · 20% Liberica Anaerobic · 20% Arabica", en: "60% Anaerobic Robusta · 20% Anaerobic Liberica · 20% Arabica" },
-    profile: { vi: "Đậm đà, thơm trái cây lên men, êm mượt ít acid", en: "Rich body, ripe fermented fruit notes, silky low-acid cup" },
-    brew: { vi: "Ủ lạnh 10–12h (tỉ lệ 1:10), mix sữa / dừa / cam", en: "10–12h cold steep (1:10), neat or with coconut / citrus" },
-    format: { vi: "Hộp 10 túi lọc × 20g (200g)", en: "Box of 10 filter packs × 20g (200g)" },
+    segments: [
+      { bean: "robusta", pct: 60, label: { vi: "Robusta Anaerobic", en: "Anaerobic Robusta" } },
+      { bean: "liberica", pct: 20, label: { vi: "Liberica", en: "Liberica" } },
+      { bean: "arabica", pct: 20, label: { vi: "Arabica", en: "Arabica" } },
+    ],
+    profile: { vi: "Đậm đà, thơm trái cây lên men, êm mượt ít acid", en: "Rich body, ripe fermented fruit notes, silky low-acid" },
+    brew: { vi: "Ủ lạnh 10–12h (1:10) · Mix dừa / sữa", en: "10–12h cold steep (1:10) · Coconut / Milk" },
+    format: { vi: "Hộp 10 túi × 20g", en: "Box 10 × 20g packs" },
   },
   {
     code: "ST-06",
     name: { vi: "Cold Brew Hương Rừng", en: "Huong Rung Cold Brew" },
     composition: { vi: "80% Arabica Cầu Đất · 20% Liberica Anaerobic", en: "80% Cau Dat Arabica · 20% Anaerobic Liberica" },
-    profile: { vi: "Chua nhẹ thanh mát, hương hoa rừng & trái cây chín", en: "Refreshing bright acidity, wild floral & orchard fruit" },
-    brew: { vi: "Ủ lạnh 10–12h uống liền, mix cam tươi / vải", en: "10–12h ready-to-drink steep, orange / lychee pairings" },
-    format: { vi: "Hộp 10 túi lọc × 20g (200g)", en: "Box of 10 filter packs × 20g (200g)" },
+    segments: [
+      { bean: "arabica", pct: 80, label: { vi: "Arabica Cầu Đất", en: "Cau Dat Arabica" } },
+      { bean: "liberica", pct: 20, label: { vi: "Liberica Anaerobic", en: "Anaerobic Liberica" } },
+    ],
+    profile: { vi: "Chua nhẹ thanh mát · Hương hoa rừng & trái cây chín", en: "Refreshing bright acidity · Wild floral & orchard fruit" },
+    brew: { vi: "Ủ lạnh 10–12h · Mix cam / vải", en: "10–12h cold steep · Orange / Lychee" },
+    format: { vi: "Hộp 10 túi × 20g", en: "Box 10 × 20g packs" },
   },
 ];
 
@@ -1015,38 +1041,38 @@ export interface GrindLevel {
 export const GRIND_LEVELS: GrindLevel[] = [
   {
     step: "01",
-    name: { vi: "Nguyên hạt (Whole Bean)", en: "Whole Bean" },
-    texture: { vi: "Giữ trọn hương thơm lâu nhất", en: "Maximum freshness & aroma retention" },
-    methods: { vi: "Quán có máy xay · Khách tự xay tại nhà", en: "Cafes with grinders · Home grinders" },
-    note: { vi: "Khuyên dùng nếu bạn đã có máy xay tay hoặc máy xay điện.", en: "Recommended if you grind fresh before each brew." },
+    name: { vi: "Nguyên hạt", en: "Whole Bean" },
+    texture: { vi: "Hạt nguyên vẹn · Giữ hương lâu nhất", en: "Whole bean · Peak aroma retention" },
+    methods: { vi: "Tự xay tại nhà · Quán có máy xay", en: "Home grinder · Cafe grinder" },
+    note: { vi: "Xay ngay trước khi pha để trọn vị tươi.", en: "Grind right before brewing for peak freshness." },
   },
   {
     step: "02",
-    name: { vi: "Xay thô (Coarse)", en: "Coarse Grind" },
-    texture: { vi: "Cỡ hạt muối hột", en: "Like coarse sea salt" },
+    name: { vi: "Xay thô (Coarse)", en: "Coarse" },
+    texture: { vi: "Cỡ hạt muối hột", en: "Coarse sea salt size" },
     methods: { vi: "Cold Brew · French Press", en: "Cold Brew · French Press" },
-    note: { vi: "Chiết xuất chậm trong nước lạnh hoặc bình ép, hạn chế cặn đục.", en: "Clean slow extraction for immersion and cold steep." },
+    note: { vi: "Chiết xuất chậm, trong sạch, không cặn đục.", en: "Slow clean steep with zero muddy sediment." },
   },
   {
     step: "03",
-    name: { vi: "Xay vừa (Medium)", en: "Medium Grind" },
-    texture: { vi: "Cỡ đường cát", en: "Like granulated sugar" },
-    methods: { vi: "Pour Over (V60) · Drip Coffee", en: "Pour Over (V60) · Drip Coffee" },
-    note: { vi: "Cân bằng tốc độ chảy qua giấy lọc, làm nổi nốt hương trái cây & hoa.", en: "Balanced drawdown through paper filters for clean aromatics." },
+    name: { vi: "Xay vừa (Medium)", en: "Medium" },
+    texture: { vi: "Cỡ đường cát", en: "Granulated sugar size" },
+    methods: { vi: "Pour Over (V60) · Drip", en: "Pour Over (V60) · Drip" },
+    note: { vi: "Tốc độ chảy cân bằng, nổi hương hoa trái.", en: "Balanced filter flow highlighting floral clarity." },
   },
   {
     step: "04",
-    name: { vi: "Xay mịn (Fine)", en: "Fine Grind" },
-    texture: { vi: "Cỡ bột mì mịn vừa", en: "Fine flour-like sand" },
-    methods: { vi: "Pha Phin truyền thống · AeroPress", en: "Vietnamese Phin · AeroPress" },
-    note: { vi: "Tốc độ nhỏ giọt đều 1–2 giọt/giây, chiết xuất đậm đà không nghẹt phin.", en: "Steady phin drip rate without choking or under-extraction." },
+    name: { vi: "Xay mịn (Fine)", en: "Fine" },
+    texture: { vi: "Cỡ bột mì mịn vừa", en: "Fine flour-sand size" },
+    methods: { vi: "Pha Phin · AeroPress", en: "Vietnamese Phin · AeroPress" },
+    note: { vi: "Nhỏ giọt đều 1–2 giọt/giây, không nghẹt phin.", en: "Steady phin drip without choking." },
   },
   {
     step: "05",
-    name: { vi: "Xay rất mịn (Extra Fine)", en: "Extra Fine Grind" },
+    name: { vi: "Rất mịn (Extra Fine)", en: "Extra Fine" },
     texture: { vi: "Cỡ bột phấn mịn", en: "Powdery fine texture" },
-    methods: { vi: "Moka Pot · Máy pha Espresso", en: "Moka Pot · Espresso Machine" },
-    note: { vi: "Áp suất chiết xuất cao, tạo lớp crema mịn dày tự nhiên.", en: "Supports high-pressure extraction and natural velvety crema." },
+    methods: { vi: "Espresso · Moka Pot", en: "Espresso · Moka Pot" },
+    note: { vi: "Chuẩn áp suất máy pha, lớp crema mịn dày.", en: "High-pressure extraction & velvety crema." },
   },
 ];
 
@@ -1058,29 +1084,29 @@ export interface PurityRow {
 
 export const PURITY_COMPARISON: PurityRow[] = [
   {
-    criterion: { vi: "Màu sắc nước pha", en: "Brewed Color" },
-    pure: { vi: "Nâu cánh gián trong trẻo; khi cho đá chuyển màu nâu hổ phách sáng", en: "Clear chestnut brown; turns bright amber over ice" },
-    adulterated: { vi: "Đen đục, sánh đậm bất thường dù pha loãng", en: "Opaque ink-black even when diluted" },
+    criterion: { vi: "Màu sắc", en: "Color" },
+    pure: { vi: "Nâu cánh gián trong trẻo; cho đá lên màu hổ phách sáng", en: "Clear chestnut brown; bright amber over ice" },
+    adulterated: { vi: "Đen đục, đặc quánh bất thường dù pha loãng", en: "Opaque ink-black even when diluted" },
   },
   {
-    criterion: { vi: "Độ sánh & Lớp bọt", en: "Viscosity & Crema" },
-    pure: { vi: "Loãng tự nhiên gần như nước; lớp bọt mịn nhẹ, tan nhanh không bám thành ly", en: "Clean, light viscosity; delicate crema that settles naturally" },
-    adulterated: { vi: "Sánh quánh, bám dính thành ly do tinh bột bắp/đậu & caramel công nghiệp", en: "Syrupy thick, clinging to glass from corn/soy starch & caramel" },
+    criterion: { vi: "Độ sánh & Bọt", en: "Viscosity & Crema" },
+    pure: { vi: "Loãng nhẹ tự nhiên, bọt mịn tan nhanh không bám thành ly", en: "Clean light viscosity; fine crema that settles fast" },
+    adulterated: { vi: "Sánh quánh, bám dính ly do bột bắp/đậu & caramel", en: "Syrupy thick, clinging from corn/soy starch" },
   },
   {
-    criterion: { vi: "Độ nở khi châm nước", en: "Bloom Behavior" },
-    pure: { vi: "Bột cà phê tươi nở phồng đều, sủi tăm CO₂ tự nhiên khi ủ nước nóng", en: "Freshly roasted grounds bloom visibly and release natural CO₂" },
-    adulterated: { vi: "Bột bết dính, xẹp xuống nhanh và tỏa mùi khét dầu nặng", en: "Clumps flat with heavy burnt-oil odor" },
+    criterion: { vi: "Độ nở (Bloom)", en: "Bloom" },
+    pure: { vi: "Bột tươi nở phồng đều, sủi tăm CO₂ tự nhiên khi ủ nóng", en: "Fresh grounds dome & release visible CO₂ bubbles" },
+    adulterated: { vi: "Bột bết dính, xẹp nhanh và bốc mùi khét dầu", en: "Clumps flat with heavy burnt-oil odor" },
   },
   {
     criterion: { vi: "Hương thơm", en: "Aroma" },
-    pure: { vi: "Dịu nhẹ, tự nhiên, thanh sạch (chocolate, caramel, trà đen hoặc hoa trái)", en: "Clean, gentle natural aromatics (cocoa, caramel, tea, floral)" },
-    adulterated: { vi: "Nồng gắt mùi hương liệu hóa học, bơ mặn hoặc mùi khét đường cháy", en: "Harsh synthetic perfume, artificial butter, or burnt sugar" },
+    pure: { vi: "Dịu nhẹ tự nhiên (cacao, caramel, trà đen, hoa trái)", en: "Gentle natural cocoa, caramel, tea & floral notes" },
+    adulterated: { vi: "Nồng gắt mùi hương liệu hóa học, bơ mặn, đường cháy", en: "Harsh synthetic perfume, artificial butter or burnt sugar" },
   },
   {
-    criterion: { vi: "Vị & Hậu vị", en: "Taste & Aftertaste" },
-    pure: { vi: "Đắng dịu cân bằng, hậu ngọt sạch nơi cuống họng, không gắt cổ", en: "Clean balanced bitterness with sweet lingering finish, zero harshness" },
-    adulterated: { vi: "Đắng chát gắt, lợn cợn béo ngậy nhân tạo, dễ gây cồn cào dạ dày", en: "Sharp astringent bitterness, oily coating, often causes jitters" },
+    criterion: { vi: "Vị & Hậu vị", en: "Taste & Finish" },
+    pure: { vi: "Đắng dịu cân bằng, hậu ngọt sạch nơi cuống họng", en: "Balanced clean bitterness with sweet lingering finish" },
+    adulterated: { vi: "Chát gắt, béo ngậy giả, dễ gây cồn cào dạ dày", en: "Harsh astringency, oily film, causes jitters" },
   },
 ];
 

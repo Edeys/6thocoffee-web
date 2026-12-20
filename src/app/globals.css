@@ -155,6 +155,97 @@ figcaption {
   contain-intrinsic-size: auto none auto 750px;
 }
 
+/* =====================================================================
+   Architectural Scroll-Driven Reveal & Micro-Motion (Pure CSS)
+   Gracefully degrades to immediate visibility on unsupported browsers
+   and respects prefers-reduced-motion.
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scroll-reveal {
+      animation: architectural-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 4% entry 24%;
+    }
+
+    @keyframes architectural-reveal {
+      from {
+        opacity: 0.15;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+
+  /* Subtle organic hover micro-motion for thin-line SVG icons */
+  .icon-card:hover .svg-float {
+    animation: gentle-float 1.8s ease-in-out infinite;
+  }
+
+  .icon-card:hover .svg-steam {
+    animation: gentle-steam 1.6s ease-in-out infinite;
+  }
+
+  .icon-card:hover .svg-pulse {
+    animation: gentle-pulse 1.5s ease-in-out infinite;
+  }
+
+  .icon-card:hover .svg-draw {
+    stroke-dashoffset: 0;
+  }
+
+  @keyframes gentle-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-2.5px);
+    }
+  }
+
+  @keyframes gentle-steam {
+    0% {
+      opacity: 0.4;
+      transform: translateY(2px);
+    }
+    50% {
+      opacity: 1;
+      transform: translateY(-2.5px);
+    }
+    100% {
+      opacity: 0.4;
+      transform: translateY(2px);
+    }
+  }
+
+  @keyframes gentle-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.08);
+    }
+  }
+
+  .grind-card:hover .grind-particles {
+    transform: scale(1.06) rotate(4deg);
+  }
+}
+
+.grind-particles {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+
+.ratio-bar-segment {
+  transition: width 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 /* Crisp Editorial Typography Rules */
 .display-hero {
   letter-spacing: -0.035em;
