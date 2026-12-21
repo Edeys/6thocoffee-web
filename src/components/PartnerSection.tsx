@@ -501,8 +501,8 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
                     className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-[var(--ink)] px-5 text-[12.5px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-white"
                   >
                     {lang === "vi"
-                      ? "Mở Zalo 0966 229 704 (tự chép phiếu)"
-                      : "Open Zalo 0966 229 704 (auto-copy)"}
+                      ? "Mở Zalo 0388 033 262 (tự chép phiếu)"
+                      : "Open Zalo 0388 033 262 (auto-copy)"}
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </a>
                 </div>

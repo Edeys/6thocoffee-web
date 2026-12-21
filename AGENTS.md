@@ -5,7 +5,7 @@
 - **OCOP 3★ Holder:** Hộ kinh doanh Trần Văn Thọ — `QĐ 02/QĐ-UBND` (issued `02/01/2024`, valid 36 months, UBND Huyện Di Linh).
 - **Food Safety (ATTP):** `09/2023/NNPTNT-DILINH` (issued `30/10/2023`, valid to `30/10/2026`; renewal under Co., Ltd. in progress — always note transparently).
 - **Address:** Số 230, Thôn Hiệp Thành 2, Xã Gia Hiệp, Tỉnh Lâm Đồng (pre-2025: Xã Tam Bố, Huyện Di Linh).
-- **Verified Channels:** Hotline `0388 033 262`, Zalo `0966 229 704`, Email `6thocoffee@gmail.com`, Shopee `https://shopee.vn/6thocoffee`, Facebook `https://www.facebook.com/6ThoCoffee`, TikTok `https://www.tiktok.com/@6thocoffee`. Do not invent Instagram/YouTube/Threads links or unverified elevation/cupping scores.
+- **Verified Channels:** Hotline `0388 033 262`, Zalo `0388 033 262`, Email `6thocoffee@gmail.com`, Shopee `https://shopee.vn/6thocoffee`, Facebook `https://www.facebook.com/6ThoCoffee`, TikTok `https://www.tiktok.com/@6thocoffee`. Do not invent Instagram/YouTube/Threads links or unverified elevation/cupping scores.
 
 ## 2. Verified Family & Team Portraits (Strict Identity Rules)
 Never substitute visitor photos or images with baked TikTok/poster captions into team slots:

@@ -8,8 +8,8 @@ export interface LocalizedText {
 export const BRAND_LINKS = {
   hotlineDisplay: "0388 033 262",
   hotlineTel: "tel:+84388033262",
-  zaloDisplay: "0966 229 704",
-  zaloUrl: "https://zalo.me/0966229704",
+  zaloDisplay: "0388 033 262",
+  zaloUrl: "https://zalo.me/0388033262",
   email: "6thocoffee@gmail.com",
   shopee: "https://shopee.vn/6thocoffee",
   facebook: "https://www.facebook.com/6ThoCoffee",
@@ -1179,8 +1179,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       en: "Is the farm in Gia Hiep or Tam Bo, Di Linh, and can partners visit?",
     },
     answer: {
-      vi: "Cả hai là cùng một vị trí nông trại 9 ha của gia đình tại Số 230, Thôn Hiệp Thành 2: theo sắp xếp hành chính mới từ năm 2025 thuộc Xã Gia Hiệp, Tỉnh Lâm Đồng (trước đây là Xã Tam Bố, Huyện Di Linh). Đối tác, chủ quán và khách yêu cà phê hoàn toàn có thể đặt lịch trước qua Zalo 0966 229 704 để ghé vườn vào mùa thu hái chín đỏ và tham quan xưởng sơ chế.",
-      en: "Both refer to the exact same 9-hectare family farm at 230 Hiep Thanh 2 Hamlet — officially Gia Hiep Commune, Lam Dong Province following the 2025 administrative update (formerly Tam Bo Commune, Di Linh District). Cafe partners and visitors are welcome to schedule farm visits via Zalo 0966 229 704.",
+      vi: "Cả hai là cùng một vị trí nông trại 9 ha của gia đình tại Số 230, Thôn Hiệp Thành 2: theo sắp xếp hành chính mới từ năm 2025 thuộc Xã Gia Hiệp, Tỉnh Lâm Đồng (trước đây là Xã Tam Bố, Huyện Di Linh). Đối tác, chủ quán và khách yêu cà phê hoàn toàn có thể đặt lịch trước qua Zalo 0388 033 262 để ghé vườn vào mùa thu hái chín đỏ và tham quan xưởng sơ chế.",
+      en: "Both refer to the exact same 9-hectare family farm at 230 Hiep Thanh 2 Hamlet — officially Gia Hiep Commune, Lam Dong Province following the 2025 administrative update (formerly Tam Bo Commune, Di Linh District). Cafe partners and visitors are welcome to schedule farm visits via Zalo 0388 033 262.",
     },
   },
 ];
