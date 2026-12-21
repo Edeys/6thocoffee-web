@@ -478,7 +478,7 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
                   </button>
                 </div>
 
-                <pre className="mt-3 whitespace-pre-wrap rounded-[3px] border border-[var(--line)] bg-white p-3 font-mono text-[11.5px] leading-[1.6] text-[var(--ink-2)]">
+                <pre className="mt-3 overflow-x-auto whitespace-pre-wrap break-words rounded-[3px] border border-[var(--line)] bg-white p-3 font-mono text-[11.5px] leading-[1.6] text-[var(--ink-2)]">
                   {submittedText}
                 </pre>
 

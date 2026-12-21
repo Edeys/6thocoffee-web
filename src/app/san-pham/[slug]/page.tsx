@@ -251,11 +251,14 @@ export default async function ProductDetailPage({
                 { k: "Quy cách đóng gói", v: lot.packSizes.vi },
                 { k: "Giá tham chiếu", v: lot.priceRef.vi },
               ].map((row) => (
-                <div key={row.k} className="grid grid-cols-12 gap-3 py-3">
-                  <dt className="col-span-4 font-mono text-[11px] uppercase tracking-[0.06em] text-[var(--ink-3)]">
+                <div
+                  key={row.k}
+                  className="grid grid-cols-1 gap-1 py-3 sm:grid-cols-12 sm:gap-3"
+                >
+                  <dt className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--ink-3)] sm:col-span-4 sm:text-[11px]">
                     {row.k}
                   </dt>
-                  <dd className="col-span-8 font-medium text-[var(--ink)]">
+                  <dd className="font-medium text-[var(--ink)] sm:col-span-8">
                     {row.v}
                   </dd>
                 </div>

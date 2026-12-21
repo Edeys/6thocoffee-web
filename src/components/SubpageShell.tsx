@@ -90,6 +90,31 @@ export default function SubpageShell({
             </a>
           </div>
         </div>
+
+        {/* Compact Mobile Quick-Nav Strip (< 768px) */}
+        <nav
+          aria-label="Điều hướng nhanh di động"
+          className="no-scrollbar flex items-center gap-4 overflow-x-auto border-t border-[var(--line)] bg-[var(--surface-subtle)] px-5 py-2.5 text-[12px] font-medium text-[var(--ink-2)] md:hidden"
+        >
+          <Link href="/#portfolio" className="shrink-0 whitespace-nowrap hover:text-[var(--ink)]">
+            Portfolio
+          </Link>
+          <Link href="/si-quan-ca-phe/" className="shrink-0 whitespace-nowrap hover:text-[var(--ink)]">
+            Giá sỉ & PDF
+          </Link>
+          <Link href="/nhat-ky-nong-trai/" className="shrink-0 whitespace-nowrap hover:text-[var(--ink)]">
+            Nhật ký Nông trại
+          </Link>
+          <a
+            href={BRAND_LINKS.shopee}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[var(--brand)]"
+          >
+            Shopee 4.9★
+            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+          </a>
+        </nav>
       </header>
 
       {/* Breadcrumb Bar */}

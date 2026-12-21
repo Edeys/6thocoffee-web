@@ -86,28 +86,22 @@ export default function OdometerBand({ lang }: OdometerBandProps) {
           </a>
         </div>
 
-        <div className="grid grid-cols-2 divide-y divide-[var(--line)] border-t border-[var(--line)] lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+        <div className="grid grid-cols-2 border-t border-l border-[var(--line)] lg:grid-cols-4">
           {METRICS.map((item, idx) => (
             <div
               key={item.value + idx}
-              className={`py-7 lg:py-8 ${
-                idx === 0
-                  ? "pr-4 lg:pr-8"
-                  : idx === METRICS.length - 1
-                  ? "pl-4 lg:pl-8"
-                  : "px-0 odd:pr-4 even:pl-4 lg:px-8"
-              }`}
+              className="border-r border-b border-[var(--line)] p-5 sm:p-6 lg:p-8"
             >
-              <div className="flex items-baseline gap-1 text-[clamp(2.1rem,4vw,3.35rem)] font-medium tracking-[-0.04em] text-[var(--ink)]">
+              <div className="flex items-baseline gap-1 text-[clamp(1.85rem,4vw,3.35rem)] font-medium tracking-[-0.04em] text-[var(--ink)]">
                 <RollingNumber value={item.value} active={visible} />
                 <span className="text-[0.44em] font-normal tracking-[-0.01em] text-[var(--ink-2)]">
                   {item.suffix[lang]}
                 </span>
               </div>
-              <p className="mt-2 text-[14px] font-medium text-[var(--ink)]">
+              <p className="mt-2 text-[13.5px] font-medium text-[var(--ink)] sm:text-[14px]">
                 {item.label[lang]}
               </p>
-              <p className="mt-1 text-[12.5px] leading-[1.5] text-[var(--ink-3)]">
+              <p className="mt-1 text-[12px] leading-[1.5] text-[var(--ink-3)] sm:text-[12.5px]">
                 {item.note[lang]}
               </p>
             </div>

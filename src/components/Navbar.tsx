@@ -91,7 +91,7 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
         </nav>
 
         {/* Right Actions */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           {/* Language Toggle */}
           <div
             className={`inline-flex items-center rounded-full p-0.5 text-[11px] font-mono ${
@@ -149,12 +149,12 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
           </a>
         </div>
 
-        {/* Mobile Menu Button */}
-        <div className="flex items-center gap-2 md:hidden">
+        {/* Mobile & Tablet Menu Button (< 1024px) */}
+        <div className="flex items-center gap-2 lg:hidden">
           <button
             type="button"
             onClick={() => onLangChange(lang === "vi" ? "en" : "vi")}
-            className={`cursor-pointer rounded-full px-2.5 py-1 font-mono text-[11px] uppercase ${
+            className={`cursor-pointer rounded-full px-3 py-1.5 font-mono text-[11px] uppercase ${
               isLight
                 ? "border border-[var(--line)] text-[var(--ink)]"
                 : "border border-white/30 text-white"
@@ -165,7 +165,7 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMenuOpen((v) => !v)}
-            className="cursor-pointer p-2"
+            className="cursor-pointer p-2.5"
             aria-label={lang === "vi" ? "Mở hoặc đóng menu" : "Toggle navigation menu"}
             aria-expanded={menuOpen}
           >
@@ -174,9 +174,9 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile & Tablet Drawer (< 1024px) */}
       {menuOpen && (
-        <div className="border-t border-[var(--line)] bg-white px-5 py-6 text-[var(--ink)] md:hidden">
+        <div className="border-t border-[var(--line)] bg-white px-5 py-6 text-[var(--ink)] shadow-lg lg:hidden">
           <nav aria-label={lang === "vi" ? "Điều hướng di động" : "Mobile navigation"} className="flex flex-col divide-y divide-[var(--line)]">
             {NAV_ITEMS.map((item) => (
               <a

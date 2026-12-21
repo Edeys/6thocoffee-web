@@ -149,12 +149,12 @@ export default function Hero({ lang }: HeroProps) {
           </div>
 
           {/* Bottom-Right Minimal Slide Control & Scroll Cue */}
-          <div className="flex items-end justify-between border-t border-white/20 pt-5 lg:col-span-4 lg:flex-col lg:items-end lg:border-t-0 lg:pt-0">
-            <div className="text-left lg:text-right">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-t border-white/20 pt-5 lg:col-span-4 lg:flex-col lg:items-end lg:border-t-0 lg:pt-0">
+            <div className="min-w-0 flex-1 text-left lg:flex-none lg:text-right">
               <div className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-white/70">
                 0{active + 1} / 0{SLIDES.length}
               </div>
-              <p className="mt-1 text-[12.5px] text-white/90">
+              <p className="mt-1 text-[12.5px] leading-[1.45] text-white/90">
                 {lang === "vi" ? SLIDES[active].captionVi : SLIDES[active].captionEn}
               </p>
               <div className="mt-2.5 flex items-center gap-1.5 lg:justify-end">
@@ -175,7 +175,7 @@ export default function Hero({ lang }: HeroProps) {
 
             <a
               href="#chi-so"
-              className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-white/80 transition-colors hover:text-white"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.14em] text-white/80 transition-colors hover:text-white lg:mt-6"
             >
               <span>{lang === "vi" ? "Cuộn xuống" : "Scroll"}</span>
               <ArrowDown className="h-3.5 w-3.5" aria-hidden="true" />
