@@ -112,33 +112,36 @@ export default function TerroirExplorer({ lang }: TerroirExplorerProps) {
             </div>
           </div>
 
-          {/* Right Live Technical Lot Sheet */}
-          <div className="grid gap-6 border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8 lg:col-span-8 lg:grid-cols-12">
-            {/* Image + Lot Header */}
-            <div className="lg:col-span-5 flex flex-col justify-between gap-4">
-              <div className="photo-frame aspect-square w-full rounded-[4px] border border-[var(--line)]">
+          {/* Right Live Technical Lot Sheet — Full-Bleed Architectural Split */}
+          <div className="grid overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--surface)] lg:col-span-8 lg:grid-cols-12">
+            {/* Full-Height Photo + Flush Flagship Strip */}
+            <div className="flex flex-col border-b border-[var(--line)] lg:col-span-6 lg:border-b-0 lg:border-r">
+              <div className="photo-frame relative aspect-[4/3] w-full lg:aspect-auto lg:min-h-[420px] lg:flex-1">
                 <img
                   src={current.image}
-                  width={900}
+                  width={1000}
                   height={900}
                   loading="lazy"
                   decoding="async"
                   alt={current.title[lang]}
                   className="h-full w-full object-cover"
                 />
+                <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 font-mono text-[10.5px] font-semibold tracking-[0.1em] text-[var(--ink)]">
+                  {current.code}
+                </span>
               </div>
-              <div className="border-t border-[var(--line)] pt-3">
+              <div className="border-t border-[var(--line)] bg-white px-5 py-4">
                 <span className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--ink-3)]">
                   {lang === "vi" ? "Dòng sản phẩm tiêu biểu" : "Flagship release"}
                 </span>
-                <p className="mt-1 text-[13.5px] font-medium text-[var(--ink)]">
+                <p className="mt-1 text-[14px] font-medium text-[var(--ink)]">
                   {current.flagship[lang]}
                 </p>
               </div>
             </div>
 
             {/* Technical Specs + Sensory */}
-            <div className="flex flex-col justify-between lg:col-span-7">
+            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-6">
               <div>
                 <span className="inline-block font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--brand)]">
                   {current.code} · {current.region[lang]}
