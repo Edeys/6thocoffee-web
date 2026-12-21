@@ -42,3 +42,10 @@ Never substitute visitor photos or images with baked TikTok/poster captions into
    ```powershell
    python scripts/deploy-dncloud.py
    ```
+
+## 5. Content-Editing Guardrails for Muse AI & Brand Team
+When assisting non-developer team members (e.g., Chị Trần Thị Lệ Bích via Muse AI) with content updates:
+- **Edit data files first:** Keep copy, products, team bios, prices, certificates, and FAQs inside `src/data/brand.ts` and articles/seasons inside `src/data/journal.ts`. Product pages (`/san-pham/[slug]/`), journal pages (`/nhat-ky-nong-trai/[slug]/`), and `sitemap.xml` generate automatically from those arrays.
+- **Image optimization rule:** Convert newly uploaded photos to WebP under `100 KB` in `public/images/real/` and append `?v=N` whenever overwriting an existing filename so Cloudflare edge caches refresh immediately.
+- **Preserve visual discipline:** Do NOT alter the `#1f5210` brand accent, pure-white monochrome OKLCH surfaces, 1px hairline layout, native `<dialog>`/`<details>` primitives, or SEO JSON-LD schemas unless explicitly requested.
+- **Safe publishing workflow:** Always create edits on a new branch and open a Pull Request against `main` so GitHub Actions verifies `npx tsc --noEmit` and `npm run build` before merging live. See `HANDOVER-CHI-BICH.md` for Vietnamese copy-paste prompt templates.

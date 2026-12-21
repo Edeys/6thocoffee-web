@@ -14,10 +14,9 @@ const NAV_ITEMS = [
   { href: "#cau-chuyen", vi: "Câu chuyện", en: "Story" },
   { href: "#quy-trinh", vi: "Quy trình", en: "Process" },
   { href: "#vung-trong", vi: "Vùng trồng", en: "Terroir" },
-  { href: "#nang-luc", vi: "Năng lực", en: "Capabilities" },
-  { href: "#nhan-su", vi: "Đội ngũ", en: "People" },
   { href: "#portfolio", vi: "Portfolio", en: "Portfolio" },
-  { href: "#kien-thuc", vi: "Kiến thức", en: "Guide" },
+  { href: "/si-quan-ca-phe/", vi: "Giá sỉ & B2B", en: "Wholesale" },
+  { href: "/nhat-ky-nong-trai/", vi: "Nhật ký", en: "Journal" },
 ];
 
 export default function Navbar({ lang, onLangChange }: NavbarProps) {

@@ -1,9 +1,12 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import type { Lang } from "@/data/brand";
 import {
   GRIND_LEVELS,
   PURITY_COMPARISON,
   FAQ_ITEMS,
 } from "@/data/brand";
+import { JOURNAL_POSTS } from "@/data/journal";
 import { GrindVisual, PuritySwatch } from "@/components/CoffeeVisuals";
 
 interface KnowledgeAndFAQProps {
@@ -181,11 +184,63 @@ export default function KnowledgeAndFAQ({ lang }: KnowledgeAndFAQProps) {
           </div>
         </div>
 
-        {/* PART C: Native <details> / <summary> Accessible Accordion FAQ */}
+        {/* PART C: Farm Journal Preview Strip (Multi-page SEO Hub) */}
+        <div className="scroll-reveal mt-16 border-t border-[var(--line)] pt-14">
+          <div className="flex flex-col justify-between gap-2 pb-6 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--brand)]">
+                {lang === "vi" ? "C · Nhật ký Nông trại Di Linh" : "C · Di Linh Farm Journal"}
+              </p>
+              <h3 className="mt-1.5 text-[20px] font-medium tracking-[-0.02em] text-[var(--ink)]">
+                {lang === "vi"
+                  ? "Đọc sâu hơn về câu chuyện 2 thế hệ & kỹ thuật chế biến"
+                  : "Deep dives into our two-generation craft & brewing"}
+              </h3>
+            </div>
+            <Link
+              href="/nhat-ky-nong-trai/"
+              className="inline-flex items-center gap-1 font-mono text-[11.5px] font-medium text-[var(--brand)] hover:text-[var(--ink)]"
+            >
+              <span>{lang === "vi" ? "Xem tất cả bài viết" : "All journal entries"}</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {JOURNAL_POSTS.map((post) => (
+              <Link
+                key={post.slug}
+                href={`/nhat-ky-nong-trai/${post.slug}/`}
+                className="group flex flex-col justify-between rounded-[4px] border border-[var(--line)] bg-[var(--surface-subtle)] p-5 transition-colors hover:border-[var(--ink)] hover:bg-white"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 font-mono text-[10.5px] uppercase tracking-[0.1em]">
+                    <span className="font-semibold text-[var(--brand)]">
+                      {post.category[lang]}
+                    </span>
+                    <span className="text-[var(--ink-3)]">{post.readTime[lang]}</span>
+                  </div>
+                  <h4 className="mt-2 text-[15.5px] font-semibold leading-[1.4] tracking-[-0.015em] text-[var(--ink)] group-hover:text-[var(--brand)]">
+                    {post.title[lang]}
+                  </h4>
+                  <p className="mt-2 text-[13px] leading-[1.55] text-[var(--ink-2)]">
+                    {post.excerpt[lang]}
+                  </p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[var(--ink)]">
+                  {lang === "vi" ? "Đọc bài" : "Read story"}
+                  <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        {/* PART D: Native <details> / <summary> Accessible Accordion FAQ */}
         <div className="scroll-reveal mt-16 grid gap-10 border-t border-[var(--line)] pt-14 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--brand)]">
-              {lang === "vi" ? "C · Câu hỏi thường gặp" : "C · Frequently Asked Questions"}
+              {lang === "vi" ? "D · Câu hỏi thường gặp" : "D · Frequently Asked Questions"}
             </p>
             <h3 className="mt-2 text-[22px] font-medium tracking-[-0.025em] text-[var(--ink)]">
               {lang === "vi"

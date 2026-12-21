@@ -538,3 +538,18 @@ button:tool-submit-active {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Clean A4 PDF Export for /si-quan-ca-phe/ Company Profile */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .cv-auto {
+    content-visibility: visible !important;
+  }
+}

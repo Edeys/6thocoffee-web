@@ -96,7 +96,8 @@ export default function Footer({ lang }: FooterProps) {
                 { href: "#nang-luc", vi: "Năng lực & Chứng nhận", en: "Capabilities & Proof" },
                 { href: "#nhan-su", vi: "Đội ngũ & Dấu ấn", en: "People & Milestones" },
                 { href: "#portfolio", vi: "Portfolio cà phê", en: "Coffee Portfolio" },
-                { href: "#kien-thuc", vi: "Cỡ xay & Kiến thức", en: "Grind Guide & FAQ" },
+                { href: "/si-quan-ca-phe/", vi: "Giá sỉ Quán & Hồ sơ PDF", en: "Wholesale & PDF Profile" },
+                { href: "/nhat-ky-nong-trai/", vi: "Nhật ký Nông trại", en: "Di Linh Farm Journal" },
               ].map((link) => (
                 <li key={link.href}>
                   <a

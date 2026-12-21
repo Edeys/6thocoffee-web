@@ -288,6 +288,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const cfToken = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
+
   return (
     <html
       lang="vi"
@@ -309,6 +311,13 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        {cfToken && (
+          <script
+            defer
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon={JSON.stringify({ token: cfToken })}
+          />
+        )}
       </body>
     </html>
   );

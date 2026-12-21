@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { Lang } from "@/data/brand";
 import { TERROIR_PROFILES } from "@/data/brand";
+import OriginMapAndSeasons from "@/components/OriginMapAndSeasons";
 
 interface TerroirExplorerProps {
   lang: Lang;
@@ -204,6 +205,9 @@ export default function TerroirExplorer({ lang }: TerroirExplorerProps) {
             </div>
           </div>
         </div>
+
+        {/* Architectural Origin Map + Interactive 12-Month Farm Harvest Calendar */}
+        <OriginMapAndSeasons lang={lang} />
       </div>
     </section>
   );

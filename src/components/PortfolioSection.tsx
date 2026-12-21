@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, X, Copy, Check } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, X, Copy, Check } from "lucide-react";
 import type { Lang, PortfolioLot, ProductCategory } from "@/data/brand";
 import { PORTFOLIO_LOTS, BRAND_LINKS } from "@/data/brand";
+import TasteFinderQuiz from "@/components/TasteFinderQuiz";
 
 interface PortfolioSectionProps {
   lang: Lang;
@@ -207,6 +209,9 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
             </article>
           ))}
         </div>
+
+        {/* 20-Second Interactive Taste Finder Quiz */}
+        <TasteFinderQuiz lang={lang} onInspectLot={(lot) => setSelectedLot(lot)} />
 
         {/* Minimalist Cold Brew Calculator Utility Strip */}
         <div className="mt-14 rounded-[4px] border border-[var(--line)] bg-white p-6 sm:p-8">
@@ -454,6 +459,17 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
                 {lang === "vi" ? "Mua lẻ trên Shopee" : "Buy Retail on Shopee"}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </a>
+              <Link
+                href={`/san-pham/${selectedLot.id}/`}
+                className="flex h-10 items-center justify-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-5 font-mono text-[11.5px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)] sm:col-span-2"
+              >
+                <span>
+                  {lang === "vi"
+                    ? "Mở trang chi tiết & link chia sẻ sản phẩm"
+                    : "Open full product page & shareable URL"}
+                </span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         )}
