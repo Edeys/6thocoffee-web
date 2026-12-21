@@ -439,6 +439,218 @@ dialog.native-drawer[open] {
 }
 
 /* =====================================================================
+   Tasting Sheet Drawer — Full-Height Fluid Layout
+   Fills the drawer edge-to-edge on every viewport height: compact on short
+   phones, progressively roomier on taller screens, with leftover space
+   shared evenly between blocks (never pooled as a blank tail under CTAs).
+   ===================================================================== */
+.tasting-sheet {
+  --sheet-g: max(0px, 100dvh - 640px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(8px + var(--sheet-g) * 0.02);
+  height: 100%;
+  overflow-y: auto;
+  background: #fff;
+  color: var(--ink);
+  padding: 16px;
+}
+
+.tasting-sheet__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: calc(12px + var(--sheet-g) * 0.025);
+  border-bottom: 1px solid var(--line);
+}
+
+.tasting-sheet__thumb {
+  width: min(calc(44px + var(--sheet-g) * 0.075), 92px);
+  height: min(calc(44px + var(--sheet-g) * 0.075), 92px);
+  flex-shrink: 0;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  object-fit: cover;
+}
+
+.tasting-sheet__meta {
+  font-family: var(--font-mono);
+  font-size: min(calc(10px + var(--sheet-g) * 0.004), 12px);
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tasting-sheet__title {
+  margin-top: 2px;
+  font-size: min(calc(18px + var(--sheet-g) * 0.028), 33px);
+  line-height: 1.18;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.tasting-sheet__subtitle {
+  margin-top: 2px;
+  font-size: min(calc(12px + var(--sheet-g) * 0.006), 15px);
+  line-height: 1.38;
+  color: var(--ink-2);
+}
+
+.tasting-sheet__specs {
+  font-size: min(calc(12px + var(--sheet-g) * 0.007), 15.5px);
+  line-height: 1.375;
+}
+
+.tasting-sheet__specs > div {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: baseline;
+  gap: 8px;
+  padding-block: min(calc(3px + var(--sheet-g) * 0.03), 26px);
+}
+
+.tasting-sheet__specs dt {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.tasting-sheet__specs dd {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.tasting-sheet__sensory {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  row-gap: min(calc(4px + var(--sheet-g) * 0.028), 16px);
+  padding: min(calc(8px + var(--sheet-g) * 0.03), 22px) min(calc(12px + var(--sheet-g) * 0.012), 20px);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.tasting-sheet__tip {
+  padding: min(calc(8px + var(--sheet-g) * 0.032), 26px) min(calc(12px + var(--sheet-g) * 0.012), 20px);
+  border-left: 2px solid var(--brand);
+  border-radius: 4px;
+  background: var(--surface);
+}
+
+.tasting-sheet__tip-label {
+  font-family: var(--font-mono);
+  font-size: min(calc(9.5px + var(--sheet-g) * 0.004), 12px);
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+
+.tasting-sheet__tip-text {
+  margin-top: 2px;
+  font-size: min(calc(12px + var(--sheet-g) * 0.007), 15.5px);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.tasting-sheet__cta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: calc(8px + var(--sheet-g) * 0.012);
+}
+
+.tasting-sheet__btn {
+  height: min(calc(40px + var(--sheet-g) * 0.035), 56px);
+  font-size: min(calc(12px + var(--sheet-g) * 0.005), 14px);
+}
+
+.tasting-sheet__link {
+  grid-column: span 2;
+  height: min(calc(32px + var(--sheet-g) * 0.032), 50px);
+  font-size: min(calc(10.5px + var(--sheet-g) * 0.004), 12.5px);
+}
+
+@media (min-width: 640px) {
+  .tasting-sheet {
+    gap: calc(10px + var(--sheet-g) * 0.03);
+    padding: 28px;
+  }
+
+  .tasting-sheet__head {
+    gap: 14px;
+    padding-bottom: calc(16px + var(--sheet-g) * 0.025);
+  }
+
+  .tasting-sheet__thumb {
+    width: min(calc(64px + var(--sheet-g) * 0.03), 92px);
+    height: min(calc(64px + var(--sheet-g) * 0.03), 92px);
+  }
+
+  .tasting-sheet__meta {
+    font-size: min(calc(10.5px + var(--sheet-g) * 0.004), 12px);
+    letter-spacing: 0.12em;
+  }
+
+  .tasting-sheet__title {
+    margin-top: 4px;
+    font-size: min(calc(22px + var(--sheet-g) * 0.025), 33px);
+  }
+
+  .tasting-sheet__subtitle {
+    font-size: min(calc(13px + var(--sheet-g) * 0.006), 15px);
+  }
+
+  .tasting-sheet__specs {
+    font-size: min(calc(13px + var(--sheet-g) * 0.007), 15.5px);
+  }
+
+  .tasting-sheet__specs > div {
+    grid-template-columns: 118px 1fr;
+    gap: 12px;
+    padding-block: min(calc(6px + var(--sheet-g) * 0.024), 24px);
+  }
+
+  .tasting-sheet__specs dt {
+    font-size: min(calc(10.5px + var(--sheet-g) * 0.003), 12px);
+    letter-spacing: 0.06em;
+  }
+
+  .tasting-sheet__sensory {
+    row-gap: min(calc(6px + var(--sheet-g) * 0.028), 16px);
+    padding: min(calc(10px + var(--sheet-g) * 0.03), 22px) min(calc(14px + var(--sheet-g) * 0.012), 20px);
+  }
+
+  .tasting-sheet__tip {
+    padding: min(calc(10px + var(--sheet-g) * 0.032), 26px) min(calc(14px + var(--sheet-g) * 0.012), 20px);
+  }
+
+  .tasting-sheet__tip-label {
+    font-size: min(calc(10px + var(--sheet-g) * 0.004), 12px);
+  }
+
+  .tasting-sheet__tip-text {
+    font-size: min(calc(13px + var(--sheet-g) * 0.007), 15.5px);
+    line-height: 1.5;
+  }
+
+  .tasting-sheet__btn {
+    font-size: min(calc(12.5px + var(--sheet-g) * 0.004), 14px);
+  }
+
+  .tasting-sheet__link {
+    height: min(calc(36px + var(--sheet-g) * 0.032), 50px);
+    font-size: min(calc(11px + var(--sheet-g) * 0.0035), 12.5px);
+  }
+}
+
+/* =====================================================================
    Native <details> / <summary> Smooth Accordion (FAQ)
    ===================================================================== */
 @supports (interpolate-size: allow-keywords) {

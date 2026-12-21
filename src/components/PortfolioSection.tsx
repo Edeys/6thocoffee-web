@@ -348,8 +348,8 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
         {...({ closedby: "any" } as Record<string, string>)}
       >
         {selectedLot && (
-          <div className="flex h-full flex-col overflow-y-auto bg-white px-4 py-3.5 sm:px-7 sm:py-6">
-            <div className="flex items-start justify-between gap-3 border-b border-[var(--line)] pb-3 sm:pb-4">
+          <div className="tasting-sheet">
+            <div className="tasting-sheet__head">
               <div className="flex min-w-0 items-start gap-3 sm:gap-3.5">
                 <img
                   src={selectedLot.image}
@@ -357,10 +357,10 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
                   height={128}
                   decoding="async"
                   alt={selectedLot.name[lang]}
-                  className="h-11 w-11 shrink-0 rounded-[4px] border border-[var(--line)] object-cover sm:h-16 sm:w-16"
+                  className="tasting-sheet__thumb"
                 />
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px] uppercase tracking-[0.1em] sm:text-[10.5px] sm:tracking-[0.12em]">
+                  <div className="tasting-sheet__meta flex flex-wrap items-center gap-x-2 gap-y-0.5">
                     <span className="text-[var(--brand)] font-semibold">
                       {selectedLot.code}
                     </span>
@@ -369,13 +369,10 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
                       {selectedLot.process[lang]}
                     </span>
                   </div>
-                  <h3
-                    id="lot-drawer-title"
-                    className="mt-0.5 text-[18px] font-semibold leading-[1.18] tracking-[-0.02em] text-[var(--ink)] sm:mt-1 sm:text-[22px]"
-                  >
+                  <h3 id="lot-drawer-title" className="tasting-sheet__title">
                     {selectedLot.name[lang]}
                   </h3>
-                  <p className="mt-0.5 text-[12px] leading-snug text-[var(--ink-2)] sm:text-[13px]">
+                  <p className="tasting-sheet__subtitle">
                     {selectedLot.subtitle[lang]}
                   </p>
                 </div>
@@ -392,7 +389,7 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
             </div>
 
             {/* Technical Spec Table */}
-            <dl className="divide-y divide-[var(--line)] border-b border-[var(--line)] text-[12px] leading-snug sm:text-[13px]">
+            <dl className="tasting-sheet__specs divide-y divide-[var(--line)] border-b border-[var(--line)]">
               {[
                 { k: lang === "vi" ? "Vùng trồng" : "Origin", v: selectedLot.origin[lang] },
                 { k: lang === "vi" ? "Thành phần" : "Composition", v: selectedLot.composition[lang] },
@@ -401,22 +398,15 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
                 { k: lang === "vi" ? "Quy cách" : "Packaging", v: selectedLot.packSizes[lang] },
                 { k: lang === "vi" ? "Giá tham chiếu" : "Reference Price", v: selectedLot.priceRef[lang] },
               ].map((row) => (
-                <div
-                  key={row.k}
-                  className="grid grid-cols-[84px_1fr] items-baseline gap-2 py-[3px] sm:grid-cols-12 sm:gap-3 sm:py-2"
-                >
-                  <dt className="font-mono text-[9.5px] uppercase tracking-[0.05em] text-[var(--ink-3)] sm:col-span-3 sm:text-[10.5px] sm:tracking-[0.06em]">
-                    {row.k}
-                  </dt>
-                  <dd className="font-medium text-[var(--ink)] sm:col-span-9">
-                    {row.v}
-                  </dd>
+                <div key={row.k}>
+                  <dt>{row.k}</dt>
+                  <dd>{row.v}</dd>
                 </div>
               ))}
             </dl>
 
             {/* Sensory Breakdown */}
-            <div className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] px-3 py-2 sm:mt-3 sm:gap-y-1.5 sm:px-3.5 sm:py-2.5">
+            <div className="tasting-sheet__sensory">
               <MiniMeter
                 label={lang === "vi" ? "Đậm đắng" : "Body"}
                 val={selectedLot.sensory.bitterness}
@@ -433,22 +423,22 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
             </div>
 
             {/* Brew Tip */}
-            <div className="mt-2.5 rounded-[4px] border-l-2 border-[var(--brand)] bg-[var(--surface)] px-3 py-2 sm:mt-3 sm:px-3.5 sm:py-2.5">
-              <p className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-[var(--brand)] sm:text-[10px]">
+            <div className="tasting-sheet__tip">
+              <p className="tasting-sheet__tip-label">
                 {lang === "vi" ? "Gợi ý chọn gu & pha chế" : "Brewing & selection note"}
               </p>
-              <p className="mt-0.5 text-[12px] leading-[1.45] text-[var(--ink-2)] sm:text-[13px] sm:leading-[1.5]">
+              <p className="tasting-sheet__tip-text">
                 {selectedLot.brewTip[lang]}
               </p>
             </div>
 
             {/* Clean CTAs */}
-            <div className="mt-2.5 grid grid-cols-2 gap-2 sm:mt-4">
+            <div className="tasting-sheet__cta">
               <a
                 href={BRAND_LINKS.zaloUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 items-center justify-center text-center rounded-full bg-[var(--ink)] px-2 text-[12px] font-medium leading-tight text-white transition-colors hover:bg-[var(--brand)] sm:px-5 sm:text-[12.5px]"
+                className="tasting-sheet__btn flex items-center justify-center text-center rounded-full bg-[var(--ink)] px-2 font-medium leading-tight text-white transition-colors hover:bg-[var(--brand)] sm:px-5"
               >
                 {lang === "vi" ? "Đặt / Xin mẫu qua Zalo" : "Order / Sample via Zalo"}
               </a>
@@ -456,14 +446,14 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
                 href={BRAND_LINKS.shopee}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-10 items-center justify-center gap-1 rounded-full border border-[var(--line)] px-2 text-[12px] font-medium leading-tight text-[var(--ink)] transition-colors hover:border-[var(--ink)] sm:gap-1.5 sm:px-5 sm:text-[12.5px]"
+                className="tasting-sheet__btn flex items-center justify-center gap-1 rounded-full border border-[var(--line)] px-2 font-medium leading-tight text-[var(--ink)] transition-colors hover:border-[var(--ink)] sm:gap-1.5 sm:px-5"
               >
                 {lang === "vi" ? "Mua lẻ trên Shopee" : "Buy Retail on Shopee"}
                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
               </a>
               <Link
                 href={`/san-pham/${selectedLot.id}/`}
-                className="col-span-2 flex h-8 items-center justify-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 font-mono text-[10.5px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)] sm:h-9 sm:px-5 sm:text-[11px]"
+                className="tasting-sheet__link flex items-center justify-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 font-mono font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)] sm:px-5"
               >
                 <span>
                   {lang === "vi"
