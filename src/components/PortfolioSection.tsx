@@ -20,15 +20,15 @@ const FILTERS: { key: ProductCategory; vi: string; en: string }[] = [
 
 function MiniMeter({ label, val }: { label: string; val: number }) {
   return (
-    <div className="flex items-center justify-between gap-3 text-[11.5px]">
-      <span className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--ink-3)]">
+    <div className="flex items-center justify-between gap-1.5 text-[11.5px] sm:gap-3">
+      <span className="whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.02em] text-[var(--ink-3)] sm:text-[10.5px] sm:tracking-[0.06em]">
         {label}
       </span>
-      <div className="flex items-center gap-1" aria-label={`${label}: ${val}/5`}>
+      <div className="flex items-center gap-[2px] sm:gap-1" aria-label={`${label}: ${val}/5`}>
         {[1, 2, 3, 4, 5].map((n) => (
           <span
             key={n}
-            className={`h-1.5 w-3.5 ${
+            className={`h-1.5 w-2.5 sm:w-3.5 ${
               n <= val ? "bg-[var(--ink)]" : "bg-[var(--line)]"
             }`}
           />
@@ -348,32 +348,42 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
         {...({ closedby: "any" } as Record<string, string>)}
       >
         {selectedLot && (
-          <div className="flex h-full flex-col overflow-y-auto bg-white p-6 sm:p-8">
-            <div className="flex items-start justify-between gap-4 border-b border-[var(--line)] pb-5">
-              <div>
-                <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em]">
-                  <span className="text-[var(--brand)] font-semibold">
-                    {selectedLot.code}
-                  </span>
-                  <span className="text-[var(--ink-3)]">·</span>
-                  <span className="text-[var(--ink-3)]">
-                    {selectedLot.process[lang]}
-                  </span>
+          <div className="flex h-full flex-col overflow-y-auto bg-white px-4 py-3.5 sm:px-7 sm:py-6">
+            <div className="flex items-start justify-between gap-3 border-b border-[var(--line)] pb-3 sm:pb-4">
+              <div className="flex min-w-0 items-start gap-3 sm:gap-3.5">
+                <img
+                  src={selectedLot.image}
+                  width={128}
+                  height={128}
+                  decoding="async"
+                  alt={selectedLot.name[lang]}
+                  className="h-11 w-11 shrink-0 rounded-[4px] border border-[var(--line)] object-cover sm:h-16 sm:w-16"
+                />
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[10px] uppercase tracking-[0.1em] sm:text-[10.5px] sm:tracking-[0.12em]">
+                    <span className="text-[var(--brand)] font-semibold">
+                      {selectedLot.code}
+                    </span>
+                    <span className="text-[var(--ink-3)]">·</span>
+                    <span className="text-[var(--ink-3)]">
+                      {selectedLot.process[lang]}
+                    </span>
+                  </div>
+                  <h3
+                    id="lot-drawer-title"
+                    className="mt-0.5 text-[18px] font-semibold leading-[1.18] tracking-[-0.02em] text-[var(--ink)] sm:mt-1 sm:text-[22px]"
+                  >
+                    {selectedLot.name[lang]}
+                  </h3>
+                  <p className="mt-0.5 text-[12px] leading-snug text-[var(--ink-2)] sm:text-[13px]">
+                    {selectedLot.subtitle[lang]}
+                  </p>
                 </div>
-                <h3
-                  id="lot-drawer-title"
-                  className="mt-1.5 text-[24px] font-semibold tracking-[-0.025em] text-[var(--ink)]"
-                >
-                  {selectedLot.name[lang]}
-                </h3>
-                <p className="mt-1 text-[14px] text-[var(--ink-2)]">
-                  {selectedLot.subtitle[lang]}
-                </p>
               </div>
-              <form method="dialog">
+              <form method="dialog" className="shrink-0">
                 <button
                   type="submit"
-                  className="cursor-pointer rounded-full border border-[var(--line)] p-2 text-[var(--ink)] hover:bg-[var(--surface)]"
+                  className="cursor-pointer rounded-full border border-[var(--line)] p-1.5 text-[var(--ink)] hover:bg-[var(--surface)]"
                   aria-label={lang === "vi" ? "Đóng hồ sơ hạt" : "Close tasting sheet"}
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
@@ -381,19 +391,8 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
               </form>
             </div>
 
-            <div className="mt-5 overflow-hidden rounded-[4px] border border-[var(--line)]">
-              <img
-                src={selectedLot.image}
-                width={900}
-                height={560}
-                decoding="async"
-                alt={selectedLot.name[lang]}
-                className="aspect-[16/10] w-full object-cover"
-              />
-            </div>
-
             {/* Technical Spec Table */}
-            <dl className="mt-6 divide-y divide-[var(--line)] border-y border-[var(--line)] text-[13.5px]">
+            <dl className="divide-y divide-[var(--line)] border-b border-[var(--line)] text-[12px] leading-snug sm:text-[13px]">
               {[
                 { k: lang === "vi" ? "Vùng trồng" : "Origin", v: selectedLot.origin[lang] },
                 { k: lang === "vi" ? "Thành phần" : "Composition", v: selectedLot.composition[lang] },
@@ -404,12 +403,12 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
               ].map((row) => (
                 <div
                   key={row.k}
-                  className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-12 sm:gap-3"
+                  className="grid grid-cols-[84px_1fr] items-baseline gap-2 py-[3px] sm:grid-cols-12 sm:gap-3 sm:py-2"
                 >
-                  <dt className="font-mono text-[10.5px] uppercase tracking-[0.06em] text-[var(--ink-3)] sm:col-span-4 sm:text-[11px]">
+                  <dt className="font-mono text-[9.5px] uppercase tracking-[0.05em] text-[var(--ink-3)] sm:col-span-3 sm:text-[10.5px] sm:tracking-[0.06em]">
                     {row.k}
                   </dt>
-                  <dd className="font-medium text-[var(--ink)] sm:col-span-8">
+                  <dd className="font-medium text-[var(--ink)] sm:col-span-9">
                     {row.v}
                   </dd>
                 </div>
@@ -417,7 +416,7 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
             </dl>
 
             {/* Sensory Breakdown */}
-            <div className="mt-5 grid grid-cols-2 gap-3 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] p-4">
+            <div className="mt-2.5 grid grid-cols-2 gap-x-4 gap-y-1 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] px-3 py-2 sm:mt-3 sm:gap-y-1.5 sm:px-3.5 sm:py-2.5">
               <MiniMeter
                 label={lang === "vi" ? "Đậm đắng" : "Body"}
                 val={selectedLot.sensory.bitterness}
@@ -434,22 +433,22 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
             </div>
 
             {/* Brew Tip */}
-            <div className="mt-5 rounded-[4px] border-l-2 border-[var(--brand)] bg-[var(--surface)] px-4 py-3.5">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--brand)]">
+            <div className="mt-2.5 rounded-[4px] border-l-2 border-[var(--brand)] bg-[var(--surface)] px-3 py-2 sm:mt-3 sm:px-3.5 sm:py-2.5">
+              <p className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-[var(--brand)] sm:text-[10px]">
                 {lang === "vi" ? "Gợi ý chọn gu & pha chế" : "Brewing & selection note"}
               </p>
-              <p className="mt-1 text-[13.5px] leading-[1.6] text-[var(--ink-2)]">
+              <p className="mt-0.5 text-[12px] leading-[1.45] text-[var(--ink-2)] sm:text-[13px] sm:leading-[1.5]">
                 {selectedLot.brewTip[lang]}
               </p>
             </div>
 
             {/* Clean CTAs */}
-            <div className="mt-7 grid gap-2.5 sm:grid-cols-2">
+            <div className="mt-2.5 grid grid-cols-2 gap-2 sm:mt-4">
               <a
                 href={BRAND_LINKS.zaloUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-11 items-center justify-center rounded-full bg-[var(--ink)] px-5 text-[13px] font-medium text-white transition-colors hover:bg-[var(--brand)]"
+                className="flex h-10 items-center justify-center text-center rounded-full bg-[var(--ink)] px-2 text-[12px] font-medium leading-tight text-white transition-colors hover:bg-[var(--brand)] sm:px-5 sm:text-[12.5px]"
               >
                 {lang === "vi" ? "Đặt / Xin mẫu qua Zalo" : "Order / Sample via Zalo"}
               </a>
@@ -457,21 +456,21 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
                 href={BRAND_LINKS.shopee}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-11 items-center justify-center gap-1.5 rounded-full border border-[var(--line)] px-5 text-[13px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
+                className="flex h-10 items-center justify-center gap-1 rounded-full border border-[var(--line)] px-2 text-[12px] font-medium leading-tight text-[var(--ink)] transition-colors hover:border-[var(--ink)] sm:gap-1.5 sm:px-5 sm:text-[12.5px]"
               >
                 {lang === "vi" ? "Mua lẻ trên Shopee" : "Buy Retail on Shopee"}
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
               </a>
               <Link
                 href={`/san-pham/${selectedLot.id}/`}
-                className="flex h-10 items-center justify-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-5 font-mono text-[11.5px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)] sm:col-span-2"
+                className="col-span-2 flex h-8 items-center justify-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 font-mono text-[10.5px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)] sm:h-9 sm:px-5 sm:text-[11px]"
               >
                 <span>
                   {lang === "vi"
                     ? "Mở trang chi tiết & link chia sẻ sản phẩm"
                     : "Open full product page & shareable URL"}
                 </span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </Link>
             </div>
           </div>
