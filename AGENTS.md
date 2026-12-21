@@ -23,6 +23,7 @@ Never substitute visitor photos or images with baked TikTok/poster captions into
   - Forms use `:user-invalid` / `:user-valid` (excluding range inputs), `field-sizing: content` on textareas, visible inline error text (`aria-invalid`, `aria-describedby`), and declarative WebMCP attributes (`toolname`, `tooldescription`, `toolparamdescription` — never `toolautosubmit`).
   - Typography uses `text-wrap: balance` on headings and `text-wrap: pretty` on body copy.
 - **Performance & SEO Discipline:**
+  - Fonts are self-hosted in `public/fonts/` + `src/app/fonts.css`; never reintroduce `next/font/google` network fetching because GitHub Actions CI must build reliably without external font requests.
   - Hero Slide 1 LCP image (`hero-drying.webp` / `hero-drying-800.webp`) must be preloaded in `src/app/layout.tsx` with `imageSrcSet`, `imageSizes="100vw"`, and `fetchPriority="high"` (never `loading="lazy"`).
   - All below-the-fold images carry explicit `width`, `height`, `loading="lazy"`, `decoding="async"`, and stay under `100 KB` (WebP). Below-the-fold sections use `.cv-auto` (`content-visibility: auto`).
   - Social cards point to `/images/og-6thocoffee.jpg` (`1200×630`). JSON-LD uses `Organization`, `LocalBusiness`, `WebSite`, and `ItemList` of `Product` (with `hasCertification` for OCOP 3★); never add deprecated `HowTo` schema.

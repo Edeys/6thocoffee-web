@@ -1,28 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Be_Vietnam_Pro, IBM_Plex_Mono, Newsreader } from "next/font/google";
+import "./fonts.css";
 import "./globals.css";
-
-const beVietnam = Be_Vietnam_Pro({
-  subsets: ["latin", "vietnamese"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-be-vietnam",
-  display: "swap",
-});
-
-const newsreader = Newsreader({
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
-
-const ibmMono = IBM_Plex_Mono({
-  subsets: ["latin", "vietnamese"],
-  weight: ["400", "500", "600"],
-  variable: "--font-ibm-mono",
-  display: "swap",
-});
 
 export const viewport: Viewport = {
   themeColor: "#1f5210",
@@ -291,10 +269,7 @@ export default function RootLayout({
   const cfToken = process.env.NEXT_PUBLIC_CF_BEACON_TOKEN;
 
   return (
-    <html
-      lang="vi"
-      className={`${beVietnam.variable} ${newsreader.variable} ${ibmMono.variable}`}
-    >
+    <html lang="vi">
       <head>
         <link
           rel="preload"

@@ -4,11 +4,15 @@ Chào chị Bích! Toàn bộ mã nguồn website **`https://6thocoffee.com/`** 
 
 ---
 
-## 1. Bắt đầu nhanh trong 3 bước
+## 1. Bắt đầu nhanh trong 4 bước
 
-1. **Nhận quyền truy cập GitHub:** Chấp nhận lời mời vào kho mã nguồn `Edeys/6thocoffee-web` (từ email GitHub của chị).
-2. **Mở dự án trong Muse AI:** Kết nối GitHub và mở kho `6thocoffee-web` (hoặc kéo về máy làm workspace của Muse AI).
-3. **Nhắn bằng tiếng Việt cho Muse AI** theo các câu lệnh mẫu bên dưới → nhờ Muse AI **tạo Pull Request (PR)** thay vì đẩy thẳng vào `main` → GitHub tự kiểm tra lỗi build (`✓`), bấm **Merge** là website tự cập nhật!
+1. **Có tài khoản GitHub cá nhân:** Nếu chưa có, tạo miễn phí tại [github.com/signup](https://github.com/signup) rồi gửi tên đăng nhập (username) cho anh Lợi.
+2. **Nhận quyền truy cập kho mã nguồn:** Mở email lời mời từ GitHub (hoặc vào `https://github.com/Edeys/6thocoffee-web`) và bấm **Accept invitation** để vào kho mã nguồn riêng tư `Edeys/6thocoffee-web`. *(Tuyệt đối không chia sẻ mật khẩu GitHub cho bất kỳ ai.)*
+3. **Kết nối Muse AI với GitHub:** Trong Muse AI, vào phần kết nối GitHub / nguồn dự án → cấp quyền cho Muse AI truy cập kho `6thocoffee-web` (chọn đúng repo này). Nếu Muse AI chạy theo thư mục trên máy, nhờ anh Lợi clone repo về máy rồi mở đúng thư mục dự án trong Muse AI.
+4. **Bắt đầu sửa an toàn:** Nhắn bằng tiếng Việt cho Muse AI theo các câu lệnh mẫu bên dưới → luôn yêu cầu Muse AI **tạo nhánh mới + Pull Request (PR)** thay vì đẩy thẳng vào `main` → chờ GitHub báo tick xanh `✓` → bấm **Merge** là website tự động cập nhật sau khoảng 1 phút.
+
+> **Câu lệnh mở đầu nên gửi Muse AI ở lần đầu tiên:**
+> *"Hãy đọc kỹ 2 file `AGENTS.md` và `HANDOVER-CHI-BICH.md` trong dự án này trước khi làm. Mọi thay đổi nội dung phải tạo nhánh mới và mở Pull Request vào `main`, không sửa trực tiếp trên `main`. Sau khi sửa xong, báo lại file nào đã đổi và chờ tôi duyệt."*
 
 ---
 
@@ -49,6 +53,9 @@ Chào chị Bích! Toàn bộ mã nguồn website **`https://6thocoffee.com/`** 
 ## 4. Quy trình xuất bản lên `https://6thocoffee.com/` (Không sợ hỏng web)
 
 1. Muse AI chỉnh sửa xong sẽ tạo **Pull Request (PR)** trên GitHub.
-2. Hệ thống tự động chạy kiểm tra (`Build & Typecheck`). Khi thấy dấu tick xanh `✓`, chỉ cần bấm **Merge pull request**.
-3. Nếu đã cấu hình tự động xuất bản trong GitHub Secrets (`DNCLOUD_FTP_HOST`, `DNCLOUD_FTP_USER`, `DNCLOUD_FTP_PASS`, `DNCLOUD_FTP_DIR`), website `https://6thocoffee.com/` sẽ **tự động cập nhật sau ~1 phút** mà không cần thao tác tay!
-4. **Cần lấy Hồ sơ Năng lực (PDF) gửi đối tác?** Chỉ cần mở `https://6thocoffee.com/si-quan-ca-phe/` trên trình duyệt và bấm nút **"In / Lưu Hồ sơ Năng lực (PDF)"** — trang đã được căn sẵn khổ A4 gọn đẹp.
+2. Hệ thống tự động chạy kiểm tra (`Type-check` + `Build static export`). Khi thấy dấu tick xanh `✓`, bấm **Merge pull request**.
+3. Nếu ô kiểm tra báo dấu đỏ `✗`: **chưa bấm Merge**. Chỉ cần nhắn Muse AI *"Build đang lỗi, đọc log lỗi và sửa lại giúp tôi"* rồi chờ kiểm tra lại.
+4. Sau khi Merge vào `main`, GitHub Actions tự build và đẩy bản mới lên DNCloud — website `https://6thocoffee.com/` tự cập nhật sau khoảng 1 phút.
+5. **Cần lấy Hồ sơ Năng lực (PDF) gửi đối tác?** Chỉ cần mở `https://6thocoffee.com/si-quan-ca-phe/` trên trình duyệt và bấm nút **"In / Lưu Hồ sơ Năng lực (PDF)"** — trang đã được căn sẵn khổ A4 gọn đẹp.
+
+> **Muốn chắc chắn hơn:** Có thể nhờ Muse AI tạo PR, rồi báo anh Lợi xem qua trước khi bấm Merge. Không cần cài phần mềm lập trình trên máy chị — tất cả thao tác nằm trong Muse AI và trình duyệt GitHub.
