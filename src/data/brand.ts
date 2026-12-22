@@ -704,6 +704,7 @@ export interface PortfolioLot {
   };
   brewTip: LocalizedText;
   image: string;
+  shopeeUrl?: string;
 }
 
 export const PORTFOLIO_LOTS: PortfolioLot[] = [

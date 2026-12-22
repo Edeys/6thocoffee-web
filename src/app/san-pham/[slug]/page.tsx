@@ -10,6 +10,10 @@ import {
 } from "@/data/brand";
 import SubpageShell from "@/components/SubpageShell";
 import { BlendRatioBar } from "@/components/CoffeeVisuals";
+import {
+  OutboundClickTrackingLink,
+  ShopeeClickTrackingLink,
+} from "@/components/ShopeeClickTracking";
 
 export function generateStaticParams() {
   return PORTFOLIO_LOTS.map((lot) => ({ slug: lot.id }));
@@ -285,23 +289,26 @@ export default async function ProductDetailPage({
 
             {/* Direct Action Buttons */}
             <div className="mt-8 flex flex-wrap gap-3">
-              <a
+              <OutboundClickTrackingLink
                 href={BRAND_LINKS.zaloUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                eventType="zalo_click"
+                clickSource="product_page"
+                productId={lot.id}
+                productName={lot.name.vi}
                 className="inline-flex h-12 items-center justify-center rounded-full bg-[var(--ink)] px-6 text-[13.5px] font-medium text-white transition-colors hover:bg-[var(--brand)]"
               >
                 Đặt hàng / Xin mẫu qua Zalo {BRAND_LINKS.zaloDisplay}
-              </a>
-              <a
-                href={BRAND_LINKS.shopee}
-                target="_blank"
-                rel="noopener noreferrer"
+              </OutboundClickTrackingLink>
+              <ShopeeClickTrackingLink
+                href={lot.shopeeUrl ?? BRAND_LINKS.shopee}
+                productId={lot.id}
+                productName={lot.name.vi}
+                clickSource="product_page"
                 className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full border border-[var(--ink)] px-6 text-[13.5px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-white"
               >
                 <span>Mua lẻ trên Shopee (4.9★)</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              </ShopeeClickTrackingLink>
               <Link
                 href="/si-quan-ca-phe/"
                 className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full border border-[var(--line)] px-5 text-[13px] font-medium text-[var(--ink-2)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)]"

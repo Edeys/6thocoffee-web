@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, RotateCcw, Sparkles } from "lucide-react";
 import type { Lang, PortfolioLot } from "@/data/brand";
 import { BRAND_LINKS, PORTFOLIO_LOTS } from "@/data/brand";
+import { ShopeeClickTrackingLink } from "@/components/ShopeeClickTracking";
 
 interface TasteFinderQuizProps {
   lang: Lang;
@@ -291,15 +292,16 @@ export default function TasteFinderQuiz({
                   {lang === "vi" ? "Xem trang sản phẩm" : "Open product page"}
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
-                <a
-                  href={BRAND_LINKS.shopee}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <ShopeeClickTrackingLink
+                  href={matchedLot.shopeeUrl ?? BRAND_LINKS.shopee}
+                  productId={matchedLot.id}
+                  productName={matchedLot.name.vi}
+                  clickSource="taste_quiz"
                   className="inline-flex h-10 items-center justify-center gap-1 rounded-full border border-[var(--line)] bg-white px-4 text-[12.5px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
                 >
                   Shopee
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+                </ShopeeClickTrackingLink>
                 {onInspectLot && (
                   <button
                     type="button"

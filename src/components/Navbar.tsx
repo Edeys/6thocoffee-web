@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import type { Lang } from "@/data/brand";
 import { BRAND_LINKS } from "@/data/brand";
+import { OutboundClickTrackingLink } from "@/components/ShopeeClickTracking";
 
 interface NavbarProps {
   lang: Lang;
@@ -125,17 +126,17 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
             })}
           </div>
 
-          <a
+          <OutboundClickTrackingLink
             href={BRAND_LINKS.shopee}
-            target="_blank"
-            rel="noopener noreferrer"
+            eventType="shopee_store_click"
+            clickSource="navbar_desktop"
             className={`inline-flex items-center gap-1 px-3 py-2 text-[12.5px] font-medium transition-opacity hover:opacity-70 ${
               isLight ? "text-[var(--ink-2)]" : "text-white/85"
             }`}
           >
             Shopee
             <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
+          </OutboundClickTrackingLink>
 
           <a
             href="#hop-tac"
@@ -197,15 +198,15 @@ export default function Navbar({ lang, onLangChange }: NavbarProps) {
             >
               {lang === "vi" ? "Hợp tác & Xin mẫu thử" : "Partner & Sample Request"}
             </a>
-            <a
+            <OutboundClickTrackingLink
               href={BRAND_LINKS.shopee}
-              target="_blank"
-              rel="noopener noreferrer"
+              eventType="shopee_store_click"
+              clickSource="navbar_mobile"
               className="flex h-11 items-center justify-center gap-1.5 rounded-full border border-[var(--line)] text-[13.5px] font-medium text-[var(--ink)]"
             >
               {lang === "vi" ? "Gian hàng Shopee chính hãng" : "Official Shopee Store"}
               <ArrowUpRight className="h-4 w-4" />
-            </a>
+            </OutboundClickTrackingLink>
           </div>
         </div>
       )}

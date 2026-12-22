@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { BRAND_LINKS, COMPANY_META } from "@/data/brand";
+import { OutboundClickTrackingLink } from "@/components/ShopeeClickTracking";
 
 interface SubpageShellProps {
   children: React.ReactNode;
@@ -61,15 +62,15 @@ export default function SubpageShell({
             >
               Nhật ký Nông trại
             </Link>
-            <a
+            <OutboundClickTrackingLink
               href={BRAND_LINKS.shopee}
-              target="_blank"
-              rel="noopener noreferrer"
+              eventType="shopee_store_click"
+              clickSource="subpage_header"
               className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--ink-2)] hover:text-[var(--ink)]"
             >
               Shopee
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            </OutboundClickTrackingLink>
           </nav>
 
           <div className="flex items-center gap-2.5">
@@ -80,14 +81,14 @@ export default function SubpageShell({
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Trang chủ</span>
             </Link>
-            <a
+            <OutboundClickTrackingLink
               href={BRAND_LINKS.zaloUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              eventType="zalo_click"
+              clickSource="subpage_header"
               className="hidden h-9 items-center justify-center rounded-full bg-[var(--ink)] px-4 text-[12.5px] font-medium text-white transition-colors hover:bg-[var(--brand)] sm:inline-flex"
             >
               Zalo {BRAND_LINKS.zaloDisplay}
-            </a>
+            </OutboundClickTrackingLink>
           </div>
         </div>
 
@@ -105,15 +106,15 @@ export default function SubpageShell({
           <Link href="/nhat-ky-nong-trai/" className="shrink-0 whitespace-nowrap hover:text-[var(--ink)]">
             Nhật ký Nông trại
           </Link>
-          <a
+          <OutboundClickTrackingLink
             href={BRAND_LINKS.shopee}
-            target="_blank"
-            rel="noopener noreferrer"
+            eventType="shopee_store_click"
+            clickSource="subpage_mobile_strip"
             className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[var(--brand)]"
           >
             Shopee 4.9★
             <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-          </a>
+          </OutboundClickTrackingLink>
         </nav>
       </header>
 
@@ -169,14 +170,14 @@ export default function SubpageShell({
             >
               Nhật ký Nông trại
             </Link>
-            <a
+            <OutboundClickTrackingLink
               href={BRAND_LINKS.shopee}
-              target="_blank"
-              rel="noopener noreferrer"
+              eventType="shopee_store_click"
+              clickSource="subpage_footer"
               className="rounded-full border border-white/20 px-4 py-1.5 font-mono text-[11px] text-white/85 hover:border-white"
             >
               Shopee 4.9★
-            </a>
+            </OutboundClickTrackingLink>
           </div>
         </div>
       </footer>

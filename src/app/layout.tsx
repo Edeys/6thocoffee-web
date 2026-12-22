@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { ReferralAttributionCapture } from "@/components/ShopeeClickTracking";
 import "./fonts.css";
 import "./globals.css";
 
@@ -281,6 +282,7 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <ReferralAttributionCapture />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

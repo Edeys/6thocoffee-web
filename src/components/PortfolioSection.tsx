@@ -6,6 +6,10 @@ import { ArrowRight, ArrowUpRight, X, Copy, Check } from "lucide-react";
 import type { Lang, PortfolioLot, ProductCategory } from "@/data/brand";
 import { PORTFOLIO_LOTS, BRAND_LINKS } from "@/data/brand";
 import TasteFinderQuiz from "@/components/TasteFinderQuiz";
+import {
+  OutboundClickTrackingLink,
+  ShopeeClickTrackingLink,
+} from "@/components/ShopeeClickTracking";
 
 interface PortfolioSectionProps {
   lang: Lang;
@@ -434,23 +438,26 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
 
             {/* Clean CTAs */}
             <div className="tasting-sheet__cta">
-              <a
+              <OutboundClickTrackingLink
                 href={BRAND_LINKS.zaloUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                eventType="zalo_click"
+                clickSource="portfolio_modal"
+                productId={selectedLot.id}
+                productName={selectedLot.name.vi}
                 className="tasting-sheet__btn flex items-center justify-center text-center rounded-full bg-[var(--ink)] px-2 font-medium leading-tight text-white transition-colors hover:bg-[var(--brand)] sm:px-5"
               >
                 {lang === "vi" ? "Đặt / Xin mẫu qua Zalo" : "Order / Sample via Zalo"}
-              </a>
-              <a
-                href={BRAND_LINKS.shopee}
-                target="_blank"
-                rel="noopener noreferrer"
+              </OutboundClickTrackingLink>
+              <ShopeeClickTrackingLink
+                href={selectedLot.shopeeUrl ?? BRAND_LINKS.shopee}
+                productId={selectedLot.id}
+                productName={selectedLot.name.vi}
+                clickSource="portfolio_modal"
                 className="tasting-sheet__btn flex items-center justify-center gap-1 rounded-full border border-[var(--line)] px-2 font-medium leading-tight text-[var(--ink)] transition-colors hover:border-[var(--ink)] sm:gap-1.5 sm:px-5"
               >
                 {lang === "vi" ? "Mua lẻ trên Shopee" : "Buy Retail on Shopee"}
                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
-              </a>
+              </ShopeeClickTrackingLink>
               <Link
                 href={`/san-pham/${selectedLot.id}/`}
                 className="tasting-sheet__link flex items-center justify-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 font-mono font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)] sm:px-5"

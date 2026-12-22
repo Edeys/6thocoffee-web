@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Lang } from "@/data/brand";
 import { BRAND_LINKS, COMPANY_META } from "@/data/brand";
+import { OutboundClickTrackingLink } from "@/components/ShopeeClickTracking";
 
 interface FooterProps {
   lang: Lang;
@@ -126,15 +127,15 @@ export default function Footer({ lang }: FooterProps) {
                 </a>
               </li>
               <li>
-                <a
+                <OutboundClickTrackingLink
                   href={BRAND_LINKS.zaloUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  eventType="zalo_click"
+                  clickSource="footer_contact"
                   className="inline-flex items-center gap-1 transition-colors hover:text-white"
                 >
                   Zalo: {BRAND_LINKS.zaloDisplay}
                   <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
-                </a>
+                </OutboundClickTrackingLink>
               </li>
               <li>
                 <a
@@ -147,11 +148,18 @@ export default function Footer({ lang }: FooterProps) {
             </ul>
 
             <div className="mt-6 flex flex-wrap gap-2">
+              <OutboundClickTrackingLink
+                href={BRAND_LINKS.shopee}
+                eventType="shopee_store_click"
+                clickSource="footer_badge"
+                className="inline-flex items-center gap-1 rounded-full border border-white/18 px-3.5 py-1.5 font-mono text-[11px] text-white/80 transition-colors hover:border-white hover:text-white"
+              >
+                Shopee (4.9★)
+                <ArrowUpRight className="h-3 w-3" />
+              </OutboundClickTrackingLink>
               {[
-                { label: "Shopee (4.9★)", href: BRAND_LINKS.shopee },
                 { label: "Facebook", href: BRAND_LINKS.facebook },
                 { label: "TikTok", href: BRAND_LINKS.tiktok },
-                { label: "Zalo", href: BRAND_LINKS.zaloUrl },
               ].map((ch) => (
                 <a
                   key={ch.label}
@@ -164,6 +172,15 @@ export default function Footer({ lang }: FooterProps) {
                   <ArrowUpRight className="h-3 w-3" />
                 </a>
               ))}
+              <OutboundClickTrackingLink
+                href={BRAND_LINKS.zaloUrl}
+                eventType="zalo_click"
+                clickSource="footer_badge"
+                className="inline-flex items-center gap-1 rounded-full border border-white/18 px-3.5 py-1.5 font-mono text-[11px] text-white/80 transition-colors hover:border-white hover:text-white"
+              >
+                Zalo
+                <ArrowUpRight className="h-3 w-3" />
+              </OutboundClickTrackingLink>
             </div>
           </div>
         </div>
