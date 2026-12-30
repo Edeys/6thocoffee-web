@@ -12,11 +12,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://6thocoffee.com"),
   title: {
-    default: "6 Thọ Coffee · Nông trại & Xưởng chế biến cà phê Di Linh, Lâm Đồng",
+    default: "6 Thọ Coffee · Vườn cà phê nhà Sáu Thọ ở Di Linh, Lâm Đồng",
     template: "%s · 6 Thọ Coffee",
   },
   description:
-    "Công ty TNHH 6 Thọ Coffee — Nông trại cà phê 2 thế hệ (9 ha, hơn 30 năm canh tác) tại triền núi Blah Yằng, Di Linh, Lâm Đồng. OCOP 3 sao, chế biến Natural, Honey, lên men yếm khí (Anaerobic) và rang mộc Hot Air 5 Không theo đơn.",
+    "Gặp hai thế hệ nhà Sáu Thọ trên 9 ha cà phê ở Di Linh, Lâm Đồng. Khám phá Gu Nguyên Bản, cà phê rang mộc theo đơn, Cold Brew và nguồn hạt cho quán.",
   keywords: [
     "6 Thọ Coffee",
     "Cà phê Sáu Thọ",
@@ -61,9 +61,9 @@ export const metadata: Metadata = {
     alternateLocale: ["en_US"],
     url: "https://6thocoffee.com/",
     siteName: "6 Thọ Coffee",
-    title: "6 Thọ Coffee · Mỗi hạt cà phê mang theo hương vị nhà",
+    title: "6 Thọ Coffee · Vườn cà phê nhà Sáu Thọ",
     description:
-      "Từ triền núi Blah Yằng, Di Linh đến ly cà phê tử tế — 9 ha nông trại, 2 thế hệ nông phu, OCOP 3 sao, chế biến Natural · Honey · Anaerobic & rang mộc Hot Air 5 Không.",
+      "Gặp những người trồng, tuyển hạt và rang cà phê trên triền núi Blah Yằng. Cùng nhà 6 Thọ theo trái Robusta từ vườn Di Linh đến ly phin Gu Nguyên Bản.",
     images: [
       {
         url: "/images/og-6thocoffee.jpg",
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "6 Thọ Coffee · From Farm to Cup · Di Linh, Lâm Đồng",
     description:
-      "Nông trại & xưởng chế biến cà phê 2 thế hệ tại Di Linh, Lâm Đồng. OCOP 3 sao, hái chín >95%, rang mộc Hot Air theo đơn.",
+      "Nông trại & xưởng chế biến cà phê 2 thế hệ tại Di Linh, Lâm Đồng. Cà phê rang mộc theo đơn cho gia đình và quán.",
     images: ["/images/og-6thocoffee.jpg"],
   },
 };
@@ -177,13 +177,15 @@ const jsonLd = {
             "@type": "Product",
             name: "Gu Nguyên Bản — 100% Robusta Núi Blah Yằng Di Linh",
             description:
-              "100% Robusta Núi Blah Yằng hái chín >95%, sơ chế Natural phơi nắng tự nhiên, rang mộc Hot Air 5 Không. Đạt chứng nhận OCOP 3 sao huyện Di Linh.",
-            image: "https://6thocoffee.com/images/real/prod-nguyen-ban.webp",
+              "100% Robusta Núi Blah Yằng hái chín >95%, sơ chế Natural phơi nắng tự nhiên, rang mộc Hot Air 5 Không. Sản phẩm của Hộ kinh doanh Trần Văn Thọ được xếp hạng OCOP 3 sao năm 2024.",
+            image: "https://6thocoffee.com/images/real/gu-nguyen-ban.webp",
             brand: { "@id": "https://6thocoffee.com/#organization" },
             countryOfOrigin: "VN",
             hasCertification: {
               "@type": "Certification",
               name: "Sản phẩm OCOP 3 Sao Huyện Di Linh",
+              validFrom: "2024-01-02",
+              validUntil: "2027-01-02",
               certificationIdentification: "QĐ 02/QĐ-UBND",
               issuedBy: {
                 "@type": "Organization",
@@ -212,8 +214,8 @@ const jsonLd = {
             "@type": "Product",
             name: "Gu Phê Mạnh — 80% Robusta Blah Yằng & 20% Culi",
             description:
-              "Đậm đà, mạnh mẽ, hậu ngọt, không chua, hàm lượng caffeine > 4%. Phù hợp pha phin đen đá, sữa đá và cà phê muối.",
-            image: "https://6thocoffee.com/images/real/prod-phe-manh.webp",
+              "Đậm đà, hậu ngọt, ít chua. Phù hợp pha phin đen đá, sữa đá và cà phê muối.",
+            image: "https://6thocoffee.com/images/real/prod-phe-manh-garden.webp",
             brand: { "@id": "https://6thocoffee.com/#organization" },
             countryOfOrigin: "VN",
           },

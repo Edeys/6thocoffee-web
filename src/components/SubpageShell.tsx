@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { BRAND_LINKS, COMPANY_META } from "@/data/brand";
+import { BRAND_LINKS, CERTIFICATE_NOTE, COMPANY_META } from "@/data/brand";
 import { OutboundClickTrackingLink } from "@/components/ShopeeClickTracking";
 
 interface SubpageShellProps {
@@ -13,17 +13,17 @@ export default function SubpageShell({
   breadcrumb,
 }: SubpageShellProps) {
   return (
-    <div className="min-h-screen bg-white text-[var(--ink)]">
+    <div className="min-h-screen bg-white text-[var(--ink)] [--bar:104px] lg:[--bar:65px]">
       {/* Pure CSS Scroll-Driven Reading Progress Indicator */}
       <div id="scroll-progress" className="print:hidden" aria-hidden="true" />
 
       {/* Clean Fixed Architectural Subpage Header */}
       <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-white/95 backdrop-blur-md print:hidden">
-        <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between whitespace-nowrap px-4 sm:px-8">
           <Link href="/" className="flex items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-white ring-1 ring-[var(--line)]">
               <img
-                src="/images/logo.png"
+                src="/images/real/emblem.webp"
                 alt="Logo 6 Thọ Coffee"
                 width={32}
                 height={32}
@@ -34,21 +34,21 @@ export default function SubpageShell({
               <span className="text-[15px] font-semibold tracking-[-0.02em]">
                 6 Thọ Coffee
               </span>
-              <span className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-[var(--ink-3)]">
-                Di Linh · OCOP 3★
+              <span className="mt-0.5 font-mono text-[9.5px] uppercase tracking-[0.04em] text-[var(--ink-3)] min-[360px]:tracking-[0.14em]">
+                Di Linh · Lâm Đồng
               </span>
             </div>
           </Link>
 
           <nav
             aria-label="Điều hướng trang phụ"
-            className="hidden items-center gap-6 md:flex"
+            className="hidden items-center gap-6 lg:flex"
           >
             <Link
               href="/#portfolio"
               className="text-[13px] font-medium text-[var(--ink-2)] hover:text-[var(--ink)]"
             >
-              Portfolio
+              Cà phê
             </Link>
             <Link
               href="/si-quan-ca-phe/"
@@ -92,19 +92,19 @@ export default function SubpageShell({
           </div>
         </div>
 
-        {/* Compact Mobile Quick-Nav Strip (< 768px) */}
+        {/* Compact navigation below the desktop breakpoint */}
         <nav
           aria-label="Điều hướng nhanh di động"
-          className="no-scrollbar flex items-center gap-4 overflow-x-auto border-t border-[var(--line)] bg-[var(--surface-subtle)] px-5 py-2.5 text-[12px] font-medium text-[var(--ink-2)] md:hidden"
+          className="no-scrollbar flex items-center gap-3 overflow-x-auto border-t border-[var(--line)] bg-[var(--surface-subtle)] px-4 py-2.5 text-[12px] font-medium text-[var(--ink-2)] min-[390px]:gap-4 sm:px-8 lg:hidden"
         >
           <Link href="/#portfolio" className="shrink-0 whitespace-nowrap hover:text-[var(--ink)]">
-            Portfolio
+            Cà phê
           </Link>
           <Link href="/si-quan-ca-phe/" className="shrink-0 whitespace-nowrap hover:text-[var(--ink)]">
             Giá sỉ & PDF
           </Link>
           <Link href="/nhat-ky-nong-trai/" className="shrink-0 whitespace-nowrap hover:text-[var(--ink)]">
-            Nhật ký Nông trại
+            Nhật ký<span className="max-[390px]:hidden"> nông trại</span>
           </Link>
           <OutboundClickTrackingLink
             href={BRAND_LINKS.shopee}
@@ -112,7 +112,7 @@ export default function SubpageShell({
             clickSource="subpage_mobile_strip"
             className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[var(--brand)]"
           >
-            Shopee 4.9★
+            Shopee
             <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
           </OutboundClickTrackingLink>
         </nav>
@@ -147,13 +147,13 @@ export default function SubpageShell({
       {/* Compact Verified Legal Footer */}
       <footer className="border-t border-[var(--line)] bg-[#141412] text-white print:bg-white print:text-black">
         <div className="mx-auto flex max-w-[1320px] flex-col justify-between gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center">
-          <div className="space-y-1 text-[13px] text-white/75 print:text-black">
+          <div className="space-y-1 max-w-[72ch] text-[13px] text-white/75 print:text-black">
             <p className="font-semibold text-white print:text-black">
               {COMPANY_META.legalName.vi} · MST {COMPANY_META.mst}
             </p>
             <p>{COMPANY_META.addressCurrent.vi}</p>
-            <p className="font-mono text-[11px] text-white/55 print:text-black/70">
-              OCOP 3★ (QĐ 02/QĐ-UBND) · ATTP (09/2023/NNPTNT-DILINH) · Hotline{" "}
+            <p className="font-mono text-[11px] text-white/75 print:text-black/70">
+              {CERTIFICATE_NOTE.vi} · Hotline{" "}
               {BRAND_LINKS.hotlineDisplay} · Zalo {BRAND_LINKS.zaloDisplay}
             </p>
           </div>
@@ -176,7 +176,7 @@ export default function SubpageShell({
               clickSource="subpage_footer"
               className="rounded-full border border-white/20 px-4 py-1.5 font-mono text-[11px] text-white/85 hover:border-white"
             >
-              Shopee 4.9★
+              Shopee
             </OutboundClickTrackingLink>
           </div>
         </div>

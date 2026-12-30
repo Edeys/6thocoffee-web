@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { COMPANY_META, PORTFOLIO_LOTS } from "@/data/brand";
+import { COMPANY_META, PORTFOLIO_LOTS, TEAM_MEMBERS } from "@/data/brand";
 import { JOURNAL_POSTS, getJournalPost } from "@/data/journal";
+import Portrait from "@/components/Portrait";
 import SubpageShell from "@/components/SubpageShell";
 
 export function generateStaticParams() {
@@ -32,7 +33,8 @@ export async function generateMetadata({
       title: post.title.vi,
       description: post.excerpt.vi,
       publishedTime: post.date,
-      images: [{ url: post.coverImage, width: 1200, height: 800, alt: post.coverAlt.vi }],
+      modifiedTime: post.updated,
+      images: [{ url: "/images/og-6thocoffee.jpg", width: 1200, height: 630, alt: "6 Thọ Coffee · Di Linh" }],
     },
   };
 }
@@ -68,6 +70,7 @@ export default async function JournalArticlePage({
         description: post.excerpt.vi,
         image: `https://6thocoffee.com${post.coverImage.split("?")[0]}`,
         datePublished: post.date,
+        dateModified: post.updated ?? post.date,
         author: {
           "@type": "Organization",
           name: COMPANY_META.legalName.vi,
@@ -132,7 +135,7 @@ export default async function JournalArticlePage({
         {/* Body Sections */}
         <div className="mt-10 space-y-10">
           {post.sections.map((sec, idx) => (
-            <section key={idx} className="space-y-4">
+            <section key={idx} className="cv-auto space-y-4">
               <h2 className="text-[22px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
                 {sec.heading.vi}
               </h2>
@@ -149,13 +152,26 @@ export default async function JournalArticlePage({
                   {sec.callout.vi}
                 </blockquote>
               )}
+              {sec.people && (
+                <div className="grid grid-cols-2 gap-3 pt-2 sm:gap-6">
+                  {TEAM_MEMBERS.filter(person => sec.people?.includes(person.id)).map(person => (
+                    <figure key={person.id}>
+                      <div className="aspect-square"><Portrait person={person} /></div>
+                      <figcaption className="mt-2 text-[13px] text-[var(--ink-2)] sm:text-sm">
+                        <strong className="mb-1 block font-medium text-[var(--ink)]">{person.name.vi}</strong>
+                        {person.role.vi}
+                      </figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
             </section>
           ))}
         </div>
 
         {/* Related Products Mentioned */}
         {relatedLots.length > 0 && (
-          <div className="mt-14 border-t border-[var(--line)] pt-10">
+          <div className="cv-auto mt-14 border-t border-[var(--line)] pt-10">
             <p className="eyebrow-mono">Sản phẩm liên quan trong bài</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
               {relatedLots.map((lot) => (
@@ -166,6 +182,7 @@ export default async function JournalArticlePage({
                 >
                   <img
                     src={lot.image}
+                    style={{ objectPosition: lot.imagePosition }}
                     width={80}
                     height={80}
                     loading="lazy"

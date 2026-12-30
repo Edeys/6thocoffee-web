@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import {
   BRAND_LINKS,
   COMPANY_META,
+  FARM_STORY,
   PORTFOLIO_LOTS,
   WHOLESALE_MATRIX,
 } from "@/data/brand";
@@ -45,9 +46,9 @@ export async function generateMetadata({
       description,
       images: [
         {
-          url: lot.image,
-          width: 900,
-          height: 900,
+          url: "/images/og-6thocoffee.jpg",
+          width: 1200,
+          height: 630,
           alt: `${lot.name.vi} — 6 Thọ Coffee Di Linh`,
         },
       ],
@@ -56,7 +57,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${lot.name.vi} · 6 Thọ Coffee`,
       description,
-      images: [lot.image],
+      images: ["/images/og-6thocoffee.jpg"],
     },
   };
 }
@@ -108,7 +109,7 @@ export default async function ProductDetailPage({
           {
             "@type": "ListItem",
             position: 2,
-            name: "Portfolio cà phê",
+            name: "Danh mục cà phê",
             item: "https://6thocoffee.com/#portfolio",
           },
           {
@@ -141,6 +142,8 @@ export default async function ProductDetailPage({
               hasCertification: {
                 "@type": "Certification",
                 name: "Sản phẩm OCOP 3 Sao Huyện Di Linh",
+                validFrom: "2024-01-02",
+                validUntil: "2027-01-02",
                 certificationIdentification: "QĐ 02/QĐ-UBND",
                 issuedBy: {
                   "@type": "Organization",
@@ -156,7 +159,7 @@ export default async function ProductDetailPage({
   return (
     <SubpageShell
       breadcrumb={[
-        { label: "Portfolio", href: "/#portfolio" },
+        { label: "Cà phê", href: "/#portfolio" },
         { label: lot.name.vi },
       ]}
     >
@@ -165,44 +168,9 @@ export default async function ProductDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
       />
 
-      <article className="mx-auto max-w-[1320px] px-5 py-14 sm:px-8 sm:py-20">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
-          {/* Left High-Resolution Product Photography */}
-          <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--surface)]">
-              <img
-                src={lot.image}
-                width={900}
-                height={900}
-                fetchPriority="high"
-                alt={`${lot.name.vi} — ${lot.subtitle.vi}`}
-                className="aspect-[4/5] w-full object-cover"
-              />
-            </div>
-
-            {/* Five-Zero Guarantee Strip */}
-            <div className="mt-4 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] p-4">
-              <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--brand)]">
-                Chuẩn rang Hot Air 5 Không · 6 Thọ Di Linh
-              </p>
-              <ul className="mt-2.5 grid grid-cols-2 gap-2 text-[12.5px] text-[var(--ink-2)]">
-                {[
-                  "Không tẩm bơ",
-                  "Không bắp / đậu nành",
-                  "Không hương liệu",
-                  "Rang mới theo ngày đặt",
-                ].map((item) => (
-                  <li key={item} className="flex items-center gap-1.5">
-                    <Check className="h-3.5 w-3.5 text-[var(--brand)]" aria-hidden="true" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Right Complete Specialty Dossier */}
-          <div className="lg:col-span-7">
+      <article className="mx-auto max-w-[1320px] px-5 py-6 sm:px-8 sm:py-10 lg:py-16">
+        <div className="grid gap-x-12 gap-y-5 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1">
             <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em]">
               <span className="rounded-full bg-[var(--brand-soft)] px-3 py-1 font-semibold text-[var(--brand)]">
                 {lot.code}
@@ -215,12 +183,59 @@ export default async function ProductDetailPage({
               <span className="text-[var(--ink-3)]">{lot.process.vi}</span>
             </div>
 
-            <h1 className="display-section mt-4 text-[clamp(2rem,4vw,3.1rem)] font-medium text-[var(--ink)]">
+            <h1 className="display-section mt-3 text-[clamp(2rem,4vw,3.1rem)] font-medium text-[var(--ink)]">
               {lot.name.vi}
             </h1>
             <p className="mt-2 text-[16px] text-[var(--ink-2)]">
               {lot.subtitle.vi}
             </p>
+          </div>
+          <div className="lg:sticky lg:top-24 lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+            <div className="overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--surface)]">
+              <img
+                src={lot.image}
+                style={{ objectPosition: lot.imagePosition }}
+                width={900}
+                height={900}
+                fetchPriority="high"
+                alt={`${lot.name.vi} — ${lot.subtitle.vi}`}
+                className="aspect-[1.5] w-full object-cover sm:aspect-[2] lg:aspect-[4/5]"
+              />
+            </div>
+          </div>
+          <div className="lg:col-span-7">
+            <p className="text-[14px] font-medium">{lot.packSizes.vi}</p>
+            <p className="mt-1.5 text-[13.5px] text-[var(--ink-2)]">{lot.priceRef.vi}</p>
+            {/* Direct Action Buttons */}
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              <ShopeeClickTrackingLink
+                href={lot.shopeeUrl ?? BRAND_LINKS.shopee}
+                productId={lot.id}
+                productName={lot.name.vi}
+                clickSource="product_page"
+                className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full bg-[var(--brand)] px-4 text-[13.5px] font-medium text-white transition-colors hover:bg-[var(--brand-hover)]"
+              >
+                <span>{lot.shopeeUrl ? "Xem giá trên Shopee" : "Gian hàng Shopee"}</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </ShopeeClickTrackingLink>
+              <OutboundClickTrackingLink
+                href={BRAND_LINKS.zaloUrl}
+                eventType="zalo_click"
+                clickSource="product_page"
+                productId={lot.id}
+                productName={lot.name.vi}
+                className="inline-flex h-12 items-center justify-center rounded-full border border-[var(--line-strong)] px-4 text-[13.5px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--brand)]"
+              >
+                Hỏi qua Zalo
+              </OutboundClickTrackingLink>
+              <Link
+                href="/si-quan-ca-phe/"
+                className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full border border-[var(--line)] px-5 text-[13px] font-medium text-[var(--ink-2)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)]"
+              >
+                <span>Sỉ cho quán</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
 
             {/* Flavor Note Chips */}
             <div className="mt-5 flex flex-wrap gap-2">
@@ -252,8 +267,6 @@ export default async function ProductDetailPage({
                 { k: "Phương pháp sơ chế", v: lot.process.vi },
                 { k: "Công nghệ & Mức rang", v: lot.roast.vi },
                 { k: "Phương pháp pha gợi ý", v: lot.brewMethods.map((m) => m.vi).join(" · ") },
-                { k: "Quy cách đóng gói", v: lot.packSizes.vi },
-                { k: "Giá tham chiếu", v: lot.priceRef.vi },
               ].map((row) => (
                 <div
                   key={row.k}
@@ -287,42 +300,66 @@ export default async function ProductDetailPage({
               </p>
             </div>
 
-            {/* Direct Action Buttons */}
-            <div className="mt-8 flex flex-wrap gap-3">
-              <OutboundClickTrackingLink
-                href={BRAND_LINKS.zaloUrl}
-                eventType="zalo_click"
-                clickSource="product_page"
-                productId={lot.id}
-                productName={lot.name.vi}
-                className="inline-flex h-12 items-center justify-center rounded-full bg-[var(--ink)] px-6 text-[13.5px] font-medium text-white transition-colors hover:bg-[var(--brand)]"
-              >
-                Đặt hàng / Xin mẫu qua Zalo {BRAND_LINKS.zaloDisplay}
-              </OutboundClickTrackingLink>
-              <ShopeeClickTrackingLink
-                href={lot.shopeeUrl ?? BRAND_LINKS.shopee}
-                productId={lot.id}
-                productName={lot.name.vi}
-                clickSource="product_page"
-                className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full border border-[var(--ink)] px-6 text-[13.5px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-white"
-              >
-                <span>Mua lẻ trên Shopee (4.9★)</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </ShopeeClickTrackingLink>
-              <Link
-                href="/si-quan-ca-phe/"
-                className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full border border-[var(--line)] px-5 text-[13px] font-medium text-[var(--ink-2)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)]"
-              >
-                <span>Xem chính sách giá sỉ quán</span>
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </Link>
+            {/* Five-Zero Guarantee Strip */}
+            <div className="mt-4 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] p-4">
+              <p className="font-mono text-[10.5px] uppercase tracking-[0.12em] text-[var(--brand)]">
+                Rang mộc theo đơn · 5 cam kết của xưởng
+              </p>
+              <ul className="mt-2.5 grid grid-cols-2 gap-2 text-[12.5px] text-[var(--ink-2)]">
+                {[
+                  "Không tẩm bơ",
+                  "Không bắp / đậu nành",
+                  "Không hương liệu",
+                  "Không chất tạo màu, tạo sánh",
+                  "Không chất bảo quản",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-1.5">
+                    <Check className="h-3.5 w-3.5 text-[var(--brand)]" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
 
+        {lot.id === "gu-nguyen-ban" && (
+          <section className="cv-auto mt-14 border-t border-[var(--line)] pt-12">
+            <p className="eyebrow-mono">Gu Nguyên Bản · 100% Robusta</p>
+            <h2 className="display-section mt-3 text-[clamp(2.2rem,4vw,3.5rem)] font-medium">
+              Từ ly phin <em className="font-serif font-normal text-[var(--brand)]">về vườn.</em>
+            </h2>
+            <div className="mt-8 grid gap-7 sm:grid-cols-3">
+              {FARM_STORY.phinStory.map((step) => (
+                <figure key={step.title}>
+                  <img
+                    src={step.image}
+                    width={640}
+                    height={480}
+                    alt={step.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                  <figcaption className="mt-4">
+                    <h3 className="text-lg font-medium">{step.title}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-[var(--ink-2)]">{step.text}</p>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            <div className="mt-5 flex flex-wrap gap-x-7 text-sm font-medium text-[var(--brand)]">
+              <Link className="py-3" href="/#nhan-su">Gặp nhà 6 Thọ →</Link>
+              <Link className="py-3" href="/nhat-ky-nong-trai/cam-nang-pha-phin-cold-brew-va-5-cap-do-xay/">
+                Xem cách pha phin →
+              </Link>
+            </div>
+          </section>
+        )}
+
         {/* Related Releases */}
-        <section className="mt-20 border-t border-[var(--line)] pt-14">
-          <div className="flex items-end justify-between gap-4 pb-8">
+        <section className="cv-auto mt-16 border-t border-[var(--line)] pt-14">
+          <div className="flex flex-wrap items-end justify-between gap-4 pb-8">
             <div>
               <p className="eyebrow-mono">Khám phá thêm</p>
               <h2 className="mt-2 text-[22px] font-medium tracking-[-0.025em] text-[var(--ink)]">
@@ -333,7 +370,7 @@ export default async function ProductDetailPage({
               href="/#portfolio"
               className="font-mono text-[11.5px] text-[var(--brand)] hover:text-[var(--ink)]"
             >
-              Xem toàn bộ Portfolio →
+              Xem tất cả các dòng cà phê →
             </Link>
           </div>
 
@@ -347,6 +384,7 @@ export default async function ProductDetailPage({
                 <div className="photo-frame aspect-[16/10] w-full border-b border-[var(--line)]">
                   <img
                     src={item.image}
+                    style={{ objectPosition: item.imagePosition }}
                     width={640}
                     height={400}
                     loading="lazy"

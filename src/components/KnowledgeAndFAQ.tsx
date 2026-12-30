@@ -30,14 +30,18 @@ export default function KnowledgeAndFAQ({ lang }: KnowledgeAndFAQProps) {
             </p>
             <h2 className="display-section mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium text-[var(--ink)]">
               {lang === "vi"
-                ? "Hiểu đúng cỡ xay. Nhận diện đúng cà phê mộc."
-                : "Right grind size. Unmistakable pure coffee."}
+                ? "Bạn pha cà phê ở nhà bằng gì?"
+                : "What do you brew with at home?"}
             </h2>
           </div>
           <p className="text-[14.5px] leading-[1.65] text-[var(--ink-2)] lg:col-span-5 lg:text-right">
             {lang === "vi"
-              ? "Nhìn nhanh cỡ hạt chuẩn dụng cụ và 5 dấu hiệu nhận biết cà phê rang mộc nguyên chất tại nhà."
-              : "Visual guide to match grind coarseness to your brewer and spot true pure-roasted coffee in seconds."}
+              ? "Chọn cỡ xay cho chiếc phin, máy pha hay bình ủ của bạn. Bên dưới có cả hướng dẫn pha, nhật ký từ vườn và câu hỏi thường gặp."
+              : "Match the grind to your phin, espresso machine or cold brew jar. Explore brewing guides, farm stories and answers to common questions below."}
+            <br />
+            <Link className="farm-link mt-2 text-[var(--brand)]" href="/nhat-ky-nong-trai/cam-nang-pha-phin-cold-brew-va-5-cap-do-xay/">
+              {lang === "vi" ? "Cách pha phin và ủ lạnh →" : "Phin and cold brew recipes →"}
+            </Link>
           </p>
         </div>
 
@@ -105,8 +109,8 @@ export default function KnowledgeAndFAQ({ lang }: KnowledgeAndFAQProps) {
               </p>
               <h3 className="mt-1.5 text-[20px] font-medium tracking-[-0.02em] text-[var(--ink)]">
                 {lang === "vi"
-                  ? "5 dấu hiệu nhìn là thấy ngay trên ly cà phê mỗi sáng"
-                  : "5 instant visual & sensory checks in your daily cup"}
+                  ? "Năm điều có thể quan sát khi pha và nếm"
+                  : "Five things to notice as you brew and taste"}
               </h3>
             </div>
             <div className="flex items-center gap-4 font-mono text-[11px]">
@@ -121,6 +125,11 @@ export default function KnowledgeAndFAQ({ lang }: KnowledgeAndFAQProps) {
             </div>
           </div>
 
+          <p className="mb-5 max-w-[72ch] text-sm leading-relaxed text-[var(--ink-2)]">
+            {lang === "vi"
+              ? "Mức rang, độ tươi và cách pha đều ảnh hưởng đến màu nước, bọt và vị. Bảng này chỉ để tham khảo. Muốn biết trong gói có gì, bạn hãy đọc thành phần trên nhãn và hỏi nơi rang."
+              : "Roast level, freshness and brewing method affect colour, foam and taste. Use this table as a guide. For ingredients, check the label or ask the roaster."}
+          </p>
           <div className="divide-y divide-[var(--line)] rounded-[4px] border border-[var(--line)] bg-white">
             {/* Desktop Column Header */}
             <div className="hidden grid-cols-12 bg-[var(--surface)] font-mono text-[11px] uppercase tracking-[0.1em] md:grid">
@@ -193,8 +202,8 @@ export default function KnowledgeAndFAQ({ lang }: KnowledgeAndFAQProps) {
               </p>
               <h3 className="mt-1.5 text-[20px] font-medium tracking-[-0.02em] text-[var(--ink)]">
                 {lang === "vi"
-                  ? "Đọc sâu hơn về câu chuyện 2 thế hệ & kỹ thuật chế biến"
-                  : "Deep dives into our two-generation craft & brewing"}
+                  ? "Chuyện ở vườn, chuyện trong xưởng và cách pha ở nhà"
+                  : "Stories from the farm, the mill and the kitchen"}
               </h3>
             </div>
             <Link
@@ -211,9 +220,20 @@ export default function KnowledgeAndFAQ({ lang }: KnowledgeAndFAQProps) {
               <Link
                 key={post.slug}
                 href={`/nhat-ky-nong-trai/${post.slug}/`}
-                className="group flex flex-col justify-between rounded-[4px] border border-[var(--line)] bg-[var(--surface-subtle)] p-5 transition-colors hover:border-[var(--ink)] hover:bg-white"
+                className="group flex flex-col overflow-hidden rounded-[4px] border border-[var(--line)] bg-white transition-colors hover:border-[var(--ink)]"
               >
-                <div>
+                <div className="photo-frame aspect-[16/9]">
+                  <img
+                    src={post.coverImage}
+                    alt={post.coverAlt[lang]}
+                    width={800}
+                    height={450}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="flex-1 p-5">
                   <div className="flex items-center justify-between gap-2 font-mono text-[10.5px] uppercase tracking-[0.1em]">
                     <span className="font-semibold text-[var(--brand)]">
                       {post.category[lang]}
@@ -227,7 +247,7 @@ export default function KnowledgeAndFAQ({ lang }: KnowledgeAndFAQProps) {
                     {post.excerpt[lang]}
                   </p>
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[var(--ink)]">
+                <span className="mx-5 mb-5 inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[var(--ink)]">
                   {lang === "vi" ? "Đọc bài" : "Read story"}
                   <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                 </span>

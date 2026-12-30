@@ -47,8 +47,8 @@ function recommendLot(
   if (brew === "pourover" || taste === "bright") {
     return {
       lotId: "gu-hoan-hao",
-      grindVi: brew === "pourover" ? "Xay vừa (Medium — cỡ đường cát)" : "Xay rất mịn (Extra Fine)",
-      grindEn: brew === "pourover" ? "Medium Grind (Sugar size)" : "Extra Fine Grind",
+      grindVi: brew === "pourover" ? "Xay vừa (cỡ đường cát)" : brew === "phin" ? "Xay mịn (pha phin)" : "Xay rất mịn (espresso)",
+      grindEn: brew === "pourover" ? "Medium (sugar size)" : brew === "phin" ? "Fine (Vietnamese phin)" : "Extra fine (espresso)",
       reasonVi:
         "100% Arabica Cầu Đất sơ chế Honey tỏa hương hoa rừng, mật ong, trà trắng cùng độ chua thanh tinh tế.",
       reasonEn:
@@ -75,9 +75,9 @@ function recommendLot(
       grindVi: brew === "espresso" ? "Xay rất mịn (Extra Fine)" : "Xay mịn (Fine — Pha Phin)",
       grindEn: brew === "espresso" ? "Extra Fine (Espresso)" : "Fine (Vietnamese Phin)",
       reasonVi:
-        "80% Robusta Blah Yằng + 20% Culi chín 98% (caffeine > 4%) giữ nền vị mạnh mẽ, không chua, rất hợp sữa đá & cà phê muối.",
+        "80% Robusta Blah Yằng phối với 20% Culi. Vị đậm vẫn rõ khi pha sữa đá hoặc cà phê muối.",
       reasonEn:
-        "80% Blah Yang Robusta + 20% 98%-ripe Peaberry (>4% caffeine) holds strong body for iced black, milk, or salted coffee.",
+        "80% Blah Yang Robusta and 20% Peaberry make a bold base for iced milk or salted coffee.",
     };
   }
 
@@ -86,9 +86,9 @@ function recommendLot(
     grindVi: brew === "espresso" ? "Xay rất mịn (Extra Fine)" : "Xay mịn (Fine — Pha Phin)",
     grindEn: brew === "espresso" ? "Extra Fine (Espresso)" : "Fine (Vietnamese Phin)",
     reasonVi:
-      "Dòng OCOP 3 sao từ 100% Robusta Blah Yằng — đậm đà truyền thống, chocolate đen, caramel, hậu ngọt sâu và không chua.",
+      "Robusta Blah Yằng phơi nguyên trái cho ly phin đậm, ít chua, có vị sô-cô-la đen và hậu ngọt gợi caramel.",
     reasonEn:
-      "Our OCOP 3-Star flagship 100% Blah Yang Robusta — classic dark chocolate, caramel richness, zero sourness.",
+      "Sun-dried Blah Yang Robusta makes a full-bodied cup with dark chocolate, little acidity and a sweet caramel finish.",
   };
 }
 
@@ -253,6 +253,7 @@ export default function TasteFinderQuiz({
                 <div className="mt-4 flex items-center gap-4">
                   <img
                     src={matchedLot.image}
+                    style={{ objectPosition: matchedLot.imagePosition }}
                     width={96}
                     height={96}
                     loading="lazy"
