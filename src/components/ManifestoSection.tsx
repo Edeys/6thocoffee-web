@@ -1,5 +1,5 @@
 import type { Lang } from "@/data/brand";
-import { PILLARS } from "@/data/brand";
+import { FARM_STORY, PILLARS } from "@/data/brand";
 import { PillarIcon } from "@/components/CoffeeVisuals";
 
 interface ManifestoSectionProps {
@@ -21,15 +21,15 @@ export default function ManifestoSection({ lang }: ManifestoSectionProps) {
                 <>
                   Ba giữ cái gốc,{" "}
                   <span className="font-serif italic font-normal text-[var(--brand)]">
-                    còn tụi mình
+                    còn chúng mình
                   </span>{" "}
-                  tìm hướng đi mới.
+                  tìm thêm những hướng đi mới.
                 </>
               ) : (
                 <>
-                  Dad keeps the roots;{" "}
+                  Dad tends the roots,{" "}
                   <span className="font-serif italic font-normal text-[var(--brand)]">
-                    we pioneer
+                    we explore
                   </span>{" "}
                   what comes next.
                 </>
@@ -38,16 +38,12 @@ export default function ManifestoSection({ lang }: ManifestoSectionProps) {
           </div>
 
           <div className="space-y-5 text-[15.5px] leading-[1.75] text-[var(--ink-2)] lg:col-span-7 lg:pt-6">
-            <p>
-              {lang === "vi"
-                ? "Cái tên “6 Thọ” bắt đầu từ tên gọi thân mật mà bà con Di Linh dành cho ông Trần Văn Thọ — người nông phu đặt những gốc cà phê vối đầu tiên trên 9 ha đất đỏ bazan triền núi Blah Yằng hơn 30 năm trước. Từ những mẻ rang tay thủ công đầu tiên đến dây chuyền rang Hot Air hồi khí hôm nay, chú Sáu Thọ vẫn giữ nguyên một chuẩn mực: cà phê phải mộc, sạch và đậm đà đúng gu Việt."
-                : "The name “6 Tho” comes from Uncle Sau Tho (Tran Van Tho), who planted our first Robusta trees across 9 hectares of basalt slopes on Blah Yang mountain more than 30 years ago. From hand-pan roasting to modern Hot Air roasting today, his standard has never wavered: clean, pure, honest coffee."}
-            </p>
-            <p>
-              {lang === "vi"
-                ? "Khi thế hệ thứ hai — chị Trần Thị Lệ Bích cùng em trai — quyết định rời phố về quê nối nghiệp, Công ty TNHH 6 Thọ Coffee ra đời để xây dựng một chuỗi giá trị khép kín ngay tại nguồn: chuẩn hóa OCOP 3 sao, thử nghiệm sơ chế Honey, lên men yếm khí (Anaerobic) và dòng Cold Brew túi lọc từ chính mảnh vườn quê nhà."
-                : "When the second generation — Tran Thi Le Bich and her brother — left the city to return home, 6 Tho Coffee Co., Ltd. was formed to close the loop at origin: formalizing OCOP 3-Star standards while developing Honey, Anaerobic fermentation, and specialty Cold Brew directly from the family farm."}
-            </p>
+            {FARM_STORY.chapters.map((paragraph, index) => (
+              <p key={index}>{paragraph[lang]}</p>
+            ))}
+            <a className="farm-link text-[var(--brand)]" href="/nhat-ky-nong-trai/hai-the-he-tren-trien-nui-blah-yang/">
+              {lang === "vi" ? "Đọc nhật ký của gia đình →" : "Read the family journal →"}
+            </a>
           </div>
         </div>
 
@@ -75,14 +71,13 @@ export default function ManifestoSection({ lang }: ManifestoSectionProps) {
                   ? "Các dòng cà phê rang mộc trưng bày trực tiếp từ nông trại 6 Thọ"
                   : "Pure roasted coffee lineup straight from 6 Tho Farm"}
               </span>
-              <span>OCOP 3★</span>
             </figcaption>
           </figure>
 
           <figure className="lg:col-span-5">
             <div className="photo-frame aspect-[16/10] lg:aspect-[11/10] w-full rounded-[4px]">
               <img
-                src="/images/real/process-harvest.webp?v=2"
+                src="/images/real/process-harvest.webp?v=3"
                 width={1100}
                 height={1100}
                 loading="lazy"

@@ -64,7 +64,7 @@ export default function OdometerBand({ lang }: OdometerBandProps) {
     <section
       id="chi-so"
       ref={ref}
-      className="border-b border-[var(--line)] bg-white"
+      className="cv-auto border-b border-[var(--line)] bg-white"
     >
       <div className="mx-auto max-w-[1320px] px-5 py-14 sm:px-8 sm:py-16">
         <div className="flex flex-col justify-between gap-4 pb-8 sm:flex-row sm:items-end">
@@ -74,12 +74,12 @@ export default function OdometerBand({ lang }: OdometerBandProps) {
             </p>
             <h2 className="mt-2 text-[19px] font-medium tracking-[-0.02em] text-[var(--ink)] sm:text-[22px]">
               {lang === "vi"
-                ? "Những con số thật từ nông trại gia đình 6 Thọ Coffee"
-                : "Grounded numbers from the 6 Tho family farm"}
+                ? "Vườn nhà qua những con số"
+                : "Our farm in numbers"}
             </h2>
           </div>
           <a
-            href="#nang-luc"
+            href="#chung-nhan"
             className="font-mono text-[11.5px] uppercase tracking-[0.12em] text-[var(--brand)] underline decoration-[var(--brand)]/35 underline-offset-4 transition-colors hover:text-[var(--ink)]"
           >
             {lang === "vi" ? "Xem hồ sơ chứng nhận →" : "View certifications →"}

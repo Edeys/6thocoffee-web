@@ -155,6 +155,16 @@ figcaption {
   contain-intrinsic-size: auto none auto 750px;
 }
 
+/* Measure the sections before a deep link, so the browser scrolls to the
+   actual target even if earlier sections have not yet been on screen. */
+main > .cv-auto:is(:target, :has(:target), :has(~ :target), :has(~ * :target)) {
+  content-visibility: visible;
+}
+
+#hop-tac, #phieu-yeu-cau {
+  scroll-margin-top: var(--bar);
+}
+
 /* =====================================================================
    Architectural Scroll-Driven Reveal & Micro-Motion (Pure CSS)
    Gracefully degrades to immediate visibility on unsupported browsers
@@ -722,7 +732,7 @@ details.faq-item[open]::details-content {
   border-color: var(--error);
 }
 
-.field-control:not([type="range"]):user-valid {
+.field-control:not([type="range"], [aria-invalid="true"]):user-valid {
   border-color: var(--brand);
 }
 

@@ -5,7 +5,7 @@ import { JOURNAL_POSTS } from "@/data/journal";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const updated = new Date("2026-12-21");
+  const updated = new Date("2026-12-30");
 
   const corePages: MetadataRoute.Sitemap = [
     {
@@ -37,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const journalPages: MetadataRoute.Sitemap = JOURNAL_POSTS.map((post) => ({
     url: `https://6thocoffee.com/nhat-ky-nong-trai/${post.slug}/`,
-    lastModified: new Date(post.date),
+    lastModified: new Date(post.updated ?? post.date),
     changeFrequency: "monthly",
     priority: 0.75,
   }));

@@ -17,9 +17,9 @@ interface PortfolioSectionProps {
 
 const FILTERS: { key: ProductCategory; vi: string; en: string }[] = [
   { key: "all", vi: "Tất cả", en: "All Lots" },
-  { key: "roasted", vi: "Rang mộc theo Gu", en: "Pure Roasted" },
+  { key: "roasted", vi: "Cà phê rang mộc", en: "Pure Roasted" },
   { key: "coldbrew", vi: "Cold Brew túi lọc", en: "Cold Brew Packs" },
-  { key: "special", vi: "Lô đặc sản & Phối riêng", en: "Micro-lots & Custom" },
+  { key: "special", vi: "Lô đặc sản và phối riêng", en: "Micro-lots & Custom" },
 ];
 
 function MiniMeter({ label, val }: { label: string; val: number }) {
@@ -97,14 +97,22 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
           <div>
             <p className="eyebrow-mono">
               {lang === "vi"
-                ? "06 · Portfolio Cà phê chuẩn Specialty"
-                : "06 · Specialty Coffee Portfolio"}
+                ? "06 · Chọn gu cà phê"
+                : "06 · Find your coffee"}
             </p>
             <h2 className="display-section mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium text-[var(--ink)]">
               {lang === "vi"
-                ? "Hồ sơ từng dòng cà phê của nhà 6 Thọ."
-                : "Every release, transparently profiled."}
+                ? "Bạn thường uống cà phê thế nào?"
+                : "How do you take your coffee?"}
             </h2>
+            <p className="mt-4 max-w-[56ch] text-[15px] leading-relaxed text-[var(--ink-2)]">
+              {lang === "vi"
+                ? "Chọn một gói để xem vị, cách pha và quy cách. Nếu bạn chưa biết bắt đầu từ đâu, hãy thử trả lời ba câu hỏi về ly cà phê mình thích."
+                : "Open a coffee for its flavour, brewing notes and pack sizes, or answer three questions about your favourite cup."}
+            </p>
+            <a className="farm-link mt-2 text-[var(--brand)]" href="#chon-gu">
+              {lang === "vi" ? "Tìm gu qua 3 câu hỏi ↓" : "Take the coffee quiz ↓"}
+            </a>
           </div>
 
           <div
@@ -148,6 +156,7 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
                 <div className="photo-frame relative aspect-[4/3] w-full border-b border-[var(--line)]">
                   <img
                     src={lot.image}
+                    style={{ objectPosition: lot.imagePosition }}
                     width={800}
                     height={600}
                     loading="lazy"
@@ -215,7 +224,9 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
         </div>
 
         {/* 20-Second Interactive Taste Finder Quiz */}
-        <TasteFinderQuiz lang={lang} onInspectLot={(lot) => setSelectedLot(lot)} />
+        <div id="chon-gu">
+          <TasteFinderQuiz lang={lang} onInspectLot={setSelectedLot} />
+        </div>
 
         {/* Minimalist Cold Brew Calculator Utility Strip */}
         <div className="mt-14 rounded-[4px] border border-[var(--line)] bg-white p-6 sm:p-8">
@@ -357,6 +368,8 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
               <div className="flex min-w-0 items-start gap-3 sm:gap-3.5">
                 <img
                   src={selectedLot.image}
+                  style={{ objectPosition: selectedLot.imagePosition }}
+                  loading="lazy"
                   width={128}
                   height={128}
                   decoding="async"

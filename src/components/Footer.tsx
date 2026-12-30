@@ -1,6 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Lang } from "@/data/brand";
-import { BRAND_LINKS, COMPANY_META } from "@/data/brand";
+import { BRAND_LINKS, CERTIFICATE_NOTE, COMPANY_META, FARM_CHAPTERS } from "@/data/brand";
 import { OutboundClickTrackingLink } from "@/components/ShopeeClickTracking";
 
 interface FooterProps {
@@ -49,7 +49,7 @@ export default function Footer({ lang }: FooterProps) {
             <div className="flex items-center gap-3">
               <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-white">
                 <img
-                  src="/images/logo.png"
+                  src="/images/real/emblem.webp"
                   width={36}
                   height={36}
                   loading="lazy"
@@ -63,7 +63,7 @@ export default function Footer({ lang }: FooterProps) {
                   6 Thọ Coffee
                 </div>
                 <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/55">
-                  Mang theo hương vị nhà
+                  {lang === "vi" ? "Mang theo hương vị nhà" : "A taste of home"}
                 </div>
               </div>
             </div>
@@ -78,9 +78,6 @@ export default function Footer({ lang }: FooterProps) {
                 · {lang === "vi" ? "Cấp ngày" : "Est."} {COMPANY_META.incorporationDate}
               </p>
               <p>{COMPANY_META.addressCurrent[lang]}</p>
-              <p className="text-[12px] text-white/45">
-                {COMPANY_META.householdEntity[lang]}
-              </p>
             </div>
           </div>
 
@@ -91,12 +88,9 @@ export default function Footer({ lang }: FooterProps) {
             </h3>
             <ul className="mt-4 space-y-2.5 text-[13.5px] text-white/75">
               {[
-                { href: "#cau-chuyen", vi: "Câu chuyện 2 thế hệ", en: "Two-Generation Story" },
-                { href: "#quy-trinh", vi: "6 khâu chế biến", en: "6 Processing Stages" },
-                { href: "#vung-trong", vi: "Vùng trồng & Sơ chế", en: "Terroir & Processing" },
-                { href: "#nang-luc", vi: "Năng lực & Chứng nhận", en: "Capabilities & Proof" },
-                { href: "#nhan-su", vi: "Đội ngũ & Dấu ấn", en: "People & Milestones" },
-                { href: "#portfolio", vi: "Portfolio cà phê", en: "Coffee Portfolio" },
+                { href: "#nhan-su", vi: "Đội ngũ 6 Thọ", en: "Our people" },
+                { href: "#gu-nguyen-ban", vi: "Gu Nguyên Bản", en: "Gu Nguyen Ban" },
+                ...FARM_CHAPTERS,
                 { href: "/si-quan-ca-phe/", vi: "Giá sỉ Quán & Hồ sơ PDF", en: "Wholesale & PDF Profile" },
                 { href: "/nhat-ky-nong-trai/", vi: "Nhật ký Nông trại", en: "Di Linh Farm Journal" },
               ].map((link) => (
@@ -154,7 +148,7 @@ export default function Footer({ lang }: FooterProps) {
                 clickSource="footer_badge"
                 className="inline-flex items-center gap-1 rounded-full border border-white/18 px-3.5 py-1.5 font-mono text-[11px] text-white/80 transition-colors hover:border-white hover:text-white"
               >
-                Shopee (4.9★)
+                Shopee
                 <ArrowUpRight className="h-3 w-3" />
               </OutboundClickTrackingLink>
               {[
@@ -188,9 +182,8 @@ export default function Footer({ lang }: FooterProps) {
         {/* Bottom Copyright */}
         <div className="mt-12 flex flex-col justify-between gap-3 border-t border-white/12 pt-6 font-mono text-[11px] text-white/45 sm:flex-row">
           <span>© 2026 {COMPANY_META.legalName[lang]}.</span>
-          <span>
-            OCOP 3★ (QĐ 02/QĐ-UBND) · ATTP (09/2023/NNPTNT-DILINH)
-          </span>
+          <span className="max-w-[86ch] leading-relaxed text-white/75">{CERTIFICATE_NOTE[lang]}</span>
+          <a href="#top" className="shrink-0 text-white/85">{lang === "vi" ? "Lên đầu trang ↑" : "Back to top ↑"}</a>
         </div>
       </div>
     </footer>

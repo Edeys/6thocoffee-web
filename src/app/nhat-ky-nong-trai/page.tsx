@@ -79,7 +79,7 @@ export default function JournalIndexPage() {
         </div>
 
         {/* 12-Month Harvest Rhythm Summary */}
-        <div className="mt-20 border-t border-[var(--line)] pt-14">
+        <div className="cv-auto mt-20 border-t border-[var(--line)] pt-14">
           <p className="eyebrow-mono">Nhịp mùa vụ tại Gia Hiệp, Di Linh</p>
           <h2 className="mt-2 text-[22px] font-medium tracking-[-0.025em] text-[var(--ink)]">
             4 giai đoạn chính trong năm trên nông trại 6 Thọ

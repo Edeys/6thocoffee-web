@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import {
   BRAND_LINKS,
   CERTIFICATES,
+  CERTIFICATE_NOTE,
   COMPANY_META,
   GRIND_LEVELS,
   WHOLESALE_MATRIX,
 } from "@/data/brand";
+import { OutboundClickTrackingLink } from "@/components/ShopeeClickTracking";
 import SubpageShell from "@/components/SubpageShell";
 import PrintProfileButton from "@/components/PrintProfileButton";
 import PartnerSection from "@/components/PartnerSection";
@@ -16,7 +18,7 @@ import { BlendRatioBar, GrindVisual } from "@/components/CoffeeVisuals";
 export const metadata: Metadata = {
   title: "Cung ứng sỉ cà phê nguyên chất cho Quán & Đại lý · Hồ sơ Năng lực",
   description:
-    "Nguồn sỉ cà phê rang mộc Hot Air 5 Không trực tiếp từ nông trại 9 ha Di Linh, Lâm Đồng. Hỗ trợ gửi mẫu thử, phối trộn riêng cho quán, xuất hóa đơn VAT Công ty TNHH 6 Thọ Coffee (OCOP 3 sao).",
+    "Nguồn sỉ cà phê rang mộc Hot Air 5 Không trực tiếp từ nông trại 9 ha Di Linh, Lâm Đồng. Hỗ trợ gửi mẫu thử, phối trộn riêng cho quán, xuất hóa đơn VAT từ Công ty TNHH 6 Thọ Coffee.",
   alternates: {
     canonical: "https://6thocoffee.com/si-quan-ca-phe/",
   },
@@ -27,7 +29,7 @@ export const metadata: Metadata = {
     siteName: "6 Thọ Coffee",
     title: "Giá sỉ Cà phê Rang mộc & Hồ sơ Năng lực · Công ty TNHH 6 Thọ Coffee",
     description:
-      "Cung ứng trực tiếp 6 dòng chủ lực & phối trộn riêng (Gu Cá Tính) cho quán cà phê, khách sạn, đại lý. OCOP 3 sao · Xuất VAT đầy đủ.",
+      "Cung ứng trực tiếp 6 dòng chủ lực & phối trộn riêng (Gu Cá Tính) cho quán cà phê, khách sạn, đại lý. Có hóa đơn VAT.",
     images: [{ url: "/images/og-6thocoffee.jpg", width: 1200, height: 630 }],
   },
 };
@@ -52,21 +54,21 @@ export default function WholesalePage() {
 
               <div className="mt-7 flex flex-wrap items-center gap-3 print:hidden">
                 <a
-                  href="#hop-tac"
+                  href="#phieu-yeu-cau"
                   className="inline-flex h-11 items-center justify-center rounded-full bg-[var(--ink)] px-6 text-[13.5px] font-medium text-white transition-colors hover:bg-[var(--brand)]"
                 >
-                  Đăng ký nhận mẫu thử & báo giá sỉ
+                  Xin mẫu thử và báo giá sỉ
                 </a>
                 <PrintProfileButton />
-                <a
+                <OutboundClickTrackingLink
                   href={BRAND_LINKS.zaloUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  eventType="zalo_click"
+                  clickSource="wholesale_intro"
                   className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--line)] px-5 text-[13px] font-medium text-[var(--ink)] hover:border-[var(--ink)]"
                 >
                   <span>Zalo sỉ: {BRAND_LINKS.zaloDisplay}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+                </OutboundClickTrackingLink>
               </div>
             </div>
 
@@ -97,7 +99,7 @@ export default function WholesalePage() {
                     Chứng nhận chất lượng
                   </dt>
                   <dd className="text-[var(--ink-2)]">
-                    OCOP 3★ (QĐ 02/QĐ-UBND) · ATTP (09/2023/NNPTNT-DILINH)
+                    {CERTIFICATE_NOTE.vi}
                   </dd>
                 </div>
                 <div>
@@ -132,8 +134,8 @@ export default function WholesalePage() {
               },
               {
                 num: "04",
-                title: "Hóa đơn VAT & Hồ sơ đầy đủ",
-                desc: "Xuất hóa đơn Công ty TNHH 6 Thọ Coffee, cung cấp bản sao chứng nhận OCOP 3 sao & ATTP.",
+                title: "Hóa đơn VAT và hồ sơ xưởng",
+                desc: "Công ty TNHH 6 Thọ Coffee xuất hóa đơn. Xem ngày cấp và tình trạng từng hồ sơ ở bên dưới.",
               },
             ].map((item) => (
               <div
@@ -156,7 +158,7 @@ export default function WholesalePage() {
       </section>
 
       {/* 6 Core Wholesale Releases with Visual Blend Ratio Bars */}
-      <section className="border-b border-[var(--line)] bg-[var(--surface)]">
+      <section className="cv-auto border-b border-[var(--line)] bg-[var(--surface)]">
         <div className="mx-auto max-w-[1320px] px-5 py-16 sm:px-8 sm:py-20">
           <p className="eyebrow-mono">Danh mục sỉ chủ lực</p>
           <h2 className="display-section mt-2 text-[clamp(1.75rem,3.4vw,2.6rem)] font-medium text-[var(--ink)]">
@@ -219,7 +221,7 @@ export default function WholesalePage() {
       </section>
 
       {/* Calibrated Grind Sizes & Proof Strip */}
-      <section className="border-b border-[var(--line)] bg-white">
+      <section className="cv-auto border-b border-[var(--line)] bg-white">
         <div className="mx-auto max-w-[1320px] px-5 py-16 sm:px-8 sm:py-20">
           <p className="eyebrow-mono">Chuẩn cỡ xay & Chứng nhận đối chứng</p>
           <h2 className="mt-2 text-[22px] font-medium tracking-[-0.025em] text-[var(--ink)]">
@@ -272,7 +274,6 @@ export default function WholesalePage() {
                     {cert.issuer.vi}
                   </p>
                   <p className="mt-1 flex items-center gap-1 font-mono text-[11px] text-[var(--ink-3)]">
-                    <Check className="h-3.5 w-3.5 text-[var(--brand)]" aria-hidden="true" />
                     {cert.date.vi}
                   </p>
                 </div>

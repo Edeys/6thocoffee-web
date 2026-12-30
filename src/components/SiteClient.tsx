@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import type { Lang } from "@/data/brand";
 import Navbar from "@/components/Navbar";
+import FamilyPortraits from "@/components/FamilyPortraits";
+import FeaturedCoffee from "@/components/FeaturedCoffee";
 import Hero from "@/components/Hero";
 import OdometerBand from "@/components/OdometerBand";
 import ManifestoSection from "@/components/ManifestoSection";
@@ -23,7 +25,7 @@ export default function SiteClient() {
   }, [lang]);
 
   return (
-    <div className="min-h-screen bg-white text-[var(--ink)]">
+    <div className="farm-home min-h-screen bg-white text-[var(--ink)]">
       {/* Pure CSS Scroll-Driven Reading Progress Indicator */}
       <div id="scroll-progress" aria-hidden="true" />
 
@@ -39,8 +41,10 @@ export default function SiteClient() {
 
       <main id="main-content" tabIndex={-1}>
         <Hero lang={lang} />
-        <OdometerBand lang={lang} />
+        <FamilyPortraits lang={lang} />
+        <FeaturedCoffee lang={lang} />
         <ManifestoSection lang={lang} />
+        <OdometerBand lang={lang} />
         <ProcessingJourney lang={lang} />
         <TerroirExplorer lang={lang} />
         <ProductionAndQC lang={lang} />

@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Check, Copy, MapPin, Phone, Mail } from "lucide-react";
 import type { Lang } from "@/data/brand";
+import { OutboundClickTrackingLink, trackAnalyticsEvent } from "./ShopeeClickTracking";
 import { BRAND_LINKS, COMPANY_META } from "@/data/brand";
 
 interface PartnerSectionProps {
@@ -30,8 +31,8 @@ const AFTER_STEPS = [
     num: "02",
     title: { vi: "Rang mới & gửi mẫu thử", en: "Fresh sample roast & dispatch" },
     desc: {
-      vi: "Rang mới trong ngày và gửi mẫu thử 25g–500g để bạn trực tiếp nếm thử trước khi chốt.",
-      en: "Roasted fresh on order day and dispatched (25g–500g) for hands-on cupping.",
+      vi: "Quán có thể nhận mẫu rang 200–500 g để thử với phin hoặc máy pha đang dùng.",
+      en: "Try a 200–500 g roast sample with your own phin or espresso machine.",
     },
   },
   {
@@ -44,7 +45,8 @@ const AFTER_STEPS = [
   },
 ];
 
-const PHONE_REGEX = /^[0-9+\s().-]{8,16}$/;
+// Count digits, allowing an international prefix and common formatting.
+const PHONE_REGEX = /^\s*\+?(?:[\s.\(\)\-]*\d){8,16}[\s.\(\)\-]*$/;
 
 export default function PartnerSection({ lang }: PartnerSectionProps) {
   const [selectedTopics, setSelectedTopics] = useState<string[]>(["cafe"]);
@@ -137,8 +139,8 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
               </h2>
               <p className="mt-4 text-[15px] leading-[1.7] text-[var(--ink-2)]">
                 {lang === "vi"
-                  ? "Cần nguồn hạt rang mộc ổn định cho quán, tìm lô sơ chế Di Linh theo vụ, hay muốn ghé thăm mảnh vườn 9 ha vào mùa hái chín — hãy để lại thông tin hoặc nhắn trực tiếp qua Zalo."
-                  : "Whether sourcing consistent roast-to-order coffee for your cafe, cupping seasonal Di Linh micro-lots, or planning a farm visit — send a brief or reach us directly."}
+                  ? "Quán cần thử hạt, bạn muốn tìm một lô theo mùa hay ghé vườn lúc trái chín? Hãy gọi cho nhà 6 Thọ hoặc soạn yêu cầu bên dưới để gửi qua Zalo hay email."
+                  : "Looking for café samples, a seasonal lot or a harvest visit? Call us or prepare a request below to send by Zalo or email."}
               </p>
 
               {/* Direct Quick Buttons */}
@@ -152,14 +154,17 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
                     {lang === "vi" ? "Gọi" : "Call"} {BRAND_LINKS.hotlineDisplay}
                   </span>
                 </a>
-                <a
+                <OutboundClickTrackingLink
                   href={BRAND_LINKS.zaloUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  eventType="zalo_click"
+                  clickSource="partner_contact"
                   className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--line)] bg-white px-5 text-[13px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
                 >
                   <span>Zalo {BRAND_LINKS.zaloDisplay}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </OutboundClickTrackingLink>
+                <a href="#phieu-yeu-cau" className="inline-flex min-h-11 items-center text-[13px] font-medium text-[var(--brand)] underline underline-offset-4 lg:hidden">
+                  {lang === "vi" ? "Tới mẫu yêu cầu ↓" : "Jump to the form ↓"}
                 </a>
               </div>
 
@@ -228,9 +233,10 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
           </div>
 
           {/* Right Column: Interactive Minimal Form (Post-Interaction Validation + WebMCP Ready) */}
-          <div className="rounded-[4px] border border-[var(--line)] bg-white p-6 sm:p-9 lg:col-span-7">
+          <div id="phieu-yeu-cau" className="rounded-[4px] border border-[var(--line)] bg-white p-6 sm:p-9 lg:col-span-7">
             <form
               onSubmit={handleSubmit}
+              onChange={() => setSubmittedText(null)}
               noValidate
               className="space-y-6"
               {...webMcpFormAttrs}
@@ -324,7 +330,7 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
                     name="phone"
                     type="tel"
                     required
-                    pattern="[0-9+\s().-]{8,16}"
+                    pattern={PHONE_REGEX.source}
                     autoComplete="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
@@ -397,11 +403,11 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
                     <option value="">
                       {lang === "vi" ? "Chọn ước lượng…" : "Select estimate…"}
                     </option>
-                    <option value="Mẫu thử 200g–1kg">
-                      {lang === "vi" ? "Mẫu thử (200g – 1kg)" : "Sample (200g – 1kg)"}
+                    <option value="Mẫu thử 200g–500g">
+                      {lang === "vi" ? "Mẫu thử (200g – 500g)" : "Sample (200g – 500g)"}
                     </option>
-                    <option value="10 – 30 kg / tháng">10 – 30 kg / month</option>
-                    <option value="30 – 100 kg / tháng">30 – 100 kg / month</option>
+                    <option value="10 – 30 kg / tháng">10 – 30 kg / {lang === "vi" ? "tháng" : "month"}</option>
+                    <option value="30 – 100 kg / tháng">30 – 100 kg / {lang === "vi" ? "tháng" : "month"}</option>
                     <option value="Trên 100 kg / Theo vụ">
                       {lang === "vi" ? "Trên 100 kg / Đặt theo vụ" : "100 kg+ / Harvest lot"}
                     </option>
@@ -435,8 +441,8 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-[12px] text-[var(--ink-3)]">
                   {lang === "vi"
-                    ? "Thông tin được chuyển thẳng qua Email/Zalo của 6 Thọ Coffee — không lưu trung gian."
-                    : "Sent directly to 6 Tho Coffee via Email or Zalo — zero third-party spam."}
+                    ? "Tạo phiếu để xem lại nội dung, sau đó gửi qua email hoặc dán và gửi trong Zalo."
+                    : "Review your request, then send it by email or paste and send it in Zalo."}
                 </p>
                 <button
                   type="submit"
@@ -497,7 +503,10 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
                     href={BRAND_LINKS.zaloUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={copySummary}
+                    onClick={() => {
+                      void copySummary();
+                      trackAnalyticsEvent({ eventType: "zalo_click", clickSource: "partner_request", targetUrl: BRAND_LINKS.zaloUrl });
+                    }}
                     className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-[var(--ink)] px-5 text-[12.5px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-white"
                   >
                     {lang === "vi"

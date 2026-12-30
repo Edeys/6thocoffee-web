@@ -1,4 +1,4 @@
-import type { LocalizedText } from "@/data/brand";
+import type { LocalizedText, TeamMember } from "@/data/brand";
 
 /* =========================================================================
    NHẬT KÝ NÔNG TRẠI & LỊCH MÙA VỤ — 6 THỌ COFFEE
@@ -82,12 +82,14 @@ export interface JournalSection {
   heading: LocalizedText;
   paragraphs: LocalizedText[];
   callout?: LocalizedText;
+  people?: TeamMember["id"][];
 }
 
 export interface JournalPost {
   slug: string;
   category: LocalizedText;
   date: string;
+  updated?: string;
   readTime: LocalizedText;
   title: LocalizedText;
   excerpt: LocalizedText;
@@ -102,16 +104,17 @@ export const JOURNAL_POSTS: JournalPost[] = [
     slug: "hai-the-he-tren-trien-nui-blah-yang",
     category: { vi: "Câu chuyện thương hiệu", en: "Brand Story" },
     date: "2026-11-15",
+    updated: "2026-12-30",
     readTime: { vi: "4 phút đọc", en: "4 min read" },
     title: {
-      vi: "“Ba giữ cái gốc, tụi mình tìm hướng đi mới” — Chuyện 2 thế hệ trên 9 ha triền núi Blah Yằng",
-      en: "“Dad keeps the roots; we pioneer what comes next” — Two generations across 9 ha on Blah Yang",
+      vi: "Vì sao trên gói cà phê nhà mình có tên Sáu Thọ?",
+      en: "How did Sau Tho’s name end up on the coffee bag?",
     },
     excerpt: {
-      vi: "Từ những gốc cà phê đầu tiên hơn 30 năm trước của Chú Sáu Thọ đến quyết định rời phố về quê xây dựng Công ty TNHH 6 Thọ Coffee đạt chuẩn OCOP 3 sao.",
-      en: "From Uncle Sau Tho's first coffee plots 30 years ago to the second generation returning home to build OCOP 3-Star certified 6 Tho Coffee Co., Ltd.",
+      vi: "Chú Sáu Thọ đặt những gốc cà phê đầu tiên trên triền núi Blah Yằng. Hơn 30 năm sau, hai thế hệ cùng chăm vườn và rang cà phê tại Di Linh.",
+      en: "Sau Tho planted the first coffee trees on the slopes of Blah Yang. Over 30 years later, two generations look after the farm and roast coffee in Di Linh.",
     },
-    coverImage: "/images/real/hero-drying.webp?v=2",
+    coverImage: "/images/real/farm-drying.webp",
     coverAlt: {
       vi: "Giàn phơi cà phê trên nông trại 9 ha triền núi Blah Yằng, Di Linh",
       en: "Raised coffee drying beds across 6 Tho's 9 ha farm on Blah Yang mountain",
@@ -120,45 +123,75 @@ export const JOURNAL_POSTS: JournalPost[] = [
     sections: [
       {
         heading: {
-          vi: "Hơn 30 năm gắn bó với đất đỏ bazan Di Linh",
-          en: "Over 30 years rooted in Di Linh's red basalt soil",
+          vi: "Cái tên bà con trong xóm vẫn gọi",
+          en: "The name neighbours use",
         },
         paragraphs: [
           {
-            vi: "Tại Số 230 Thôn Hiệp Thành 2, Xã Gia Hiệp (trước đây là Xã Tam Bố, Huyện Di Linh, Tỉnh Lâm Đồng), cái tên “Sáu Thọ” vốn là tên gọi thân mật mà bà con trong xóm dành cho chú Trần Văn Thọ. Hơn ba thập kỷ canh tác trên 9 ha triền núi Blah Yằng, chú Sáu Thọ chọn cách làm nông bền bỉ: chăm đất theo hướng hữu cơ, tưới nước suối tự nhiên và giữ nguyên chất mộc mạc của hạt Robusta quê nhà.",
-            en: "At 230 Hiep Thanh 2 Hamlet, Gia Hiep Commune (formerly Tam Bo, Di Linh, Lam Dong), “Sau Tho” started as the neighborhood nickname for founder Tran Van Tho. For over three decades across 9 hectares on Blah Yang slopes, he practiced patient, organic-oriented farming irrigated by natural spring water.",
+            vi: "Ở thôn Hiệp Thành 2, bà con gọi ông Trần Văn Thọ là chú Sáu Thọ. Đến khi gia đình rang cà phê để bán, cái tên người trong xóm vẫn gọi được viết lên túi. Chữ “Sáu” trên đó gọn lại thành con số 6.",
+            en: "In Hiep Thanh 2, neighbours call Tran Van Tho by the familiar name Sau Tho. The family put that name on their coffee bags, writing the Vietnamese word for six, Sáu, as the numeral 6.",
           },
           {
-            vi: "Với chú Sáu, một ly cà phê tử tế không cần tẩm bơ, không cần hương liệu hay độn bắp đậu để tạo màu đen đặc. Hạt chín đỏ, phơi đủ nắng và rang vừa tay đã tự mang sẵn vị chocolate đen, trà đen và hậu ngọt rất sạch nơi cuống họng.",
-            en: "To Uncle Sau, honest coffee never needs butter, corn fillers, or synthetic aroma. Peak-ripe cherries dried slowly in highland sunlight and roasted cleanly already carry natural dark chocolate, black tea, and a sweet finish.",
+            vi: "Chú trồng cà phê vối trên triền núi Blah Yằng từ hơn 30 năm trước. Trên 9 ha đất đỏ bazan, nhà dùng nước suối để tưới. Đầu năm có đợt hoa trắng. Qua mùa mưa, nhà tỉa cành, chăm trái. Từ khoảng tháng 11 đến tháng 1, công việc lại dồn về những cành trĩu trái đỏ.",
+            en: "Sau Tho planted Robusta on the slopes of Blah Yang over 30 years ago. The family irrigates nine hectares of red basalt soil with spring water. White flowers arrive early in the year. Pruning and tending the fruit fill the rainy months before harvest from November to January.",
+          },
+          {
+            vi: "Có thời gian chú tự rang bằng tay. Sau này, cả nhà dùng máy rang bằng khí nóng. Đến giờ, nếu muốn thử cái gu chú Sáu vẫn thích, bạn có thể pha một phin Gu Nguyên Bản. Trong gói chỉ có Robusta phơi nguyên trái, rang mộc. Vị gợi sô-cô-la đen và trà đen, sau cùng là chút ngọt còn lại nơi cuống họng.",
+            en: "Sau Tho started by roasting by hand. Today the family uses a hot-air roaster. To taste the style he likes, brew Gu Nguyen Ban in a phin. Whole-cherry dried Robusta, roasted without additives, brings dark chocolate, black tea and a lingering sweetness.",
           },
         ],
       },
       {
         heading: {
-          vi: "Khi thế hệ thứ hai rời phố về quê nối nghiệp",
-          en: "When the second generation left the city to return home",
+          vi: "Khi chị Bích về lại Di Linh",
+          en: "When Bich came home to Di Linh",
         },
+        people: ["sau-tho", "le-bich"],
         paragraphs: [
           {
-            vi: "Thay vì bán nhân xanh thô qua thương lái với giá bấp bênh, chị Trần Thị Lệ Bích cùng em trai quyết định về lại nông trại Di Linh để đi trọn hành trình From Farm to Cup. Tháng 01/2024, sản phẩm cà phê rang mộc của gia đình chính thức đạt chứng nhận OCOP 3 sao huyện Di Linh (QĐ 02/QĐ-UBND); đến tháng 12/2024, Công ty TNHH 6 Thọ Coffee (MST 5801526869) ra đời để chuẩn hóa sản xuất và phục vụ trực tiếp người tiêu dùng lẫn đối tác quán cà phê.",
-            en: "Instead of selling ungraded green beans into volatile commodity markets, Managing Director Tran Thi Le Bich and her brother returned to Di Linh to close the Farm-to-Cup loop. In January 2024, their pure roasted coffee earned OCOP 3-Star certification (Decision 02/QD-UBND), followed by the incorporation of 6 Tho Coffee Co., Ltd. in December 2024.",
+            vi: "Chị Trần Thị Lệ Bích, con gái chú Sáu, rời phố về cùng gia đình làm cà phê. Chị điều hành 6 Thọ, mang các mẻ rang đi mời khách nếm thử và làm việc với những quán muốn lấy hạt từ vườn. Câu chuyện ở bàn thử thường bắt đầu từ cách mỗi người uống cà phê. Ly phin đen, ly sữa đá và cốc ủ lạnh cần những lựa chọn khác nhau.",
+            en: "Sau Tho’s daughter Tran Thi Le Bich moved back from the city. She manages 6 Tho, hosts tastings and works with cafés buying from the farm. A black phin, an iced milk coffee and a cold brew call for different choices.",
+          },
+          {
+            vi: "Ngay tại vườn, người phụ trách nông trại và sơ chế theo dõi độ chín từng khu, chuẩn bị giàn phơi và chăm từng lô sau thu hái. Có lô đưa thẳng lên giàn, phơi cả vỏ. Có lô xát vỏ, giữ lại lớp nhớt để phơi theo cách Honey. Còn hạt lên men yếm khí được dùng trong hai dòng ủ lạnh Hoa Đất và Hương Rừng.",
+            en: "On the farm, the processing lead checks ripeness in each plot, prepares the drying beds and follows each lot after picking. Some lots dry whole. For honey processing, the skin is removed and some mucilage remains. Anaerobically processed coffees go into both Hoa Dat and Huong Rung cold brews.",
           },
         ],
         callout: {
-          vi: "“Ba giữ cái gốc canh tác và chuẩn rang mộc đậm đà gu Việt; còn thế hệ tụi mình đưa thêm sơ chế Honey, lên men yếm khí Anaerobic, công nghệ rang Hot Air hồi khí và Cold Brew túi lọc để hạt Di Linh đi xa hơn.”",
-          en: "“Dad preserves our 30-year farming and pure-roast foundation, while our generation adds Honey, Anaerobic fermentation, Hot Air convection roasting, and Cold Brew packs to take Di Linh beans further.”",
+          vi: "“Ba giữ cái gốc, còn chúng mình tìm thêm những hướng đi mới.”",
+          en: "“Dad looks after our roots, and we look for new directions.”",
         },
       },
       {
         heading: {
-          vi: "Những đôi tay phía sau từng gói cà phê sạch",
-          en: "The hands behind every clean batch",
+          vi: "Hai lần lựa bằng tay",
+          en: "Two rounds of hand sorting",
+        },
+        people: ["em-trai", "sorting-team"],
+        paragraphs: [
+          {
+            vi: "Cùng một cành, trái sát nhau có khi một trái đã đỏ, một trái còn xanh. Các cô ở Di Linh hái trái chín trước, chừa trái xanh lại. Vì vậy, trong một mùa hái, có những cây phải quay lại nhiều lượt. Nhà 6 Thọ chọn hái như vậy để rổ cà phê mang về có trên 95% trái chín.",
+            en: "Two cherries next to each other can ripen days apart. The women who pick with the family leave the green ones on the branch and return several times. This is how the farm aims for more than 95% ripe cherries.",
+          },
+          {
+            vi: "Đến lượt lựa sau, thứ nằm trên bàn đã là nhân cà phê. Các cô nhặt riêng hạt sâu, hạt đen và những mảnh hạt vỡ trước khi đưa mẻ hạt vào rang. Một lần lựa khi trái còn trên cây, một lần nữa khi đã nhìn rõ từng hạt bên trong.",
+            en: "By the next round, green beans are spread out on the sorting table. The women remove insect-damaged, blackened and broken beans by hand before roasting.",
+          },
+        ],
+      },
+      {
+        heading: {
+          vi: "Từ mẻ rang của nhà đến chiếc phin của bạn",
+          en: "From the family roaster to your phin",
         },
         paragraphs: [
           {
-            vi: "Mỗi mùa thu hoạch từ tháng 11 đến tháng 1, niềm tự hào lớn nhất của xưởng 6 Thọ không chỉ nằm ở máy móc mà ở đội ngũ các cô, các bà địa phương Di Linh — những người tỉ mỉ hái chọn trái chín đỏ >95–98% và ngồi nhặt tay từng hạt sâu, hạt đen, hạt vỡ. Chính sự chậm rãi, kỹ lưỡng ở khâu ít người nhìn thấy đó làm nên sự êm sạch khác biệt của mỗi mẻ rang.",
-            en: "Every harvest from November through January, our proudest asset isn't machinery — it's the local Di Linh women who selectively hand-pick >95–98% ripe red cherries and manually sort out every defective bean before roasting.",
+            vi: "Ngày 02/01/2024, cà phê nguyên chất rang mộc 6 Thọ của Hộ kinh doanh Trần Văn Thọ được xếp hạng OCOP 3 sao theo QĐ 02/QĐ-UBND của UBND huyện Di Linh. Ngày 10/12/2024, gia đình thành lập Công ty TNHH 6 Thọ Coffee để làm việc trực tiếp với khách mua lẻ và các quán.",
+            en: "On 2 January 2024, Di Linh District awarded three OCOP stars to the pure roasted coffee of Tran Van Tho Household Business under Decision 02/QĐ-UBND. On 10 December 2024, the family founded 6 Tho Coffee Co., Ltd. to supply households and cafés directly.",
+          },
+          {
+            vi: "Khi đặt cà phê, bạn chỉ cần cho nhà biết mình pha bằng gì. Nếu bạn có máy xay, xưởng sẽ để nguyên hạt. Nếu chiếc phin là thứ bạn dùng mỗi sáng, xưởng xay cỡ pha phin rồi mới đóng gói. Trên chiếc túi ấy vẫn là cái tên bà con ở Hiệp Thành 2 gọi chú.",
+            en: "Tell the family how you brew. If you have a grinder, the beans are packed whole. If you use a phin every morning, the mill grinds for that filter before packing. Each bag still carries the name neighbours use for Sau Tho.",
           },
         ],
       },
@@ -226,61 +259,82 @@ export const JOURNAL_POSTS: JournalPost[] = [
     slug: "cam-nang-pha-phin-cold-brew-va-5-cap-do-xay",
     category: { vi: "Cẩm nang pha chế", en: "Brewing Guide" },
     date: "2026-12-08",
+    updated: "2026-12-30",
     readTime: { vi: "3 phút đọc", en: "3 min read" },
     title: {
-      vi: "Cách chọn đúng 5 cấp độ xay & pha Phin rang mộc 5 Không thơm đậm, không gắt cổ",
-      en: "How to choose across 5 grind levels & brew pure Five-Zero Vietnamese Phin cleanly",
+      vi: "Cách chọn cỡ xay, pha phin và ủ Cold Brew tại nhà",
+      en: "Choosing a grind, brewing a phin and making cold brew at home",
     },
     excerpt: {
-      vi: "Nhiều người uống cà phê nguyên chất lần đầu thấy hơi nhạt hoặc chảy quá nhanh — 80% lý do nằm ở cỡ xay và bước ủ nở (bloom) 45 giây đầu tiên.",
-      en: "When pure roasted coffee tastes weak or drips too fast, 80% of the cause comes down to grind calibration and the first 45-second bloom.",
+      vi: "Phin chảy nhanh, ly cà phê nhạt hay vừa châm nước đã nghẹt? Thử điều chỉnh cỡ xay và lượng nước. Nếu thích uống lạnh, bạn có thể bắt đầu với một túi lọc 20 g.",
+      en: "Phin dripping too quickly or barely dripping at all? Try adjusting the grind and water. For a cold brew, start with a single 20 g filter bag.",
     },
     coverImage: "/images/real/process-roasting.webp",
     coverAlt: {
       vi: "Mẻ cà phê rang mộc Hot Air vừa xả ra khay làm nguội tại xưởng 6 Thọ",
       en: "Freshly roasted Hot Air coffee cooling in the tray at 6 Tho roastery",
     },
-    relatedProductSlugs: ["gu-nguyen-ban", "gu-phe-manh", "gu-hoan-hao"],
+    relatedProductSlugs: ["gu-nguyen-ban", "gu-phe-manh", "gu-hoan-hao", "cold-brew-hoa-dat", "cold-brew-huong-rung"],
     sections: [
       {
         heading: {
-          vi: "Vì sao cỡ xay quyết định 80% độ ngon của ly cà phê mộc?",
-          en: "Why grind size decides 80% of a pure cup's balance",
+          vi: "Chọn nguyên hạt hay nhờ xưởng xay sẵn?",
+          en: "Whole beans or ground to order?",
         },
         paragraphs: [
           {
-            vi: "Cà phê rang mộc 5 Không (không tẩm bơ, không bột tạo sánh) chiết xuất hoàn toàn bằng nước nóng và áp suất tự nhiên. Nếu xay quá thô khi pha Phin, nước chảy tuột nhanh khiến ly bị chua loãng; ngược lại nếu xay quá mịn kiểu Espresso cho Phin, lỗ phin sẽ bị nghẹt gây đắng khét.",
-            en: "Five-Zero pure roasted coffee extracts solely through water contact and pressure. Too coarse in a Phin causes rapid channeling and thin sourness; too fine chokes the filter and turns bitter.",
+            vi: "Nếu có máy xay, bạn có thể mua nguyên hạt và xay vừa đủ cho từng lần pha. Nếu muốn mở túi là dùng được ngay, hãy cho xưởng biết bạn pha bằng dụng cụ gì. Cùng một gói Gu Nguyên Bản, bột pha phin cần mịn hơn bột dùng để ủ lạnh.",
+            en: "If you have a grinder, order whole beans and grind just enough for each brew. Otherwise tell the mill what equipment you use. The same Gu Nguyen Ban needs a finer grind for a phin than for cold brew.",
           },
           {
-            vi: "Tại 6 Thọ Coffee, xưởng chỉ rang mới theo đơn bằng máy Hot Air hồi khí và xay chuẩn 1 trong 4 cỡ ngay trước khi hàn túi van 1 chiều: Xay thô (Cold Brew / French Press), Xay vừa (Pour Over / Drip), Xay mịn (Pha Phin / AeroPress), và Xay rất mịn (Espresso / Moka Pot).",
-            en: "At 6 Tho Coffee, every order is Hot Air roasted fresh and ground immediately prior to valve-bag sealing across four calibrated tiers: Coarse (Cold Brew), Medium (Pour Over), Fine (Phin), and Extra Fine (Espresso / Moka Pot).",
+            vi: "Ngoài nguyên hạt, nhà có bốn cỡ xay. Bột thô dùng để ủ Cold Brew hoặc pha French Press. Bột vừa hợp với phễu lọc giấy. Xay mịn dùng cho phin và AeroPress. Với máy espresso, hãy cho xưởng biết loại máy để chọn cỡ xay rất mịn phù hợp.",
+            en: "Alongside whole beans, the mill offers four grinds. Choose coarse for cold brew or French press, medium for paper filters, fine for phin or AeroPress, and tell us your espresso machine when choosing an extra-fine grind.",
           },
         ],
       },
       {
         heading: {
-          vi: "4 bước pha Phin chuẩn vị nhà với Gu Nguyên Bản / Gu Phê Mạnh",
+          vi: "Bốn bước pha một phin Gu Nguyên Bản hoặc Gu Phê Mạnh",
           en: "4 steps for a clean Vietnamese Phin using Gu Nguyen Ban or Gu Phe Manh",
         },
         paragraphs: [
           {
-            vi: "Bước 1: Tráng phin bằng nước sôi để giữ nhiệt ổn định. Cho 25g cà phê xay mịn vừa (cỡ bột mì mịn) vào phin, lắc nhẹ cho phẳng mặt bột rồi đặt nắp gài vừa tay (không nén quá chặt).",
+            vi: "Bước 1. Tráng phin bằng nước nóng. Cho 25 g cà phê xay phin vào, lắc nhẹ cho phẳng mặt bột rồi đặt nắp gài vừa tay.",
             en: "Step 1: Pre-warm your Phin with hot water. Add 25g fine-ground coffee, level gently, and rest the inner press lightly without over-tamping.",
           },
           {
-            vi: "Bước 2: Rót 25–30ml nước nóng 92–95°C (tránh nước sôi sùng sục 100°C làm cháy hương) để ủ nở (bloom) trong 45 giây. Bạn sẽ thấy bột cà phê tươi nở phồng và sủi tăm CO₂ tự nhiên.",
+            vi: "Bước 2. Rót đều 25–30 ml nước ở 92–95°C lên mặt bột. Đợi khoảng 45 giây để nước thấm đều và bột cà phê nở.",
             en: "Step 2: Pour 25–30ml of 92–95°C water to bloom for 45 seconds — watch fresh grounds dome and release natural CO₂.",
           },
           {
-            vi: "Bước 3: Châm tiếp 50–55ml nước nóng, đậy nắp và chờ cà phê nhỏ giọt đều khoảng 1–2 giọt/giây trong 4–5 phút. Thành phẩm cho nước màu nâu cánh gián trong trẻo, thêm đá sẽ ánh nâu hổ phách và hậu ngọt kéo dài.",
+            vi: "Bước 3. Châm thêm 50–55 ml nước nóng, đậy nắp. Với công thức này, bạn có thể lấy mốc 4–5 phút để theo dõi phin. Cà phê sẽ nhỏ xuống ly khoảng 1–2 giọt mỗi giây.",
             en: "Step 3: Add another 50–55ml hot water, cover, and allow a steady 1–2 drops/second extraction over 4–5 minutes for a clear chestnut brew with a clean sweet finish.",
+          },
+          {
+            vi: "Bước 4. Nhấc phin, khuấy đều rồi nếm một ngụm trước khi thêm đá hoặc sữa. Nếu nước chảy ào và vị nhạt, lần sau thử xay mịn hơn một chút. Nếu phin gần như đứng giọt, thử đặt nắp gài nhẹ tay hơn. Mỗi lần chỉ đổi một thứ để biết điều gì hợp với chiếc phin của bạn.",
+            en: "Step 4. Lift off the phin, stir and taste before adding ice or milk. Try a slightly finer grind if the brew ran fast and tasted thin. If it stalled, try a lighter touch on the press. Change one thing at a time.",
           },
         ],
         callout: {
-          vi: "Mẹo cho quán pha cà phê muối hoặc sữa đá đậm vị: dùng Gu Phê Mạnh (80% Robusta Blah Yằng + 20% Culi, caffeine >4%) để nền cà phê không bị sữa/kem muối làm loãng vị.",
-          en: "Cafe tip for salted or condensed-milk coffee: brew Gu Phe Manh (80% Blah Yang Robusta + 20% Peaberry, >4% caffeine) so the coffee core stays vivid through milk and salted cream.",
+          vi: "Nếu quán thường pha sữa đá hoặc cà phê muối, hãy thử hai phin Gu Nguyên Bản và Gu Phê Mạnh. Giữ lượng sữa hoặc kem muối như nhau ở hai ly để dễ so vị cà phê.",
+          en: "For iced milk or salted coffee, try Gu Nguyen Ban and Gu Phe Manh side by side. Use the same amount of milk or salted cream in each cup to compare the coffee.",
         },
+      },
+      {
+        heading: {
+          vi: "Ủ một túi Cold Brew với 200 ml nước",
+          en: "Cold brew with one filter bag and 200 ml of water",
+        },
+        paragraphs: [
+          {
+            vi: "Cho một túi lọc 20 g vào bình. Rót 50 ml nước lọc ở nhiệt độ phòng để làm ướt túi. Đợi 30–35 giây, thêm 150 ml nước rồi đậy kín. Cho bình vào ngăn mát tủ lạnh khoảng 16–18 giờ, sau đó lấy túi lọc ra.",
+            en: "Place one 20 g filter bag in a jar. Wet it with 50 ml of room-temperature filtered water. Wait 30–35 seconds, add 150 ml more, cover and refrigerate for 16–18 hours. Remove the bag.",
+          },
+          {
+            vi: "Lần đầu thử, bạn có thể chia bình thành hai ly nhỏ. Giữ một ly để uống đen. Với ly còn lại, thử thêm nước dừa nếu dùng Hoa Đất, hoặc một lát cam tươi nếu dùng Hương Rừng.",
+            en: "For a first tasting, divide the brew between two glasses. Leave one black. Try the other with coconut water for Hoa Dat or a fresh orange slice for Huong Rung.",
+          },
+        ],
       },
     ],
   },

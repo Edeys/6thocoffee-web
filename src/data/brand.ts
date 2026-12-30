@@ -26,8 +26,8 @@ export const COMPANY_META = {
   mst: "5801526869",
   incorporationDate: "10/12/2024",
   householdEntity: {
-    vi: "Hộ kinh doanh Trần Văn Thọ (Chủ thể đạt OCOP 3 sao năm 2023)",
-    en: "Tran Van Tho Household Business (OCOP 3-Star holder, 2023)",
+    vi: "Hộ kinh doanh Trần Văn Thọ (chủ thể sản phẩm OCOP 3 sao, cấp ngày 02/01/2024)",
+    en: "Tran Van Tho Household Business (OCOP 3-Star holder, issued 2 Jan 2024)",
   },
   addressCurrent: {
     vi: "Số 230, Thôn Hiệp Thành 2, Xã Gia Hiệp, Tỉnh Lâm Đồng",
@@ -42,6 +42,83 @@ export const COMPANY_META = {
     en: "Blah Yang Slopes · Di Linh Plateau, Lam Dong",
   },
   coordinates: "11.57°N · 108.07°E",
+};
+
+export const FARM_CHAPTERS = [
+  { href: "#cau-chuyen", vi: "Chuyện hai thế hệ", en: "Two generations" },
+  { href: "#quy-trinh", vi: "Sáu khâu chế biến", en: "Six processing stages" },
+  { href: "#vung-trong", vi: "Vùng trồng và mùa vụ", en: "Origins and seasons" },
+  { href: "#nang-luc", vi: "Xưởng và chứng nhận", en: "Mill and certificates" },
+  { href: "#dau-an", vi: "Dấu mốc và sự kiện", en: "Milestones and events" },
+  { href: "#portfolio", vi: "Chọn gu cà phê", en: "Find your coffee" },
+  { href: "#kien-thuc", vi: "Cách pha và hỏi đáp", en: "Brewing and FAQs" },
+  { href: "#hop-tac", vi: "Xin mẫu và ghé vườn", en: "Samples and visits" },
+];
+
+export const FARM_STORY = {
+  welcome: {
+    vi: "Hơn 30 năm trước, chú Sáu Thọ trồng những gốc cà phê đầu tiên trên triền núi Blah Yằng. Giờ đây, hai thế hệ cùng chăm vườn, sơ chế và rang cà phê.",
+    en: "Over 30 years ago, Sau Tho planted his first coffee trees on the slopes of Blah Yang. Today two generations tend the trees, process the harvest and roast coffee together.",
+  },
+  photo: {
+    vi: "Giàn phơi giữa vườn 9 ha",
+    en: "Drying beds on our nine-hectare farm",
+  },
+  cup: {
+    vi: "Nếu bạn thích ly phin đậm, ít chua, hãy bắt đầu với Gu Nguyên Bản. Ngụm đầu gợi vị sô-cô-la đen và trà đen. Uống chậm một chút, bạn sẽ thấy vị ngọt của caramel còn lại sau mỗi ngụm.",
+    en: "If you like a rich phin coffee with little acidity, start with Gu Nguyen Ban. The first sip brings dark chocolate and black tea, followed by a lingering caramel sweetness.",
+  },
+  origin: {
+    vi: "Nhà 6 Thọ hái chọn trái Robusta chín ở Blah Yằng, phơi nguyên trái trên giàn rồi rang mộc theo đơn. Bạn có thể chọn nguyên hạt hoặc nhờ xưởng xay theo dụng cụ pha ở nhà.",
+    en: "The family picks ripe Robusta cherries at Blah Yang, dries them whole on raised beds and roasts to order. Choose whole beans or have them ground for your brewer.",
+  },
+  phinStory: [
+    {
+      title: "Ly phin",
+      image: "/images/real/prod-nguyen-ban.webp",
+      alt: "Ly cà phê phin bên túi Robusta nhà 6 Thọ",
+      text: "Hãy thử một ngụm đen trước khi thêm sữa. Vị đậm gợi sô-cô-la đen và trà đen, theo sau là hậu ngọt nhẹ của caramel.",
+    },
+    {
+      title: "Trái chín",
+      image: "/images/real/hero-cherries-800.webp",
+      alt: "Rổ trái Robusta chín đỏ vừa hái ở vườn",
+      text: "Cùng một cành có cả trái xanh lẫn trái đỏ. Người hái lựa trái chín qua nhiều lượt. Riêng Gu Nguyên Bản, trái được giữ nguyên vỏ khi phơi nắng trên giàn.",
+    },
+    {
+      title: "Người trồng",
+      image: "/images/real/team-sau-tho.webp?v=3",
+      alt: "Chú Sáu Thọ giữa những cây cà phê ở Di Linh",
+      text: "Hơn 30 năm trước, chú Sáu Thọ trồng những gốc Robusta đầu tiên trên triền núi Blah Yằng. Đến nay, gia đình vẫn giữ cách rang mộc của chú cho dòng cà phê này.",
+    },
+  ],
+  chapters: [
+    {
+      vi: "Ở Di Linh, bà con trong xóm gọi ông Trần Văn Thọ là chú Sáu Thọ. Cái tên quen thuộc ấy cũng là tên gia đình đặt cho cà phê nhà mình.",
+      en: "In Di Linh, the neighbours know Tran Van Tho as Sau Tho. The name they use for him in the village is the one you see on each bag of coffee.",
+    },
+    {
+      vi: "Trên 9 ha đất đỏ ở triền núi Blah Yằng, trái trên cùng một cành thường chín vào những lúc khác nhau. Đến mùa, người hái trở lại từng cây nhiều lượt, lựa trái đỏ và để trái xanh lại cho lần sau. Những rổ cà phê chín theo chân các cô về giàn phơi.",
+      en: "On the nine hectares of red soil at Blah Yang, cherries on the same branch ripen at different times. The pickers return to each tree in several passes, filling their baskets with red cherries and leaving the green ones to ripen.",
+    },
+    {
+      vi: "Chị Trần Thị Lệ Bích rời phố về Di Linh nối nghề của ba. Từ những mẻ rang tay ngày trước, nay gia đình có xưởng rang bằng khí nóng ngay tại vườn. Tháng 12 năm 2024, Công ty TNHH 6 Thọ Coffee ra đời để đưa cà phê từ xưởng đến từng gia đình và quán.",
+      en: "Tran Thi Le Bich left the city to join her father in Di Linh. The family has gone from roasting by hand to working with a hot-air roaster on the farm. In December 2024 they founded 6 Tho Coffee Co., Ltd. to supply households and cafés directly.",
+    },
+    {
+      vi: "Với Gu Nguyên Bản, nhà vẫn phơi nguyên trái như cách chú Sáu quen làm. Ở những lô khác, thế hệ sau thử giữ lại một phần lớp thịt quả khi phơi theo cách Honey hoặc ủ trái trong bồn kín. Muốn biết những mẻ ủ ấy có vị gì, bạn có thể thử một ly Cold Brew Hoa Đất.",
+      en: "For Gu Nguyen Ban, the family still dries the whole cherry as Sau Tho has done for years. For other lots, the next generation leaves some mucilage on the beans for honey processing or ferments cherries in sealed tanks. Hoa Dat Cold Brew is one way to taste their anaerobically fermented coffee.",
+    },
+  ],
+  wholesale: {
+    vi: "Quán thường pha phin hay pha máy? Cho nhà 6 Thọ biết món khách hay gọi và lượng hạt dùng mỗi tháng để chọn mẫu rang thử phù hợp.",
+    en: "Phin or espresso? Tell us what your customers order and how much coffee you use each month so we can suggest samples for your café.",
+  },
+};
+
+export const CERTIFICATE_NOTE = {
+  vi: "OCOP 3 sao cấp cho Cà phê Nguyên chất rang mộc 6 Thọ của Hộ kinh doanh Trần Văn Thọ theo QĐ 02/QĐ-UBND ngày 02/01/2024, hiệu lực 36 tháng. Giấy ATTP 09/2023/NNPTNT-DILINH đã hết hạn ngày 30/10/2026. Hồ sơ gia hạn theo Công ty TNHH 6 Thọ Coffee đang được xử lý.",
+  en: "The 3-star OCOP award for 6 Tho Pure Roasted Coffee was issued to Tran Van Tho Household Business on 2 Jan 2024 under Decision 02/QĐ-UBND for 36 months. Food safety certificate 09/2023/NNPTNT-DILINH expired on 30 Oct 2026. Renewal under 6 Tho Coffee Co., Ltd. is in progress.",
 };
 
 export interface MetricItem {
@@ -80,12 +157,12 @@ export const METRICS: MetricItem[] = [
     },
   },
   {
-    value: "4.9",
-    suffix: { vi: "/5", en: "/5" },
-    label: { vi: "Đánh giá trên Shopee", en: "Verified Shopee rating" },
+    value: "2",
+    suffix: { vi: " thế hệ", en: " generations" },
+    label: { vi: "Cùng làm cà phê", en: "Working together" },
     note: {
-      vi: "Chứng nhận OCOP 3 sao & Sở Công Thương TP.HCM duyệt",
-      en: "OCOP 3-Star certified & HCMC DOIT verified",
+      vi: "Chú Sáu Thọ và các con cùng chăm vườn, sơ chế và rang hạt",
+      en: "Sau Tho and his children grow, process and roast coffee together",
     },
   },
 ];
@@ -127,8 +204,8 @@ export const PILLARS: { num: string; title: LocalizedText; desc: LocalizedText }
     num: "05",
     title: { vi: "Minh bạch", en: "Traceability" },
     desc: {
-      vi: "Truy xuất trực tiếp từ vườn nhà đến ly cà phê (From Farm to Cup), đầy đủ hồ sơ OCOP 3 sao, ATTP và mã số doanh nghiệp.",
-      en: "Direct Farm-to-Cup transparency backed by OCOP 3-Star certification, Food Safety compliance, and registered company records.",
+      vi: "Bạn có thể xem nguồn hạt của từng gu, hồ sơ sản phẩm và tình trạng giấy tờ của xưởng ngay trên trang này.",
+      en: "Check the origin of each coffee, the product records and the status of our mill’s documentation here.",
     },
   },
 ];
@@ -156,7 +233,7 @@ export const JOURNEY_STEPS: JourneyStep[] = [
       vi: "Đất đỏ bazan · Nước suối tự nhiên · 30+ năm canh tác",
       en: "Red basalt soil · Natural spring water · 30+ years heritage",
     },
-    image: "/images/real/hero-drying.webp",
+    image: "/images/real/farm-drying.webp",
     imageAlt: {
       vi: "Khu vườn cà phê 9 ha và giàn phơi thực tế tại nông trại 6 Thọ Coffee Di Linh",
       en: "6 Tho Coffee's 9-hectare farm and raised drying beds in Di Linh",
@@ -174,7 +251,7 @@ export const JOURNEY_STEPS: JourneyStep[] = [
       vi: "Hái chọn từng đợt · Độ chín >95% (98% cho dòng Culi Blah Yằng)",
       en: "Multi-pass picking · >95% ripe (98% for Culi Blah Yang lot)",
     },
-    image: "/images/real/hero-cherries.webp",
+    image: "/images/real/hero-cherries-800.webp",
     imageAlt: {
       vi: "Rổ cà phê quả chín đỏ mọng vừa thu hái tại nông trại 6 Thọ Di Linh",
       en: "Woven basket of freshly harvested ripe red coffee cherries at 6 Tho Farm",
@@ -243,8 +320,8 @@ export const JOURNEY_STEPS: JourneyStep[] = [
       en: "Sealed in one-way valve pouches and 10-pack Cold Brew boxes with grind guides and authentic farm gifts — bringing Di Linh warmth directly to your cup.",
     },
     spec: {
-      vi: "Túi zip van 1 chiều · OCOP 3 sao · Chứng nhận ATTP Di Linh",
-      en: "One-way valve bag · OCOP 3-Star · Di Linh Food Safety certified",
+      vi: "Túi zip van một chiều · Nguyên hạt hoặc xay theo dụng cụ pha",
+      en: "One-way valve bag · Whole beans or ground for your brewer",
     },
     image: "/images/6tho-story.webp",
     imageAlt: {
@@ -282,15 +359,15 @@ export const TERROIR_PROFILES: TerroirProfile[] = [
     region: { vi: "Triền núi Blah Yằng · Di Linh", en: "Blah Yang Slopes · Di Linh" },
     title: { vi: "Robusta Natural Di Linh", en: "Di Linh Natural Robusta" },
     subtitle: {
-      vi: "Cái gốc 30 năm của Chú Sáu Thọ — dòng sản phẩm đạt chứng nhận OCOP 3 sao huyện Di Linh.",
-      en: "Uncle Sau Tho's 30-year foundation — our flagship OCOP 3-Star certified harvest.",
+      vi: "Cách phơi nguyên trái của nhà chú Sáu Thọ, dùng cho dòng cà phê rang mộc được xếp hạng OCOP 3 sao tại Di Linh năm 2024.",
+      en: "Sau Tho’s whole-cherry drying method for the coffee awarded three OCOP stars in Di Linh in 2024.",
     },
     origin: { vi: "Gia Hiệp (Tam Bố cũ), Di Linh, Lâm Đồng", en: "Gia Hiep (formerly Tam Bo), Di Linh, Lam Dong" },
     variety: { vi: "100% Robusta Núi Blah Yằng Di Linh", en: "100% Blah Yang Di Linh Robusta" },
     ripeness: { vi: "Chín đỏ >95%, hái tay", en: ">95% ripe red cherry, hand-picked" },
     process: { vi: "Phơi nắng tự nhiên nguyên trái (Natural)", en: "Whole-cherry Natural sun-dried" },
     notes: { vi: "Chocolate đen, trà đen, caramel tự nhiên, đậm đà không chua, hậu ngọt sâu", en: "Dark chocolate, black tea, natural caramel, rich body, sweet clean finish" },
-    flagship: { vi: "Gu Nguyên Bản (OCOP 3★)", en: "Gu Nguyen Ban (OCOP 3★)" },
+    flagship: { vi: "Gu Nguyên Bản (OCOP 3★ · 2024)", en: "Gu Nguyen Ban (OCOP 3★ · 2024)" },
     sensory: { body: 5, acidity: 1, aroma: 4, caffeine: 5 },
     image: "/images/real/process-natural.webp",
   },
@@ -300,17 +377,17 @@ export const TERROIR_PROFILES: TerroirProfile[] = [
     region: { vi: "Triền núi Blah Yằng · Phơi giàn", en: "Blah Yang Slopes · Raised Bed" },
     title: { vi: "Robusta Culi 80/20 Phơi Giàn", en: "80/20 Raised-Bed Robusta & Peaberry" },
     subtitle: {
-      vi: "80% Robusta núi Blah Yằng phối cùng 20% hạt Culi chín 98% phơi giàn — đậm đà bền vị, hàm lượng caffeine > 4%.",
-      en: "80% Blah Yang Robusta paired with 20% 98%-ripe raised-bed Peaberry for intense body and >4% natural caffeine.",
+      vi: "80% Robusta núi Blah Yằng phối cùng 20% hạt Culi chín 98% phơi giàn, cho vị đậm kéo dài khi pha cùng sữa.",
+      en: "80% Blah Yang Robusta with 20% raised-bed Peaberry picked at 98% ripeness for a bold cup that holds up to milk.",
     },
     origin: { vi: "Nông trại 6 Thọ · Blah Yằng, Di Linh", en: "6 Tho Farm · Blah Yang, Di Linh" },
     variety: { vi: "80% Robusta Blah Yằng · 20% Culi", en: "80% Blah Yang Robusta · 20% Peaberry" },
     ripeness: { vi: "Chín mọng 98%", en: "98% peak ripeness" },
     process: { vi: "Natural phơi giàn thoáng gió", en: "Raised-bed Natural drying" },
     notes: { vi: "Chocolate, caramel, trà đen, khói nhẹ, hậu ngọt sâu, không chua", en: "Chocolate, caramel, black tea, light smoke, zero sourness" },
-    flagship: { vi: "Gu Phê Mạnh (Robusta Culi 82)", en: "Gu Phe Manh (Robusta Culi 82)" },
+    flagship: { vi: "Gu Phê Mạnh (Robusta và Culi 80/20)", en: "Gu Phe Manh (Robusta and Peaberry 80/20)" },
     sensory: { body: 5, acidity: 1, aroma: 4, caffeine: 5 },
-    image: "/images/real/prod-phe-manh.webp",
+    image: "/images/real/prod-phe-manh-garden.webp",
   },
   {
     id: "anaerobic",
@@ -414,7 +491,7 @@ export const PRODUCTION_LINES: ProductionLine[] = [
       { vi: "Truy xuất 1 nông trại tại Gia Hiệp (Tam Bố cũ), Di Linh", en: "Single-farm provenance in Gia Hiep (formerly Tam Bo), Di Linh" },
       { vi: "Hỗ trợ gửi mẫu thử nhân xanh/rang mẫu trước khi chốt sản lượng", en: "Green or sample-roasted lots dispatched prior to commitment" },
     ],
-    image: "/images/real/hero-drying.webp",
+    image: "/images/real/farm-drying.webp",
   },
   {
     num: "05",
@@ -437,8 +514,8 @@ export const QC_DISCIPLINES: { num: string; title: LocalizedText; desc: Localize
     num: "01",
     title: { vi: "Kiểm soát từ đất & nước", en: "Soil & water stewardship" },
     desc: {
-      vi: "Canh tác hướng hữu cơ trên 9 ha đất đỏ bazan, tưới nước suối tự nhiên, cam kết nguyên chất không dư lượng thuốc BVTV.",
-      en: "Organic-oriented care across 9 ha of basalt soil with natural spring irrigation and zero pesticide residue commitment.",
+      vi: "Canh tác hướng hữu cơ trên 9 ha đất đỏ bazan, tưới nước suối tự nhiên.",
+      en: "Organic-oriented care across 9 ha of basalt soil with natural spring irrigation.",
     },
   },
   {
@@ -477,8 +554,8 @@ export const QC_DISCIPLINES: { num: string; title: LocalizedText; desc: Localize
     num: "06",
     title: { vi: "Chứng nhận & Pháp lý rõ ràng", en: "Verified certifications" },
     desc: {
-      vi: "Đạt OCOP 3 sao huyện Di Linh (QĐ 02/QĐ-UBND), Chứng nhận ATTP (09/2023/NNPTNT-DILINH) và kiểm duyệt Sở Công Thương TP.HCM.",
-      en: "Certified OCOP 3-Star (Decision 02/QD-UBND), Food Safety certified, and verified by HCMC Dept. of Industry & Trade.",
+      vi: "Xem bên dưới để đối chiếu bản chụp giấy tờ, chủ thể được cấp và thời hạn ghi trên từng hồ sơ.",
+      en: "See the original records below for the holder, issue date and validity of each document.",
     },
   },
 ];
@@ -504,7 +581,7 @@ export const CERTIFICATES: CertificateItem[] = [
       vi: "Chứng nhận sản phẩm Cà phê Nguyên chất rang mộc 6 Thọ (Hộ kinh doanh Trần Văn Thọ) đạt hạng 3 sao đợt 2 năm 2023.",
       en: "Certifies 6 Tho Pure Roasted Coffee (Tran Van Tho Household Business) as a 3-Star OCOP specialty product.",
     },
-    image: "/images/cert-ocop.png",
+    image: "/images/real/cert-ocop.webp",
   },
   {
     id: "attp",
@@ -512,14 +589,14 @@ export const CERTIFICATES: CertificateItem[] = [
     title: { vi: "Cơ sở đủ điều kiện An toàn Thực phẩm", en: "Food Safety Compliance Certificate" },
     issuer: { vi: "Phòng Nông nghiệp & PTNT Huyện Di Linh", en: "Di Linh Dept. of Agriculture & Rural Development" },
     date: {
-      vi: "Cấp 30/10/2023 · Hiệu lực đến 30/10/2026 (đang cập nhật gia hạn theo Công ty TNHH)",
-      en: "Issued Oct 30, 2023 · Valid to Oct 30, 2026 (renewal under Co., Ltd. in progress)",
+      vi: "Cấp 30/10/2023 · Đã hết hạn 30/10/2026, đang gia hạn theo Công ty TNHH 6 Thọ Coffee",
+      en: "Issued 30 Oct 2023 · Expired 30 Oct 2026, renewal under 6 Tho Coffee Co., Ltd. in progress",
     },
     detail: {
-      vi: "Cơ sở Cà phê Sáu Thọ (chủ cơ sở Trần Văn Thọ) tại 230 Hiệp Thành 2 đạt chuẩn sản xuất, kinh doanh rang xay cà phê; đang hoàn tất bản gia hạn theo pháp nhân Công ty TNHH 6 Thọ Coffee.",
-      en: "Certifies Sau Tho Coffee facility at 230 Hiep Thanh 2 for hygienic coffee roasting and processing; renewal under 6 Tho Coffee Co., Ltd. is currently underway.",
+      vi: "Giấy cấp cho cơ sở Cà phê Sáu Thọ của ông Trần Văn Thọ tại 230 Hiệp Thành 2, phạm vi rang xay cà phê.",
+      en: "Issued to Tran Van Tho’s Sau Tho Coffee facility at 230 Hiep Thanh 2 for roasting and grinding coffee.",
     },
-    image: "/images/cert-attp.png",
+    image: "/images/real/cert-attp.webp",
   },
 ];
 
@@ -537,51 +614,51 @@ export interface TeamMember {
 export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: "sau-tho",
-    name: { vi: "Trần Văn Thọ (Chú Sáu Thọ)", en: "Tran Van Tho (Uncle Sau Tho)" },
-    role: { vi: "Nhà sáng lập · Nghệ nhân canh tác & rang mộc", en: "Founder · 1st-Gen Farmer & Master Roaster" },
-    generation: { vi: "Thế hệ 01 · 30+ năm", en: "Generation 01 · 30+ yrs" },
+    name: { vi: "Chú Sáu Thọ", en: "Sau Tho" },
+    role: { vi: "Người trồng những gốc cà phê đầu tiên.", en: "Founder and coffee grower." },
+    generation: { vi: "Thế hệ thứ nhất · Trần Văn Thọ", en: "First generation · Tran Van Tho" },
     bio: {
-      vi: "Người nông phu đặt những gốc cà phê đầu tiên trên triền núi Blah Yằng hơn 30 năm trước — trực tiếp chăm vườn hướng hữu cơ và giữ trọn chuẩn mực rang mộc đậm đà gu Việt.",
-      en: "Planted the family's first coffee plots on Blah Yang slopes over 30 years ago, tending the 9 ha farm and anchoring our pure-roast standards.",
+      vi: "Chú Thọ gắn bó với vườn cà phê trên triền núi Blah Yằng hơn 30 năm. Từ những mẻ rang tay đầu tiên, chú đã chọn rang mộc để giữ vị đậm và hậu ngọt của hạt Robusta. Cách bà con gọi chú, Sáu Thọ, cũng thành tên cà phê của gia đình.",
+      en: "Tran Van Tho has tended the Blah Yang farm for over 30 years. From his earliest hand-roasted batches, he has roasted without additives to let the full body and sweet finish of Robusta come through. His neighbours call him Sau Tho, the name the family chose for its coffee.",
     },
-    image: "/images/real/team-sau-tho.webp?v=2",
-    objectPosition: "object-top",
+    image: "/images/real/team-sau-tho.webp?v=3",
+    objectPosition: "object-[57%_18%]",
     initials: "ST",
   },
   {
     id: "le-bich",
-    name: { vi: "Trần Thị Lệ Bích", en: "Tran Thi Le Bich" },
-    role: { vi: "Giám đốc điều hành · Công ty TNHH 6 Thọ Coffee", en: "Managing Director · 6 Tho Coffee Co., Ltd." },
-    generation: { vi: "Thế hệ 02 · Điều hành", en: "Generation 02 · Leadership" },
+    name: { vi: "Chị Trần Thị Lệ Bích", en: "Tran Thi Le Bich" },
+    role: { vi: "Điều hành 6 Thọ và làm việc với các quán.", en: "Managing director and café partnerships." },
+    generation: { vi: "Thế hệ thứ hai · Điều hành", en: "Second generation · Management" },
     bio: {
-      vi: "Con gái chú Sáu Thọ — rời phố về quê nối nghiệp nông trại Di Linh, chuẩn hóa pháp nhân doanh nghiệp, chứng nhận OCOP 3 sao và trực tiếp đại diện thương hiệu kết nối đối tác trong và ngoài nước.",
-      en: "Uncle Sau Tho's daughter who returned from the city to carry the Di Linh farm forward, establishing company governance, OCOP 3-Star standards, and B2B partnerships.",
+      vi: "Chị Bích là con gái chú Sáu Thọ. Sau khi rời phố về Di Linh, chị cùng gia đình đưa cà phê từ xưởng rang đến khách uống tại nhà và các quán. Chị trực tiếp giới thiệu từng gu cà phê tại các buổi nếm thử và kết nối đối tác cho 6 Thọ.",
+      en: "Sau Tho’s daughter Bich returned from the city to Di Linh. She runs 6 Tho Coffee, bringing the family’s roasts to homes and cafés, leading tastings and working with partners.",
     },
     image: "/images/real/team-le-bich.webp?v=2",
-    objectPosition: "object-top",
+    objectPosition: "object-[65%_13%]",
     initials: "LB",
   },
   {
     id: "em-trai",
-    name: { vi: "Kỹ thuật Nông trại & Sơ chế Thế hệ 2", en: "2nd-Gen Farm & Processing Lead" },
-    role: { vi: "Phụ trách giàn phơi, lên men Anaerobic & rang Hot Air", en: "Raised-Bed Drying, Anaerobic R&D & Hot Air Roasting" },
-    generation: { vi: "Thế hệ 02 · Sơ chế & R&D", en: "Generation 02 · Processing" },
+    name: { vi: "Phụ trách nông trại và sơ chế", en: "Farm and processing lead" },
+    role: { vi: "Theo dõi giàn phơi và các mẻ lên men.", en: "Oversees drying and fermentation." },
+    generation: { vi: "Thế hệ thứ hai · Nông trại", en: "Second generation · Farm" },
     bio: {
-      vi: "Thành viên thế hệ thứ hai trực tiếp đứng vườn và xưởng sơ chế Di Linh — hiện thực hóa tinh thần “Ba giữ cái gốc, tụi mình tìm hướng đi mới” qua các lô Honey, lên men yếm khí và Cold Brew Hoa Đất.",
-      en: "Second-generation family member leading hands-on farm drying, anaerobic fermentation R&D, and daily Hot Air roasting at our Di Linh mill.",
+      vi: "Ở vườn, công việc bắt đầu từ việc theo dõi độ chín của trái và chuẩn bị giàn phơi. Về xưởng, từng lô được theo dõi riêng, từ cà phê phơi nguyên trái đến những mẻ sơ chế Honey và lên men yếm khí dùng cho các dòng cà phê của nhà.",
+      en: "Work begins with checking cherry ripeness and preparing the drying beds. At the mill, each lot is followed separately, from whole cherries left to dry in the sun to honey-processed and anaerobically fermented batches.",
     },
-    image: "/images/real/team-em-trai.webp",
+    image: "/images/real/team-em-trai.webp?v=2",
     objectPosition: "object-top",
     initials: "G2",
   },
   {
     id: "sorting-team",
-    name: { vi: "Đội ngũ Phụ nữ Tuyển hạt Di Linh", en: "Di Linh Women's Hand-Sorting Team" },
-    role: { vi: "“Những chiến binh âm thầm” · Hái chín & nhặt tay hạt lỗi", en: "Selective Harvesting & Manual Defect Sorting" },
-    generation: { vi: "Cộng đồng địa phương", en: "Local Community" },
+    name: { vi: "Các cô tuyển hạt", en: "The Di Linh sorting team" },
+    role: { vi: "Lựa trái chín và nhặt hạt lỗi bằng tay.", en: "Select ripe cherries and sort beans by hand." },
+    generation: { vi: "Đội tuyển hạt · Di Linh", en: "Hand sorting · Di Linh" },
     bio: {
-      vi: "Các cô, các bà địa phương gắn bó cùng gia đình 6 Thọ mỗi mùa vụ — tỉ mỉ lựa tay từng trái chín đỏ >95% và từng hạt nhân xanh sạch lỗi trước khi vào lò rang.",
-      en: "Local Di Linh women working alongside the 6 Tho family every harvest, carefully sorting >95% ripe cherries and clean green beans by hand.",
+      vi: "Mỗi mùa hái, các cô ở Di Linh cùng gia đình chọn từng trái chín đỏ. Trước khi rang lại có một lượt lựa khác. Lúc này trên bàn là hạt nhân xanh, các cô nhặt riêng những hạt sâu, hạt đen và hạt vỡ.",
+      en: "Every harvest, the women of Di Linh help the family select ripe red cherries. Before roasting, they sort the green beans a second time, picking out broken, blackened and insect-damaged beans by hand.",
     },
     image: "/images/real/team-women-sorting.webp?v=2",
     objectPosition: "object-center",
@@ -621,7 +698,7 @@ export const EVENT_GALLERY: EventPhoto[] = [
     tag: { vi: "Tỉnh Lâm Đồng", en: "Lam Dong Province" },
   },
   {
-    image: "/images/real/event-lamdong-expo.webp",
+    image: "/images/real/event-lamdong-expo.webp?v=2",
     caption: {
       vi: "Triển lãm, kết nối sản phẩm đặc trưng tỉnh Lâm Đồng (21/08/2026)",
       en: "Lam Dong Signature Products Exhibition (Aug 21, 2026)",
@@ -654,18 +731,18 @@ export const MILESTONES: { year: string; title: LocalizedText; place: LocalizedT
   },
   {
     year: "10/2023",
-    title: { vi: "Đạt Giấy chứng nhận Cơ sở đủ điều kiện ATTP (09/2023)", en: "Awarded Food Safety Compliance Certificate (09/2023)" },
+    title: { vi: "Giấy ATTP cấp tháng 10/2023 đã hết hạn 30/10/2026, đang gia hạn theo công ty", en: "Food safety certificate issued Oct 2023, expired 30 Oct 2026, renewal under the company in progress" },
     place: { vi: "Huyện Di Linh, Lâm Đồng", en: "Di Linh, Lam Dong" },
   },
   {
     year: "01/2024",
-    title: { vi: "Chính thức đạt chứng nhận OCOP 3 Sao (QĐ 02/QĐ-UBND)", en: "Awarded Official OCOP 3-Star Certification (Decision 02)" },
+    title: { vi: "Cà phê rang mộc của Hộ kinh doanh Trần Văn Thọ đạt OCOP 3 sao (QĐ 02/QĐ-UBND)", en: "Awarded Official OCOP 3-Star Certification (Decision 02)" },
     place: { vi: "UBND Huyện Di Linh", en: "Di Linh District Committee" },
   },
   {
     year: "12/2024",
-    title: { vi: "Thành lập Công ty TNHH 6 Thọ Coffee (MST 5801526869)", en: "Incorporated 6 Tho Coffee Co., Ltd. (Tax ID 5801526869)" },
-    place: { vi: "Sở Công Thương TP.HCM kiểm duyệt", en: "Verified by HCMC DOIT" },
+    title: { vi: "Thành lập Công ty TNHH 6 Thọ Coffee (MST 5801526869) tại Lâm Đồng", en: "Incorporated 6 Tho Coffee Co., Ltd. (Tax ID 5801526869)" },
+    place: { vi: "Lâm Đồng", en: "Lam Dong" },
   },
   {
     year: "2025",
@@ -704,6 +781,7 @@ export interface PortfolioLot {
   };
   brewTip: LocalizedText;
   image: string;
+  imagePosition?: string;
   shopeeUrl?: string;
 }
 
@@ -712,7 +790,8 @@ export const PORTFOLIO_LOTS: PortfolioLot[] = [
     id: "gu-nguyen-ban",
     code: "ST-01",
     category: "roasted",
-    badge: { vi: "OCOP 3★", en: "OCOP 3★" },
+    badge: { vi: "OCOP 3★ · 2024", en: "OCOP 3★ · 2024" },
+    shopeeUrl: "https://shopee.vn/GU-NGUY%C3%8AN-B%E1%BA%A2N-PHIN-NGON-C%C3%A0-Ph%C3%AA-Robusta-Natural-Tr%C3%A1i-Ch%C3%ADn-%C4%90%E1%BA%ADm-%C4%90%C3%A0-H%E1%BA%ADu-Ng%E1%BB%8Dt-Kh%C3%B4ng-Chua-6-TH%E1%BB%8C-COFFEE-i.573276615.12046686445",
     name: { vi: "Gu Nguyên Bản", en: "Gu Nguyen Ban · Original" },
     subtitle: { vi: "Phin truyền thống · 100% Robusta Blah Yằng", en: "Traditional Phin · 100% Blah Yang Robusta" },
     origin: { vi: "Nông trại 6 Thọ · Núi Blah Yằng, Di Linh", en: "6 Tho Farm · Blah Yang Mountain, Di Linh" },
@@ -728,20 +807,21 @@ export const PORTFOLIO_LOTS: PortfolioLot[] = [
       { vi: "Phin truyền thống", en: "Vietnamese Phin" },
       { vi: "Espresso / Sữa đá / Bạc xỉu", en: "Espresso / Milk Coffee" },
     ],
-    packSizes: { vi: "250g · 500g · 1kg (Nguyên hạt / Xay chuẩn cỡ)", en: "250g · 500g · 1kg (Whole / Calibrated grind)" },
-    priceRef: { vi: "Từ 73.000₫ – 135.000₫ (tham chiếu sàn)", en: "From 73,000 – 135,000 VND (ref)" },
+    packSizes: { vi: "250 g · 500 g · 1 kg (nguyên hạt hoặc xay sẵn)", en: "250g · 500g · 1kg (Whole / Calibrated grind)" },
+    priceRef: { vi: "Xem giá theo trọng lượng và cỡ xay trên Shopee", en: "See Shopee for prices by weight and grind" },
     sensory: { bitterness: 4, acidity: 1, aroma: 4, caffeine: 5 },
     brewTip: {
-      vi: "Đậm đà truyền thống, hậu ngọt, không chua. Dùng 25g bột xay mịn vừa cho phin lớn, ủ 45 giây rồi châm 55ml nước 92–95°C.",
-      en: "Classic rich body, zero sourness, sweet aftertaste. Use 25g medium-fine grind in a phin, bloom 45s, then pour 55ml at 92–95°C.",
+      vi: "Cho 25 g cà phê xay phin vào phin đã tráng nóng. Rót 25–30 ml nước ở 92–95°C, ủ 45 giây rồi châm thêm 50–55 ml. Đậy nắp và để cà phê nhỏ giọt trong khoảng 4–5 phút.",
+      en: "Add 25 g of phin-ground coffee to a preheated phin. Pour 25–30 ml of water at 92–95°C, wait 45 seconds and add another 50–55 ml. Cover and let it drip for about 4–5 minutes.",
     },
-    image: "/images/real/prod-nguyen-ban.webp",
+    image: "/images/real/gu-nguyen-ban.webp",
+    imagePosition: "50% 52%",
   },
   {
     id: "gu-sanh-dieu",
     code: "ST-02",
     category: "roasted",
-    badge: { vi: "Bestseller", en: "Bestseller" },
+    badge: { vi: "Phối 70/30", en: "70/30 blend" },
     name: { vi: "Gu Sành Điệu", en: "Gu Sanh Dieu · Balanced 70/30" },
     subtitle: { vi: "Cân bằng – Mượt mà · 70% Robusta & 30% Arabica", en: "Balanced & Smooth · 70% Robusta & 30% Arabica" },
     origin: { vi: "Núi Blah Yằng (Di Linh) & Cầu Đất", en: "Blah Yang (Di Linh) & Cau Dat" },
@@ -757,7 +837,7 @@ export const PORTFOLIO_LOTS: PortfolioLot[] = [
       { vi: "Cà phê đen / Sữa / Bạc xỉu", en: "Black / Milk / Bac Xiu" },
       { vi: "Cold Brew & Pour-over", en: "Cold Brew & Pour-over" },
     ],
-    packSizes: { vi: "250g · 500g · 1kg (Nguyên hạt / Xay chuẩn cỡ)", en: "250g · 500g · 1kg (Whole / Calibrated grind)" },
+    packSizes: { vi: "250 g · 500 g · 1 kg (nguyên hạt hoặc xay sẵn)", en: "250g · 500g · 1kg (Whole / Calibrated grind)" },
     priceRef: { vi: "Xem giá theo trọng lượng trên Shopee / Báo giá sỉ", en: "See pack prices on Shopee / Wholesale inquiry" },
     sensory: { bitterness: 3, acidity: 3, aroma: 5, caffeine: 4 },
     brewTip: {
@@ -765,12 +845,13 @@ export const PORTFOLIO_LOTS: PortfolioLot[] = [
       en: "Smooth, balanced, gentle acidity and lingering sweetness — our most versatile line for home and cafe menus.",
     },
     image: "/images/real/prod-sanh-dieu.webp",
+    imagePosition: "50% 68%",
   },
   {
     id: "gu-phe-manh",
     code: "ST-03",
     category: "roasted",
-    badge: { vi: "Caffeine >4%", en: "Caffeine >4%" },
+    badge: { vi: "Phối 80/20", en: "80/20 blend" },
     name: { vi: "Gu Phê Mạnh", en: "Gu Phe Manh · Bold 80/20" },
     subtitle: { vi: "Đậm đà – Bền vị · 80% Robusta & 20% Culi", en: "Bold & Lasting · 80% Robusta & 20% Peaberry" },
     origin: { vi: "Triền núi Blah Yằng · Di Linh", en: "Blah Yang Slopes · Di Linh" },
@@ -790,10 +871,11 @@ export const PORTFOLIO_LOTS: PortfolioLot[] = [
     priceRef: { vi: "Tham chiếu ~129.000₫ / gói", en: "Ref ~129,000 VND / pack" },
     sensory: { bitterness: 5, acidity: 1, aroma: 4, caffeine: 5 },
     brewTip: {
-      vi: "Hàm lượng caffeine >4%, đậm đà mạnh mẽ và bền vị — cực kỳ hợp pha phin đen đá, sữa đá và cà phê muối.",
-      en: "Over 4% natural caffeine with lasting intensity — ideal for bold iced black, condensed-milk phin, or salted coffee.",
+      vi: "Vị cà phê vẫn đậm khi thêm sữa hoặc kem muối. Bạn cũng có thể thử một ly phin đen đá để cảm nhận hậu vị.",
+      en: "The bold roast stands up to milk or salted cream. Try it over ice to taste the finish on its own.",
     },
-    image: "/images/real/prod-phe-manh.webp",
+    image: "/images/real/prod-phe-manh-garden.webp",
+    imagePosition: "50% 66%",
   },
   {
     id: "gu-hoan-hao",
@@ -822,6 +904,7 @@ export const PORTFOLIO_LOTS: PortfolioLot[] = [
       en: "Aromatic, bright acidity and refined sweetness. Shines in Pour-over, Moka Pot, or Cold Brew.",
     },
     image: "/images/real/prod-hoan-hao.webp",
+    imagePosition: "50% 79%",
   },
   {
     id: "cold-brew-hoa-dat",
@@ -909,6 +992,7 @@ export const PORTFOLIO_LOTS: PortfolioLot[] = [
       en: "Reach out directly so our roasting team can calibrate a varietal ratio around your machine and menu.",
     },
     image: "/images/real/prod-ca-tinh.webp",
+    imagePosition: "50% 79%",
   },
   {
     id: "micro-lot-farm",
@@ -937,7 +1021,7 @@ export const PORTFOLIO_LOTS: PortfolioLot[] = [
       vi: "Hàng theo vụ mùa số lượng giới hạn. Để lại thông tin ở mục Hợp tác để nhận mẫu nếm thử khi lô mới hoàn tất phơi giàn.",
       en: "Limited seasonal releases. Leave your details in the Partnership section to receive cupping samples once drying finishes.",
     },
-    image: "/images/real/prod-phe-manh-garden.webp",
+    image: "/images/real/hero-cherries-800.webp",
   },
 ];
 
@@ -964,7 +1048,7 @@ export interface WholesaleLine {
 export const WHOLESALE_MATRIX: WholesaleLine[] = [
   {
     code: "ST-01",
-    name: { vi: "Gu Nguyên Bản (OCOP 3★)", en: "Gu Nguyen Ban (OCOP 3★)" },
+    name: { vi: "Gu Nguyên Bản (OCOP 3★ · 2024)", en: "Gu Nguyen Ban (OCOP 3★ · 2024)" },
     composition: { vi: "100% Robusta Núi Blah Yằng", en: "100% Blah Yang Robusta" },
     segments: [{ bean: "robusta", pct: 100, label: { vi: "Robusta Blah Yằng", en: "Blah Yang Robusta" } }],
     profile: { vi: "Đậm đà, hậu ngọt, không chua · Chocolate đen, caramel", en: "Rich body, sweet finish, zero sourness · Dark chocolate, caramel" },
@@ -991,7 +1075,7 @@ export const WHOLESALE_MATRIX: WholesaleLine[] = [
       { bean: "robusta", pct: 80, label: { vi: "Robusta", en: "Robusta" } },
       { bean: "culi", pct: 20, label: { vi: "Culi chín 98%", en: "98%-Ripe Peaberry" } },
     ],
-    profile: { vi: "Mạnh mẽ, caffeine > 4%, không chua · Chocolate, khói nhẹ", en: "Bold, >4% caffeine, zero sourness · Chocolate, light smoke" },
+    profile: { vi: "Đậm, ít chua · Sô-cô-la, khói nhẹ", en: "Bold, low acidity · Chocolate, light smoke" },
     brew: { vi: "Đen / Sữa · Cà phê muối", en: "Strong Black / Milk · Salted Coffee" },
     format: { vi: "500g · 1kg", en: "500g · 1kg" },
   },
@@ -1107,7 +1191,7 @@ export const PURITY_COMPARISON: PurityRow[] = [
   {
     criterion: { vi: "Vị & Hậu vị", en: "Taste & Finish" },
     pure: { vi: "Đắng dịu cân bằng, hậu ngọt sạch nơi cuống họng", en: "Balanced clean bitterness with sweet lingering finish" },
-    adulterated: { vi: "Chát gắt, béo ngậy giả, dễ gây cồn cào dạ dày", en: "Harsh astringency, oily film, causes jitters" },
+    adulterated: { vi: "Có thể để lại vị chát gắt hoặc cảm giác béo kéo dài", en: "May leave a harsh or oily aftertaste" },
   },
 ];
 
@@ -1125,8 +1209,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       en: "What does 6 Tho Coffee's “Five-Zero” pure roasting guarantee cover?",
     },
     answer: {
-      vi: "Tất cả mẻ rang Hot Air hồi khí tại xưởng 6 Thọ đều tuân thủ 5 Không: (1) Không tẩm bơ, (2) Không pha độn bắp/đậu nành, (3) Không hương liệu hóa học, (4) Không chất tạo màu/tạo sánh, (5) Không chất bảo quản — 100% thuần chay (Vegan) và nguyên chất không dư lượng thuốc BVTV.",
-      en: "Every Hot Air batch at 6 Tho Coffee strictly guarantees Five Zeros: (1) No butter, (2) No corn or soy fillers, (3) No artificial flavorings, (4) No colorants or thickeners, (5) No preservatives — 100% vegan-friendly and residue-free.",
+      vi: "Tất cả mẻ rang Hot Air hồi khí tại xưởng 6 Thọ đều tuân thủ 5 Không: (1) Không tẩm bơ, (2) Không pha độn bắp/đậu nành, (3) Không hương liệu hóa học, (4) Không chất tạo màu/tạo sánh, (5) Không chất bảo quản.",
+      en: "Every Hot Air batch at 6 Tho Coffee strictly guarantees Five Zeros: (1) No butter, (2) No corn or soy fillers, (3) No artificial flavorings, (4) No colorants or thickeners, (5) No preservatives.",
     },
   },
   {
@@ -1136,8 +1220,8 @@ export const FAQ_ITEMS: FaqItem[] = [
       en: "Which roast profile should first-time customers pick?",
     },
     answer: {
-      vi: "Nếu bạn thích gu phin truyền thống đậm đà, không chua: chọn Gu Nguyên Bản (OCOP 3★, 100% Robusta) hoặc Gu Phê Mạnh (80/20 Robusta–Culi, caffeine >4%, cực hợp cà phê muối & sữa đá). Nếu thích êm mượt, ít đắng, hương thơm cân bằng: chọn Gu Sành Điệu (70/30 Robusta–Arabica). Nếu chuộng chua thanh tinh tế để pha Pour-over / Cold Brew: chọn Gu Hoàn Hảo (100% Arabica Cầu Đất).",
-      en: "For classic bold non-sour Vietnamese phin: choose Gu Nguyen Ban (OCOP 3★, 100% Robusta) or Gu Phe Manh (80/20 Robusta–Peaberry, >4% caffeine). For balanced smoothness: pick Gu Sanh Dieu (70/30). For bright floral pour-over or cold brew: pick Gu Hoan Hao (100% Cau Dat Arabica).",
+      vi: "Nếu thích phin đậm, ít chua, bạn có thể bắt đầu với Gu Nguyên Bản (100% Robusta). Gu Phê Mạnh phối Robusta và Culi theo tỷ lệ 80/20, hợp pha sữa đá hoặc cà phê muối. Muốn êm và ít đắng hơn, thử Gu Sành Điệu (70% Robusta, 30% Arabica). Gu Hoàn Hảo từ Arabica Cầu Đất hợp với người thích vị chua thanh khi pha lọc hoặc ủ lạnh.",
+      en: "Start with Gu Nguyen Ban (100% Robusta) for a bold phin with little acidity. For iced milk or salted coffee, try Gu Phe Manh (80/20 Robusta and Peaberry). Gu Sanh Dieu (70/30 Robusta and Arabica) is smoother. For a bright pour-over or cold brew, choose Gu Hoan Hao (100% Cau Dat Arabica).",
     },
   },
   {

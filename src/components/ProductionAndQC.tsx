@@ -212,7 +212,7 @@ export default function ProductionAndQC({ lang }: ProductionAndQCProps) {
         </div>
 
         {/* PART C: 6-Step QC Precision Grid with Thin-Line Micro-Motion Icons */}
-        <div className="scroll-reveal mt-20 border-t border-[var(--line)] pt-16">
+        <div className="mt-20 border-t border-[var(--line)] pt-16">
           <div className="grid gap-6 pb-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-6">
               <p className="eyebrow-mono">
@@ -228,12 +228,12 @@ export default function ProductionAndQC({ lang }: ProductionAndQCProps) {
             </div>
             <p className="text-[14.5px] leading-[1.65] text-[var(--ink-2)] lg:col-span-6 lg:text-right">
               {lang === "vi"
-                ? "Không gắn chứng chỉ ảo — mọi cam kết chất lượng của 6 Thọ Coffee đều có hồ sơ thật từ cơ quan chức năng Di Linh & Lâm Đồng."
-                : "No placeholder badges — every quality claim is backed by verifiable local government records in Di Linh, Lam Dong."}
+                ? "Từ lúc lựa trái đến khi đóng gói, mỗi khâu có một việc cần kiểm tra. Bên dưới là bản chụp hồ sơ của gia đình và thời hạn ghi trên từng giấy."
+                : "Follow the checks from cherry selection to packing, then view the family’s original records and their dates."}
             </p>
           </div>
 
-          <div className="grid border-t border-l border-[var(--line)] bg-white sm:grid-cols-2 lg:grid-cols-3">
+          <div className="scroll-reveal grid border-t border-l border-[var(--line)] bg-white sm:grid-cols-2 lg:grid-cols-3">
             {QC_DISCIPLINES.map((qc) => (
               <div
                 key={qc.num}
@@ -256,7 +256,7 @@ export default function ProductionAndQC({ lang }: ProductionAndQCProps) {
           </div>
 
           {/* Official Scanned Certificates Strip (Click to inspect original scan) */}
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <div id="chung-nhan" className="mt-8 grid gap-5 md:grid-cols-2">
             {CERTIFICATES.map((cert) => (
               <button
                 key={cert.id}
@@ -285,6 +285,7 @@ export default function ProductionAndQC({ lang }: ProductionAndQCProps) {
                   <h4 className="mt-1 text-[15.5px] font-semibold text-[var(--ink)]">
                     {cert.title[lang]}
                   </h4>
+                  <p className="mt-1 text-[12.5px] leading-relaxed">{cert.detail[lang]}</p>
                   <p className="mt-1 text-[12.5px] text-[var(--ink-2)]">
                     {cert.issuer[lang]}
                   </p>
@@ -329,7 +330,7 @@ export default function ProductionAndQC({ lang }: ProductionAndQCProps) {
                   {activeCert.title[lang]}
                 </h4>
                 <p className="mt-0.5 text-[13px] text-[var(--ink-2)]">
-                  {activeCert.detail[lang]}
+                  {activeCert.detail[lang]} {activeCert.date[lang]}
                 </p>
               </div>
               <form method="dialog">
@@ -345,6 +346,7 @@ export default function ProductionAndQC({ lang }: ProductionAndQCProps) {
             <div className="mt-4 overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--surface)]">
               <img
                 src={activeCert.image}
+                loading="lazy"
                 width={900}
                 height={1200}
                 decoding="async"
