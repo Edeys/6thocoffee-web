@@ -9,7 +9,7 @@ interface ManifestoSectionProps {
 export default function ManifestoSection({ lang }: ManifestoSectionProps) {
   return (
     <section id="cau-chuyen" className="cv-auto border-b border-[var(--line)] bg-white">
-      <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 sm:py-28">
+      <div className="chapter-inner">
         {/* Top Split Editorial Narrative */}
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
@@ -20,7 +20,7 @@ export default function ManifestoSection({ lang }: ManifestoSectionProps) {
               {lang === "vi" ? (
                 <>
                   Ba giữ cái gốc,{" "}
-                  <span className="font-serif italic font-normal text-[var(--brand)]">
+                  <span className="font-normal text-[var(--brand)]">
                     còn chúng mình
                   </span>{" "}
                   tìm thêm những hướng đi mới.
@@ -28,7 +28,7 @@ export default function ManifestoSection({ lang }: ManifestoSectionProps) {
               ) : (
                 <>
                   Dad tends the roots,{" "}
-                  <span className="font-serif italic font-normal text-[var(--brand)]">
+                  <span className="font-normal text-[var(--brand)]">
                     we explore
                   </span>{" "}
                   what comes next.
@@ -37,7 +37,7 @@ export default function ManifestoSection({ lang }: ManifestoSectionProps) {
             </h2>
           </div>
 
-          <div className="space-y-5 text-[15.5px] leading-[1.75] text-[var(--ink-2)] lg:col-span-7 lg:pt-6">
+          <div className="space-y-5 text-[17px] leading-[1.65] text-[var(--ink-2)] lg:col-span-7 lg:pt-0">
             {FARM_STORY.chapters.map((paragraph, index) => (
               <p key={index}>{paragraph[lang]}</p>
             ))}
@@ -48,9 +48,9 @@ export default function ManifestoSection({ lang }: ManifestoSectionProps) {
         </div>
 
         {/* Asymmetric Editorial Photo Diptych — 100% Authentic 6 Thọ Photography */}
-        <div className="scroll-reveal mt-14 grid gap-5 lg:grid-cols-12">
-          <figure className="lg:col-span-7">
-            <div className="photo-frame aspect-[16/10] w-full rounded-[4px]">
+        <div className="scroll-reveal mt-10 grid gap-5 lg:grid-cols-[3fr_2fr]">
+          <figure>
+            <div className="photo-frame aspect-[3/2] w-full">
               <img
                 src="/images/real/process-display.webp?v=2"
                 width={1200}
@@ -65,7 +65,7 @@ export default function ManifestoSection({ lang }: ManifestoSectionProps) {
                 className="h-full w-full object-cover"
               />
             </div>
-            <figcaption className="mt-2.5 flex items-center justify-between font-mono text-[11px] text-[var(--ink-3)]">
+            <figcaption className="mt-3 text-[14px] leading-normal text-[var(--ink-2)]">
               <span>
                 {lang === "vi"
                   ? "Các dòng cà phê rang mộc trưng bày trực tiếp từ nông trại 6 Thọ"
@@ -74,8 +74,8 @@ export default function ManifestoSection({ lang }: ManifestoSectionProps) {
             </figcaption>
           </figure>
 
-          <figure className="lg:col-span-5">
-            <div className="photo-frame aspect-[16/10] lg:aspect-[11/10] w-full rounded-[4px]">
+          <figure>
+            <div className="photo-frame aspect-[3/2] lg:aspect-square w-full">
               <img
                 src="/images/real/process-harvest.webp?v=3"
                 width={1100}
@@ -90,13 +90,12 @@ export default function ManifestoSection({ lang }: ManifestoSectionProps) {
                 className="h-full w-full object-cover"
               />
             </div>
-            <figcaption className="mt-2.5 flex items-center justify-between font-mono text-[11px] text-[var(--ink-3)]">
+            <figcaption className="mt-3 text-[14px] leading-normal text-[var(--ink-2)]">
               <span>
                 {lang === "vi"
                   ? "Tuyển lựa từng trái chín đỏ trên giàn phơi Di Linh"
                   : "Hand-selecting ripe red cherries on Di Linh drying beds"}
               </span>
-              <span>BLAH YẰNG</span>
             </figcaption>
           </figure>
         </div>

@@ -64,15 +64,15 @@ export const HARVEST_SEASONS: HarvestSeason[] = [
   {
     id: "harvest",
     months: { vi: "Tháng 11 – 01", en: "Nov – Jan" },
-    title: { vi: "Mùa hái chín đỏ >95% & Phơi giàn Di Linh", en: "Peak >95% Ripe Harvest & Sun-Drying" },
+    title: { vi: "Mùa hái trái chín và phơi giàn ở Di Linh", en: "Harvest and sun-drying in Di Linh" },
     highlight: {
       vi: "Thời điểm đẹp nhất để ghé thăm nông trại 6 Thọ: hái chọn nhiều đợt, lên men yếm khí, phơi giàn nắng sớm và nhặt tay từng hạt.",
       en: "The best season to visit 6 Tho Farm: multi-pass red-cherry picking, anaerobic fermentation, raised-bed sun drying, and hand-sorting.",
     },
     activities: [
-      { vi: "Hái chọn lọc trái chín đỏ >95–98% (không tuốt xanh)", en: "Selective hand-picking at >95–98% peak ripeness" },
+      { vi: "Hái chọn qua nhiều lượt để tỷ lệ trái chín đạt trên 95%", en: "Pick in several passes for more than 95% ripe fruit" },
       { vi: "Sơ chế Natural, Honey, Anaerobic & phơi nắng tự nhiên trên giàn cao", en: "Natural, Honey & Anaerobic processing on elevated sun racks" },
-      { vi: "Đội ngũ phụ nữ Di Linh nhặt tay loại bỏ 100% hạt lỗi trước khi lưu kho", en: "Di Linh women hand-sorting 100% of defective beans" },
+      { vi: "Các cô ở Di Linh nhặt riêng hạt lỗi bằng tay trước khi lưu kho", en: "The sorting team removes defective beans by hand before storage" },
     ],
     visitOpen: true,
   },
