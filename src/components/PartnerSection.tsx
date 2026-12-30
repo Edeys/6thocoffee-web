@@ -3,7 +3,11 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowUpRight, Check, Copy, MapPin, Phone, Mail } from "lucide-react";
 import type { Lang } from "@/data/brand";
-import { OutboundClickTrackingLink, trackAnalyticsEvent } from "./ShopeeClickTracking";
+import {
+  OutboundClickTrackingLink,
+  getAttributionSnapshot,
+  trackAnalyticsEvent,
+} from "./ShopeeClickTracking";
 import { BRAND_LINKS, COMPANY_META } from "@/data/brand";
 
 interface PartnerSectionProps {
@@ -48,6 +52,11 @@ const AFTER_STEPS = [
 // Count digits, allowing an international prefix and common formatting.
 const PHONE_REGEX = /^\s*\+?(?:[\s.\(\)\-]*\d){8,16}[\s.\(\)\-]*$/;
 
+type SubmitOutcome =
+  | { kind: "emailed"; inquiryId: string }
+  | { kind: "saved_only"; inquiryId: string }
+  | { kind: "fallback" };
+
 export default function PartnerSection({ lang }: PartnerSectionProps) {
   const [selectedTopics, setSelectedTopics] = useState<string[]>(["cafe"]);
   const [name, setName] = useState("");
@@ -55,11 +64,15 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
   const [org, setOrg] = useState("");
   const [volume, setVolume] = useState("");
   const [note, setNote] = useState("");
+  const [websiteTrap, setWebsiteTrap] = useState("");
   const [touched, setTouched] = useState<{ name: boolean; phone: boolean }>({
     name: false,
     phone: false,
   });
   const [submittedOnce, setSubmittedOnce] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [submitOutcome, setSubmitOutcome] = useState<SubmitOutcome | null>(null);
   const [submittedText, setSubmittedText] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -68,6 +81,8 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
       if (window.location.hash !== "#phieu-yeu-cau-lo-nho") return;
       setSelectedTopics(["microlot"]);
       setSubmittedText(null);
+      setSubmitOutcome(null);
+      setSubmitError(null);
     }
 
     selectSeasonalLot();
@@ -90,12 +105,15 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
     );
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (isSubmitting) return;
     setSubmittedOnce(true);
+    setSubmitError(null);
 
     if (nameInvalid || phoneInvalid) {
       setSubmittedText(null);
+      setSubmitOutcome(null);
       return;
     }
 
@@ -108,7 +126,75 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
         ? `YÊU CẦU HỢP TÁC / MẪU THỬ — 6 THỌ COFFEE\n• Nhu cầu: ${topicLabels}\n• Họ tên: ${name.trim()}\n• SĐT / Zalo: ${phone.trim()}\n• Quán / Đơn vị: ${org.trim() || "Cá nhân"}\n• Sản lượng dự kiến: ${volume || "Trao đổi thêm"}\n• Ghi chú: ${note.trim() || "Không có"}`
         : `PARTNERSHIP / SAMPLE REQUEST — 6 THO COFFEE\n• Interests: ${topicLabels}\n• Name: ${name.trim()}\n• Phone / Zalo: ${phone.trim()}\n• Cafe / Company: ${org.trim() || "Individual"}\n• Est. monthly volume: ${volume || "To discuss"}\n• Notes: ${note.trim() || "None"}`;
 
-    setSubmittedText(summary);
+    const projectUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/+$/, "");
+    const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+    if (!projectUrl || !publishableKey) {
+      setSubmittedText(summary);
+      setSubmitOutcome({ kind: "fallback" });
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      const attribution = getAttributionSnapshot();
+      const res = await fetch(`${projectUrl}/functions/v1/send-partner-inquiry`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          apikey: publishableKey,
+        },
+        body: JSON.stringify({
+          topics: selectedTopics,
+          fullName: name.trim(),
+          phone: phone.trim(),
+          organization: org.trim(),
+          monthlyVolume: volume,
+          notes: note.trim(),
+          lang,
+          pagePath: window.location.pathname || "/",
+          website: websiteTrap,
+          ...attribution,
+        }),
+      });
+
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        inquiryId?: string;
+        emailSent?: boolean;
+        error?: string;
+      };
+
+      if (res.status === 429 || data.error === "rate_limited") {
+        setSubmitError(
+          lang === "vi"
+            ? "Bạn đã gửi nhiều yêu cầu liên tiếp trong thời gian ngắn. Vui lòng thử lại sau ít phút hoặc nhắn trực tiếp Zalo 0388 033 262."
+            : "Too many requests sent recently. Please try again in a few minutes or message Zalo 0388 033 262 directly."
+        );
+        setSubmittedText(summary);
+        setSubmitOutcome({ kind: "fallback" });
+        return;
+      }
+
+      if (res.ok && data.ok) {
+        const inquiryId = data.inquiryId ?? "";
+        setSubmittedText(summary);
+        setSubmitOutcome(
+          data.emailSent
+            ? { kind: "emailed", inquiryId }
+            : { kind: "saved_only", inquiryId }
+        );
+        return;
+      }
+
+      setSubmittedText(summary);
+      setSubmitOutcome({ kind: "fallback" });
+    } catch {
+      setSubmittedText(summary);
+      setSubmitOutcome({ kind: "fallback" });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const copySummary = async () => {
@@ -151,8 +237,8 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
               </h2>
               <p className="mt-4 text-[15px] leading-[1.7] text-[var(--ink-2)]">
                 {lang === "vi"
-                  ? "Quán cần thử hạt, bạn muốn tìm một lô theo mùa hay ghé vườn lúc trái chín? Hãy gọi cho nhà 6 Thọ hoặc soạn yêu cầu bên dưới để gửi qua Zalo hay email."
-                  : "Looking for café samples, a seasonal lot or a harvest visit? Call us or prepare a request below to send by Zalo or email."}
+                  ? "Quán cần thử hạt, bạn muốn tìm một lô theo mùa hay ghé vườn lúc trái chín? Hãy gọi cho nhà 6 Thọ hoặc gửi yêu cầu bên dưới — thông tin sẽ chuyển thẳng về hộp thư 6 Thọ Coffee."
+                  : "Looking for café samples, a seasonal lot or a harvest visit? Call us or send your request below directly to the 6 Tho Coffee inbox."}
               </p>
 
               {/* Direct Quick Buttons */}
@@ -249,11 +335,28 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
             <form
               id="phieu-yeu-cau-lo-nho"
               onSubmit={handleSubmit}
-              onChange={() => setSubmittedText(null)}
+              onChange={() => {
+                setSubmittedText(null);
+                setSubmitOutcome(null);
+                setSubmitError(null);
+              }}
               noValidate
               className="scroll-mt-[calc(var(--bar)+1.5rem)] space-y-6 sm:scroll-mt-[calc(var(--bar)+2.25rem)]"
               {...webMcpFormAttrs}
             >
+              {/* Anti-spam honeypot field (invisible to human users) */}
+              <div className="visually-hidden" aria-hidden="true">
+                <label htmlFor="partner-website">Website</label>
+                <input
+                  id="partner-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={websiteTrap}
+                  onChange={(e) => setWebsiteTrap(e.target.value)}
+                />
+              </div>
               <fieldset>
                 <legend className="block font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-3)]">
                   {lang === "vi"
@@ -454,29 +557,53 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-[12px] text-[var(--ink-3)]">
                   {lang === "vi"
-                    ? "Tạo phiếu để xem lại nội dung, sau đó gửi qua email hoặc dán và gửi trong Zalo."
-                    : "Review your request, then send it by email or paste and send it in Zalo."}
+                    ? "Yêu cầu sẽ được gửi tự động về hộp thư 6thocoffee@gmail.com và lưu tại hệ thống 6 Thọ."
+                    : "Your request will be emailed automatically to 6thocoffee@gmail.com and logged with our team."}
                 </p>
                 <button
                   type="submit"
-                  className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--ink)] px-7 text-[13.5px] font-medium text-white transition-colors hover:bg-[var(--brand)]"
+                  disabled={isSubmitting}
+                  className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[var(--ink)] px-7 text-[13.5px] font-medium text-white transition-colors hover:bg-[var(--brand)] disabled:cursor-wait disabled:opacity-65"
                 >
-                  {lang === "vi" ? "Tạo phiếu yêu cầu" : "Prepare request"}
+                  {isSubmitting
+                    ? lang === "vi"
+                      ? "Đang gửi yêu cầu…"
+                      : "Sending request…"
+                    : lang === "vi"
+                    ? "Gửi yêu cầu ngay"
+                    : "Send request"}
                 </button>
               </div>
             </form>
 
-            {/* Instant Working Handoff Panel (Email + Zalo + Copy) */}
-            {submittedText && (
+            {submitError && (
+              <p
+                role="alert"
+                className="mt-4 rounded-[4px] border border-[var(--error)]/30 bg-white px-4 py-3 text-[13px] text-[var(--error)]"
+              >
+                {submitError}
+              </p>
+            )}
+
+            {/* Live Delivery Confirmation & Optional Zalo/Email Handoff */}
+            {submittedText && submitOutcome && (
               <div
                 className="mt-6 rounded-[4px] border border-[var(--brand)]/35 bg-[var(--surface-subtle)] p-5"
                 aria-live="polite"
               >
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--brand)]">
-                    {lang === "vi"
-                      ? "✓ Phiếu yêu cầu đã sẵn sàng gửi"
-                      : "✓ Request brief ready to send"}
+                    {submitOutcome.kind === "emailed"
+                      ? lang === "vi"
+                        ? `✓ Đã gửi yêu cầu tới 6 Thọ Coffee${submitOutcome.inquiryId ? ` (#${submitOutcome.inquiryId})` : ""}`
+                        : `✓ Request emailed to 6 Tho Coffee${submitOutcome.inquiryId ? ` (#${submitOutcome.inquiryId})` : ""}`
+                      : submitOutcome.kind === "saved_only"
+                      ? lang === "vi"
+                        ? `✓ Đã ghi nhận yêu cầu${submitOutcome.inquiryId ? ` (#${submitOutcome.inquiryId})` : ""}`
+                        : `✓ Request logged${submitOutcome.inquiryId ? ` (#${submitOutcome.inquiryId})` : ""}`
+                      : lang === "vi"
+                      ? "Phiếu yêu cầu đã sẵn sàng gửi"
+                      : "Request brief ready to send"}
                   </span>
                   <button
                     type="button"
@@ -497,21 +624,37 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
                   </button>
                 </div>
 
+                <p className="mt-2 text-[13px] leading-[1.6] text-[var(--ink-2)]">
+                  {submitOutcome.kind === "emailed"
+                    ? lang === "vi"
+                      ? `Thông tin đã được chuyển thẳng về email ${BRAND_LINKS.email}. Đội ngũ 6 Thọ sẽ liên hệ lại sớm qua số điện thoại/Zalo của bạn.`
+                      : `Your request has been emailed directly to ${BRAND_LINKS.email}. Our team will follow up shortly via your phone or Zalo.`
+                    : submitOutcome.kind === "saved_only"
+                    ? lang === "vi"
+                      ? "Yêu cầu đã được lưu vào hệ thống 6 Thọ Coffee. Nếu cần trao đổi ngay, bạn có thể nhắn nhanh qua Zalo hoặc gửi thêm qua email bên dưới."
+                      : "Your inquiry is saved with 6 Tho Coffee. For faster follow-up, feel free to message us on Zalo or email below."
+                    : lang === "vi"
+                    ? "Kết nối gửi tự động tạm gián đoạn — bạn có thể bấm gửi ngay qua Email hoặc mở Zalo bên dưới (nội dung đã chép sẵn)."
+                    : "Automatic delivery is temporarily unavailable — you can send your brief directly by email or Zalo below."}
+                </p>
+
                 <pre className="mt-3 overflow-x-auto whitespace-pre-wrap break-words rounded-[3px] border border-[var(--line)] bg-white p-3 font-mono text-[11.5px] leading-[1.6] text-[var(--ink-2)]">
                   {submittedText}
                 </pre>
 
                 <div className="mt-4 flex flex-wrap gap-2.5">
-                  <a
-                    href={`mailto:${BRAND_LINKS.email}?subject=${encodeURIComponent(
-                      "Yêu cầu hợp tác / Mẫu thử — 6 Thọ Coffee"
-                    )}&body=${encodeURIComponent(submittedText)}`}
-                    className="inline-flex h-10 items-center justify-center rounded-full bg-[var(--brand)] px-5 text-[12.5px] font-medium text-white transition-colors hover:bg-[var(--brand-hover)]"
-                  >
-                    {lang === "vi"
-                      ? `Gửi Email tới ${BRAND_LINKS.email}`
-                      : `Send Email to ${BRAND_LINKS.email}`}
-                  </a>
+                  {submitOutcome.kind !== "emailed" && (
+                    <a
+                      href={`mailto:${BRAND_LINKS.email}?subject=${encodeURIComponent(
+                        "Yêu cầu hợp tác / Mẫu thử — 6 Thọ Coffee"
+                      )}&body=${encodeURIComponent(submittedText)}`}
+                      className="inline-flex h-10 items-center justify-center rounded-full bg-[var(--brand)] px-5 text-[12.5px] font-medium text-white transition-colors hover:bg-[var(--brand-hover)]"
+                    >
+                      {lang === "vi"
+                        ? `Gửi Email tới ${BRAND_LINKS.email}`
+                        : `Send Email to ${BRAND_LINKS.email}`}
+                    </a>
+                  )}
                   <a
                     href={BRAND_LINKS.zaloUrl}
                     target="_blank"
@@ -522,7 +665,11 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
                     }}
                     className="inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-[var(--ink)] px-5 text-[12.5px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-white"
                   >
-                    {lang === "vi"
+                    {submitOutcome.kind === "emailed"
+                      ? lang === "vi"
+                        ? "Cần trao đổi gấp? Nhắn Zalo 0388 033 262"
+                        : "Need a faster reply? Message Zalo 0388 033 262"
+                      : lang === "vi"
                       ? "Mở Zalo 0388 033 262 (tự chép phiếu)"
                       : "Open Zalo 0388 033 262 (auto-copy)"}
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

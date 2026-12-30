@@ -166,6 +166,21 @@ function captureAttribution(): Attribution | null {
   return readStoredAttribution();
 }
 
+export function getAttributionSnapshot(): {
+  referralCode: string | null;
+  utmSource: string | null;
+  utmMedium: string | null;
+  utmCampaign: string | null;
+} {
+  const attribution = captureAttribution();
+  return {
+    referralCode: attribution?.referralCode ?? null,
+    utmSource: attribution?.utmSource ?? null,
+    utmMedium: attribution?.utmMedium ?? null,
+    utmCampaign: attribution?.utmCampaign ?? null,
+  };
+}
+
 function getSessionId(): string {
   try {
     const stored = window.sessionStorage.getItem(SESSION_STORAGE_KEY);
