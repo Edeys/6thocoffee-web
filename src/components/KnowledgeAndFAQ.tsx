@@ -19,27 +19,27 @@ export default function KnowledgeAndFAQ({ lang }: KnowledgeAndFAQProps) {
       id="kien-thuc"
       className="cv-auto border-b border-[var(--line)] bg-white"
     >
-      <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 sm:py-28">
+      <div className="chapter-inner">
         {/* Heading */}
-        <div className="grid gap-6 pb-14 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
+        <div className="chapter-heading">
+          <div>
             <p className="eyebrow-mono">
               {lang === "vi"
                 ? "07 · Cẩm nang pha chế & Giải đáp"
                 : "07 · Brewing Guide & FAQ"}
             </p>
-            <h2 className="display-section mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium text-[var(--ink)]">
+            <h2>
               {lang === "vi"
-                ? "Bạn pha cà phê ở nhà bằng gì?"
-                : "What do you brew with at home?"}
+                ? "Pha cà phê ở nhà"
+                : "Brewing at home"}
             </h2>
           </div>
-          <p className="text-[14.5px] leading-[1.65] text-[var(--ink-2)] lg:col-span-5 lg:text-right">
+          <p>
             {lang === "vi"
-              ? "Chọn cỡ xay cho chiếc phin, máy pha hay bình ủ của bạn. Bên dưới có cả hướng dẫn pha, nhật ký từ vườn và câu hỏi thường gặp."
-              : "Match the grind to your phin, espresso machine or cold brew jar. Explore brewing guides, farm stories and answers to common questions below."}
+              ? "Bạn dùng phin, máy pha hay bình ủ lạnh? Chọn cỡ xay theo dụng cụ sẵn có rồi thử công thức của nhà 6 Thọ."
+              : "Brewing with a phin, espresso machine or cold brew jar? Match the grind to your brewer and try our family recipes."}
             <br />
-            <Link className="farm-link mt-2 text-[var(--brand)]" href="/nhat-ky-nong-trai/cam-nang-pha-phin-cold-brew-va-5-cap-do-xay/">
+            <Link className="farm-link" href="/nhat-ky-nong-trai/cam-nang-pha-phin-cold-brew-va-5-cap-do-xay/">
               {lang === "vi" ? "Cách pha phin và ủ lạnh →" : "Phin and cold brew recipes →"}
             </Link>
           </p>

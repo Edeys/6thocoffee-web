@@ -242,7 +242,7 @@ export const JOURNEY_STEPS: JourneyStep[] = [
   {
     num: "02",
     tag: { vi: "Tuyển chọn tại cành", en: "Selective Harvest" },
-    title: { vi: "Thu hái thủ công quả chín đỏ >95–98%", en: "Hand-harvested at 95–98% peak ripeness" },
+    title: { vi: "Hái trái chín qua nhiều lượt", en: "Picking ripe cherries in several passes" },
     body: {
       vi: "Không tuốt đại trà khi trái còn xanh. Từng lượt hái đều chọn lọc trái chín đỏ mọng để hạt đạt hàm lượng đường tự nhiên cao, loại bỏ vị chát xanh ngay từ đầu vào.",
       en: "No strip-picking unripe green fruit. Every picking pass targets peak-ripe red cherries so each lot develops clean natural sweetness at the source.",
@@ -278,7 +278,7 @@ export const JOURNEY_STEPS: JourneyStep[] = [
   {
     num: "04",
     tag: { vi: "Phơi giàn & Nhặt tay", en: "Raised Beds & Hand-Sorting" },
-    title: { vi: "Phơi giàn thoáng gió & Đôi tay “những chiến binh âm thầm”", en: "Sun-dried on raised beds & hand-sorted" },
+    title: { vi: "Phơi trên giàn cao, nhặt hạt lỗi bằng tay", en: "Sun-dried on raised beds and hand-sorted" },
     body: {
       vi: "Quả cà phê được phơi nắng tự nhiên trên giàn cao, đảo đều mỗi ngày cho tới khi khô đạt độ ẩm chuẩn. Sau đó các cô, các bà Di Linh ngồi nhặt tay từng hạt sâu, hạt đen, hạt vỡ — chậm mà chắc.",
       en: "Slowly sun-dried on elevated racks with daily turning until target moisture is reached, then meticulously hand-sorted by local Di Linh women to remove every defective bean.",
@@ -296,7 +296,7 @@ export const JOURNEY_STEPS: JourneyStep[] = [
   {
     num: "05",
     tag: { vi: "Hot Air · Roast-to-Order", en: "Hot Air · Roast-to-Order" },
-    title: { vi: "Rang mộc Hot Air hồi khí — Rang mới mỗi ngày theo đơn", en: "Hot Air pure roasting — roasted fresh every day" },
+    title: { vi: "Rang mộc theo đơn mỗi ngày", en: "Freshly roasted to order each day" },
     body: {
       vi: "Ứng dụng công nghệ rang Hot Air hồi khí giúp hạt chín đều từ trong ra ngoài, giữ trọn hương vị sạch của từng lô mà không khét dầu. Cam kết 5 Không — chỉ rang xay đóng gói khi nhận đơn hàng.",
       en: "Hot Air convection roasting delivers clean, uniform heat development without scorching. Backed by our Five-Zero purity standard and roasted fresh to order.",
@@ -314,7 +314,7 @@ export const JOURNEY_STEPS: JourneyStep[] = [
   {
     num: "06",
     tag: { vi: "From Farm to Cup", en: "From Farm to Cup" },
-    title: { vi: "Đóng gói van 1 chiều & Trải nghiệm vị nhà", en: "One-way valve packing & home cup experience" },
+    title: { vi: "Đóng gói theo cách bạn pha", en: "Packed for your brewing method" },
     body: {
       vi: "Đóng túi zip có van một chiều và hộp Cold Brew 10 túi lọc, kèm bảng hướng dẫn cỡ xay và món quà nhỏ từ vườn Di Linh như Tiêu Mẹ Trồng hay Mật ong hoa cà phê — mang nguyên vẹn sự tử tế từ nông trại tới ly cà phê của bạn.",
       en: "Sealed in one-way valve pouches and 10-pack Cold Brew boxes with grind guides and authentic farm gifts — bringing Di Linh warmth directly to your cup.",
@@ -334,7 +334,11 @@ export const JOURNEY_STEPS: JourneyStep[] = [
 export interface TerroirProfile {
   id: string;
   code: string;
-  region: LocalizedText;
+  shortLabel: LocalizedText;
+  imageAlt: LocalizedText;
+  imageWidth: number;
+  imageHeight: number;
+  imagePosition?: string;
   title: LocalizedText;
   subtitle: LocalizedText;
   origin: LocalizedText;
@@ -342,7 +346,7 @@ export interface TerroirProfile {
   ripeness: LocalizedText;
   process: LocalizedText;
   notes: LocalizedText;
-  flagship: LocalizedText;
+  productSlugs: string[];
   sensory: {
     body: number;
     acidity: number;
@@ -356,26 +360,33 @@ export const TERROIR_PROFILES: TerroirProfile[] = [
   {
     id: "robusta-natural",
     code: "DL-01",
-    region: { vi: "Triền núi Blah Yằng · Di Linh", en: "Blah Yang Slopes · Di Linh" },
-    title: { vi: "Robusta Natural Di Linh", en: "Di Linh Natural Robusta" },
+    shortLabel: { vi: "Robusta Natural", en: "Natural Robusta" },
+    imageAlt: { vi: "Trái cà phê đã phơi khô trên giàn ở Di Linh", en: "Whole dried cherries on the raised beds in Di Linh" },
+    imageWidth: 1200,
+    imageHeight: 800,
+    title: { vi: "Phơi nguyên trái ở Blah Yằng", en: "Whole cherries dried at Blah Yang" },
     subtitle: {
-      vi: "Cách phơi nguyên trái của nhà chú Sáu Thọ, dùng cho dòng cà phê rang mộc được xếp hạng OCOP 3 sao tại Di Linh năm 2024.",
-      en: "Sau Tho’s whole-cherry drying method for the coffee awarded three OCOP stars in Di Linh in 2024.",
+      vi: "Chú Sáu giữ nguyên lớp vỏ khi phơi. Trái cà phê được trải trên giàn cao, đảo đều mỗi ngày rồi mới tách lấy nhân để rang Gu Nguyên Bản.",
+      en: "Sau Tho leaves the skin on each cherry. The family turns the fruit daily on raised beds, then hulls the dried cherries before roasting Gu Nguyen Ban.",
     },
     origin: { vi: "Gia Hiệp (Tam Bố cũ), Di Linh, Lâm Đồng", en: "Gia Hiep (formerly Tam Bo), Di Linh, Lam Dong" },
     variety: { vi: "100% Robusta Núi Blah Yằng Di Linh", en: "100% Blah Yang Di Linh Robusta" },
     ripeness: { vi: "Chín đỏ >95%, hái tay", en: ">95% ripe red cherry, hand-picked" },
     process: { vi: "Phơi nắng tự nhiên nguyên trái (Natural)", en: "Whole-cherry Natural sun-dried" },
     notes: { vi: "Chocolate đen, trà đen, caramel tự nhiên, đậm đà không chua, hậu ngọt sâu", en: "Dark chocolate, black tea, natural caramel, rich body, sweet clean finish" },
-    flagship: { vi: "Gu Nguyên Bản (OCOP 3★ · 2024)", en: "Gu Nguyen Ban (OCOP 3★ · 2024)" },
+    productSlugs: ["gu-nguyen-ban"],
     sensory: { body: 5, acidity: 1, aroma: 4, caffeine: 5 },
     image: "/images/real/process-natural.webp",
   },
   {
     id: "robusta-culi",
     code: "DL-02",
-    region: { vi: "Triền núi Blah Yằng · Phơi giàn", en: "Blah Yang Slopes · Raised Bed" },
-    title: { vi: "Robusta Culi 80/20 Phơi Giàn", en: "80/20 Raised-Bed Robusta & Peaberry" },
+    shortLabel: { vi: "Robusta và Culi", en: "Robusta & Peaberry" },
+    imageAlt: { vi: "Gu Phê Mạnh bên ly cà phê sữa đá", en: "Gu Phe Manh with iced milk coffee" },
+    imageWidth: 635,
+    imageHeight: 900,
+    imagePosition: "50% 65%",
+    title: { vi: "Culi cho ly phin đậm vị", en: "Peaberry for a bolder phin" },
     subtitle: {
       vi: "80% Robusta núi Blah Yằng phối cùng 20% hạt Culi chín 98% phơi giàn, cho vị đậm kéo dài khi pha cùng sữa.",
       en: "80% Blah Yang Robusta with 20% raised-bed Peaberry picked at 98% ripeness for a bold cup that holds up to milk.",
@@ -385,33 +396,40 @@ export const TERROIR_PROFILES: TerroirProfile[] = [
     ripeness: { vi: "Chín mọng 98%", en: "98% peak ripeness" },
     process: { vi: "Natural phơi giàn thoáng gió", en: "Raised-bed Natural drying" },
     notes: { vi: "Chocolate, caramel, trà đen, khói nhẹ, hậu ngọt sâu, không chua", en: "Chocolate, caramel, black tea, light smoke, zero sourness" },
-    flagship: { vi: "Gu Phê Mạnh (Robusta và Culi 80/20)", en: "Gu Phe Manh (Robusta and Peaberry 80/20)" },
+    productSlugs: ["gu-phe-manh"],
     sensory: { body: 5, acidity: 1, aroma: 4, caffeine: 5 },
     image: "/images/real/prod-phe-manh-garden.webp",
   },
   {
     id: "anaerobic",
     code: "DL-03",
-    region: { vi: "Xưởng sơ chế 6 Thọ · Thế hệ 2", en: "6 Tho Processing Mill · 2nd Gen" },
-    title: { vi: "Robusta & Liberica Lên Men Yếm Khí", en: "Anaerobic Robusta & Liberica" },
+    shortLabel: { vi: "Lên men yếm khí", en: "Anaerobic" },
+    imageAlt: { vi: "Kiểm tra một mẻ cà phê tại xưởng sơ chế 6 Thọ", en: "Checking a batch of coffee at the 6 Tho mill" },
+    imageWidth: 1000,
+    imageHeight: 791,
+    title: { vi: "Robusta và Liberica Di Linh", en: "Robusta and Liberica from Di Linh" },
     subtitle: {
-      vi: "Mũi nhọn đổi mới của thế hệ thứ hai: lên men yếm khí (Anaerobic) kết hợp trái cây chín, tạo nên cấu trúc hương trái cây sạch cho dòng Cold Brew Hoa Đất & Hương Rừng.",
-      en: "Our second-generation R&D flagship: controlled anaerobic fruit fermentation powering our Hoa Dat and Huong Rung Cold Brew releases.",
+      vi: "Thế hệ thứ hai của nhà 6 Thọ thử ủ trái chín trong bồn kín. Bạn có thể nếm hương trái cây của những mẻ này trong hai dòng Cold Brew Hoa Đất và Hương Rừng.",
+      en: "The second generation ferments ripe cherries in sealed tanks. Taste the fruit notes of these lots in Hoa Dat and Huong Rung cold brews.",
     },
     origin: { vi: "Xưởng sơ chế 6 Thọ · Di Linh, Lâm Đồng", en: "6 Tho Mill · Di Linh, Lam Dong" },
     variety: { vi: "Fine Robusta Anaerobic & Liberica Anaerobic Di Linh", en: "Di Linh Anaerobic Fine Robusta & Liberica" },
     ripeness: { vi: "Chín đỏ đồng đều >95%", en: ">95% uniform ripe cherry" },
     process: { vi: "Lên men yếm khí (Anaerobic) & Trái cây tự nhiên", en: "Anaerobic & Natural Fruit Fermentation" },
     notes: { vi: "Trái cây chín lên men, chocolate đen, mềm mượt, hậu ngọt kéo dài", en: "Ripe fermented fruit, dark chocolate, silky body, lingering sweetness" },
-    flagship: { vi: "Cold Brew Hoa Đất · Cold Brew Hương Rừng", en: "Hoa Dat Cold Brew · Huong Rung Cold Brew" },
+    productSlugs: ["cold-brew-hoa-dat", "cold-brew-huong-rung"],
     sensory: { body: 4, acidity: 3, aroma: 5, caffeine: 4 },
     image: "/images/real/process-ferment.webp",
   },
   {
     id: "arabica-caudat",
     code: "LD-04",
-    region: { vi: "Cầu Đất – Xuân Trường · Đà Lạt", en: "Cau Dat – Xuan Truong · Da Lat" },
-    title: { vi: "Arabica Cầu Đất Sơ Chế Honey", en: "Cau Dat Honey Arabica" },
+    shortLabel: { vi: "Arabica Honey", en: "Honey Arabica" },
+    imageAlt: { vi: "Gu Hoàn Hảo từ hạt Arabica Cầu Đất", en: "Gu Hoan Hao made with Arabica from Cau Dat" },
+    imageWidth: 600,
+    imageHeight: 900,
+    imagePosition: "50% 87%",
+    title: { vi: "Hạt Arabica từ Cầu Đất", en: "Arabica from Cau Dat" },
     subtitle: {
       vi: "Nguồn hạt liên kết chọn lọc từ vùng cao Cầu Đất – Xuân Trường, mang vị chua thanh tinh tế cho Gu Hoàn Hảo và nét cân bằng mượt mà của Gu Sành Điệu.",
       en: "High-altitude partner harvest from Cau Dat – Xuan Truong, crafting the refined clarity of Gu Hoan Hao and smooth balance of Gu Sanh Dieu.",
@@ -421,7 +439,7 @@ export const TERROIR_PROFILES: TerroirProfile[] = [
     ripeness: { vi: "Hái chín tuyển chọn", en: "Selective ripe harvest" },
     process: { vi: "Sơ chế mật ong (Honey Process)", en: "Honey Process" },
     notes: { vi: "Trái cây, hoa rừng, gỗ ấm, mật ong, trà trắng, hậu ngọt tinh tế", en: "Fruit, wild blossom, warm wood, honey, white tea, delicate sweetness" },
-    flagship: { vi: "Gu Hoàn Hảo · Gu Sành Điệu 70/30 · Cold Brew Hương Rừng", en: "Gu Hoan Hao · Gu Sanh Dieu 70/30 · Huong Rung" },
+    productSlugs: ["gu-hoan-hao", "gu-sanh-dieu", "cold-brew-huong-rung"],
     sensory: { body: 3, acidity: 5, aroma: 5, caffeine: 2 },
     image: "/images/real/prod-hoan-hao.webp",
   },
@@ -439,10 +457,10 @@ export interface ProductionLine {
 export const PRODUCTION_LINES: ProductionLine[] = [
   {
     num: "01",
-    shortLabel: { vi: "Rang Hot Air theo đơn", en: "Hot Air Roast-to-Order" },
-    title: { vi: "Cà phê rang mộc Hot Air hồi khí — nguyên hạt & xay 5 cấp độ", en: "Hot Air pure roasted coffee — whole bean & 5 grind levels" },
+    shortLabel: { vi: "Rang mộc", en: "Roasting" },
+    title: { vi: "Rang bằng khí nóng theo đơn", en: "Hot-air roasting to order" },
     description: {
-      vi: "Rang mới mỗi ngày bằng công nghệ Hot Air hồi khí, đóng túi zip có van một chiều. Tùy chọn nguyên hạt hoặc xay chuẩn theo 4 cỡ hạt: Xay thô (Cold Brew / French Press), Xay vừa (Pour Over / Drip), Xay mịn (Pha Phin / AeroPress) và Xay rất mịn (Moka Pot / Espresso).",
+      vi: "Mỗi ngày, xưởng rang theo đơn bằng máy Hot Air hồi khí. Bạn có thể chọn nguyên hạt hoặc một trong bốn cỡ xay, từ thô để ủ lạnh đến rất mịn để pha máy. Cà phê được đóng trong túi zip có van một chiều.",
       en: "Roasted fresh daily with Hot Air convection technology and sealed in one-way valve pouches. Available whole bean or calibrated across four grind levels from Cold Brew to Espresso.",
     },
     specs: [
@@ -453,8 +471,8 @@ export const PRODUCTION_LINES: ProductionLine[] = [
   },
   {
     num: "02",
-    shortLabel: { vi: "Cold Brew túi lọc", en: "Cold Brew Packs" },
-    title: { vi: "Cà phê ủ lạnh túi lọc — Hoa Đất & Hương Rừng", en: "Cold Brew Steep Packs — Hoa Dat & Huong Rung" },
+    shortLabel: { vi: "Cold Brew", en: "Cold brew" },
+    title: { vi: "Ủ lạnh với Hoa Đất và Hương Rừng", en: "Hoa Dat and Huong Rung cold brew" },
     description: {
       vi: "Không cần máy espresso hay máy xay. Một túi lọc 20g ủ lạnh 10–12 giờ (tỉ lệ 1:10) cho ra ly cà phê êm ngọt, ít acid gây cồn cào — ứng dụng trực tiếp dòng Robusta & Liberica lên men yếm khí kết hợp Arabica Cầu Đất.",
       en: "No grinder or espresso machine needed. Steep one 20g filter pack for 10–12 hours (1:10 ratio) for a silky, low-acid cup crafted from Anaerobic Robusta, Liberica, and Cau Dat Arabica.",
@@ -467,8 +485,8 @@ export const PRODUCTION_LINES: ProductionLine[] = [
   },
   {
     num: "03",
-    shortLabel: { vi: "Phin giấy & Mẫu thử", en: "Drip Bags & Trials" },
-    title: { vi: "Phin giấy Drip Bag & Gói Gu Trải Nghiệm 20g–25g", en: "Single-serve Drip Bags & 20g–25g Trial Packs" },
+    shortLabel: { vi: "Phin giấy", en: "Drip bags" },
+    title: { vi: "Phin giấy và gói Gu Trải Nghiệm", en: "Drip bags and sample packs" },
     description: {
       vi: "Đóng gói chuẩn 20g/túi với 3 hồ sơ vị cho văn phòng và du lịch, đi kèm dòng gói dùng thử Gu Trải Nghiệm giúp khách hàng và chủ quán dễ dàng nếm đúng gu trước khi đặt số lượng lớn.",
       en: "Convenient 20g drip bags across three profiles for office and travel, paired with trial packs so retail drinkers and cafe owners can sample before committing.",
@@ -481,8 +499,8 @@ export const PRODUCTION_LINES: ProductionLine[] = [
   },
   {
     num: "04",
-    shortLabel: { vi: "Sơ chế & Lô nhỏ", en: "Farm Micro-lots" },
-    title: { vi: "Sơ chế đặc sản & Cung ứng lô nhỏ từ nông trại 9 ha", en: "Specialty processing & traceable 9 ha micro-lots" },
+    shortLabel: { vi: "Lô nhỏ", en: "Micro-lots" },
+    title: { vi: "Lô cà phê theo mùa từ vườn nhà", en: "Seasonal lots from our farm" },
     description: {
       vi: "Chủ động toàn bộ quy trình sau thu hoạch ngay tại xưởng Di Linh: chế biến khô Natural, phơi giàn cao, sơ chế Honey, lên men yếm khí và lên men trái cây — cho phép đối tác roastery kiểm mẫu trực tiếp theo mùa vụ.",
       en: "Full post-harvest ownership at our Di Linh mill: Natural, elevated raised-bed drying, Honey, Anaerobic, and fruit fermentation — open to seasonal sample evaluation by partner roasteries.",
@@ -495,8 +513,8 @@ export const PRODUCTION_LINES: ProductionLine[] = [
   },
   {
     num: "05",
-    shortLabel: { vi: "Sỉ Quán & Quà tặng", en: "Wholesale & Gifts" },
-    title: { vi: "Cung ứng sỉ cho Quán · Đại lý · Khách sạn & Quà vườn nhà", en: "Wholesale for Cafes, Distributors, Hotels & Farm Gifts" },
+    shortLabel: { vi: "Sỉ và quà tặng", en: "Wholesale & gifts" },
+    title: { vi: "Cà phê cho quán, đại lý và khách sạn", en: "Coffee for cafés, retailers and hotels" },
     description: {
       vi: "Cung cấp đầy đủ 4 dòng Gu rang mộc, 2 dòng Cold Brew và nhận phối trộn riêng (Gu Cá Tính) theo đúng cấu trúc menu quán (Phin, Espresso, Bạc xỉu, Cà phê muối). Kèm nông sản vườn nhà như Tiêu Mẹ Trồng & Mật ong hoa cà phê cho quà tặng doanh nghiệp.",
       en: "Full wholesale support across our 4 signature lines, Cold Brew boxes, and bespoke cafe blends (Gu Ca Tinh), plus organic family-farm pepper and blossom honey for corporate gifting.",
@@ -520,7 +538,7 @@ export const QC_DISCIPLINES: { num: string; title: LocalizedText; desc: Localize
   },
   {
     num: "02",
-    title: { vi: "Chuẩn độ chín >95–98%", en: ">95–98% ripeness gate" },
+    title: { vi: "Tỷ lệ trái chín trên 95%", en: "More than 95% ripe cherries" },
     desc: {
       vi: "Chỉ nhập xưởng những lượt hái chín đỏ đồng đều, loại bỏ trái xanh chát để giữ vị ngọt tự nhiên của hạt.",
       en: "Only uniformly ripe red cherries enter processing, leaving unripe astringent cherries behind.",
@@ -668,6 +686,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
 
 export interface EventPhoto {
   image: string;
+  imagePosition?: string;
   caption: LocalizedText;
   tag: LocalizedText;
 }
@@ -691,6 +710,7 @@ export const EVENT_GALLERY: EventPhoto[] = [
   },
   {
     image: "/images/real/event-entrepreneur.webp",
+    imagePosition: "50% 78%",
     caption: {
       vi: "Gặp mặt & tôn vinh doanh nghiệp nhân Ngày Doanh nhân Việt Nam 13/10/2026",
       en: "Recognized at Lam Dong Entrepreneur Day (Oct 13, 2026)",
@@ -699,6 +719,7 @@ export const EVENT_GALLERY: EventPhoto[] = [
   },
   {
     image: "/images/real/event-lamdong-expo.webp?v=2",
+    imagePosition: "50% 57%",
     caption: {
       vi: "Triển lãm, kết nối sản phẩm đặc trưng tỉnh Lâm Đồng (21/08/2026)",
       en: "Lam Dong Signature Products Exhibition (Aug 21, 2026)",
@@ -708,7 +729,7 @@ export const EVENT_GALLERY: EventPhoto[] = [
   {
     image: "/images/real/event-trade-rep.webp",
     caption: {
-      vi: "Bàn trưng bày Công ty TNHH Cafe 6 Thọ tại diễn đàn kết nối thương mại",
+      vi: "Bàn trưng bày của Công ty TNHH 6 Thọ Coffee tại diễn đàn kết nối thương mại",
       en: "6 Tho Coffee Company Limited display table at trade forum",
     },
     tag: { vi: "B2B & Đối tác", en: "B2B Trade" },
@@ -815,7 +836,7 @@ export const PORTFOLIO_LOTS: PortfolioLot[] = [
       en: "Add 25 g of phin-ground coffee to a preheated phin. Pour 25–30 ml of water at 92–95°C, wait 45 seconds and add another 50–55 ml. Cover and let it drip for about 4–5 minutes.",
     },
     image: "/images/real/gu-nguyen-ban.webp",
-    imagePosition: "50% 52%",
+    imagePosition: "50% 41%",
   },
   {
     id: "gu-sanh-dieu",

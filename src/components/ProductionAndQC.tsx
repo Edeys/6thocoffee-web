@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { X, ZoomIn, Check } from "lucide-react";
+import ChapterTabs from "./ChapterTabs";
+import { X, ZoomIn, ArrowRight } from "lucide-react";
 import type { Lang, CertificateItem } from "@/data/brand";
 import {
   PRODUCTION_LINES,
@@ -33,123 +34,56 @@ export default function ProductionAndQC({ lang }: ProductionAndQCProps) {
   }, [activeCert]);
 
   return (
-    <section
-      id="nang-luc"
-      className="cv-auto border-b border-[var(--line)] bg-[var(--surface)]"
-    >
-      <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 sm:py-28">
-        {/* PART A: Production Line Interactive Switcher (Cà Kể 01 / 05 style) */}
-        <div className="grid gap-6 pb-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
+    <section id="nang-luc" className="cv-auto border-b border-[var(--line)] bg-white">
+      <div className="chapter-inner">
+        <div className="chapter-heading">
+          <div>
             <p className="eyebrow-mono">
-              {lang === "vi"
-                ? "04 · Dây chuyền & Năng lực sản xuất"
-                : "04 · Production Lines & Capabilities"}
+              {lang === "vi" ? "04 · Xưởng và chứng nhận" : "04 · Roastery and certificates"}
             </p>
-            <h2 className="display-section mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium text-[var(--ink)]">
-              {lang === "vi"
-                ? "Chuyên môn nông phu. Quy trình minh bạch."
-                : "Producer craft. Transparent standards."}
-            </h2>
+            <h2>{lang === "vi" ? "Xưởng rang nhà 6 Thọ" : "The 6 Tho roastery"}</h2>
           </div>
-          <p className="text-[14.5px] leading-[1.65] text-[var(--ink-2)] lg:col-span-5 lg:text-right">
+          <p>
             {lang === "vi"
-              ? "Từ rang mộc bán lẻ, Cold Brew túi lọc lên men đến phối trộn riêng và lô nhỏ từ vườn 9 ha."
-              : "From roast-to-order retail and anaerobic Cold Brew packs to custom cafe blends and 9 ha micro-lots."}
+              ? "Từ một gói pha phin ở nhà đến mẻ rang riêng cho quán, xưởng chọn hạt và cỡ xay theo cách bạn pha."
+              : "From a bag for your morning phin to a custom roast for a café, we match the beans and grind to how you brew."}
           </p>
         </div>
-
-        {/* Horizontal Tab Bar */}
-        <div
-          className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-4"
-          role="tablist"
-          aria-label={lang === "vi" ? "Dây chuyền sản xuất" : "Production lines"}
+        <ChapterTabs
+          id="xuong-rang"
+          label={lang === "vi" ? "Sản phẩm của xưởng" : "Roastery range"}
+          tabs={PRODUCTION_LINES.map(line => line.shortLabel[lang])}
+          selected={lineIdx}
+          onSelect={setLineIdx}
         >
-          {PRODUCTION_LINES.map((line, idx) => {
-            const active = idx === lineIdx;
-            return (
-              <button
-                key={line.num}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setLineIdx(idx)}
-                className={`shrink-0 cursor-pointer rounded-full px-4 py-2 text-[13px] font-medium transition-colors ${
-                  active
-                    ? "bg-[var(--ink)] text-white"
-                    : "border border-[var(--line)] bg-white text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
-                }`}
-              >
-                <span className="mr-1.5 font-mono text-[11px] opacity-70">
-                  {line.num}
-                </span>
-                {line.shortLabel[lang]}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Active Production Line Card */}
-        <div className="mt-2 grid overflow-hidden rounded-[4px] border border-[var(--line)] bg-white lg:grid-cols-12">
-          <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-7">
-            <div>
-              <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--brand)]">
-                {lang === "vi" ? "Dây chuyền sản phẩm" : "Production line"}{" "}
-                {currentLine.num} / 0{PRODUCTION_LINES.length}
-              </span>
-              <h3 className="mt-3 text-[23px] font-medium tracking-[-0.025em] text-[var(--ink)] sm:text-[28px]">
-                {currentLine.title[lang]}
-              </h3>
-              <p className="mt-4 text-[15px] leading-[1.7] text-[var(--ink-2)]">
-                {currentLine.description[lang]}
-              </p>
-
-              <ul className="mt-6 space-y-2.5 border-t border-[var(--line)] pt-5">
-                {currentLine.specs.map((spec, i) => (
-                  <li
-                    key={i}
-                    className="flex items-start gap-2.5 text-[13.5px] text-[var(--ink)]"
-                  >
-                    <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--brand)]"
-                      aria-hidden="true"
-                    />
-                    <span>{spec[lang]}</span>
-                  </li>
-                ))}
+          <div className="chapter-spread mill-profile">
+            <div className="chapter-copy">
+              <h3>{currentLine.title[lang]}</h3>
+              <p>{currentLine.description[lang]}</p>
+              <ul>
+                {currentLine.specs.map(spec => <li key={spec.vi}>{spec[lang]}</li>)}
               </ul>
+              <div className="farm-actions">
+                <a href="#phieu-yeu-cau" className="farm-button">
+                  {lang === "vi" ? "Xin mẫu và báo giá" : "Samples and pricing"}
+                </a>
+                <a href="#portfolio" className="farm-link">
+                  {lang === "vi" ? "Chọn cà phê" : "Browse coffees"} <ArrowRight aria-hidden="true" />
+                </a>
+              </div>
             </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3 pt-2">
-              <a
-                href="#hop-tac"
-                className="inline-flex h-10 items-center justify-center rounded-full bg-[var(--ink)] px-5 text-[13px] font-medium text-white transition-colors hover:bg-[var(--brand)]"
-              >
-                {lang === "vi"
-                  ? "Nhận mẫu thử & báo giá"
-                  : "Request sample & pricing"}
-              </a>
-              <a
-                href="#portfolio"
-                className="inline-flex h-10 items-center justify-center rounded-full border border-[var(--line)] px-5 text-[13px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)]"
-              >
-                {lang === "vi" ? "Xem danh mục lô cà phê" : "View coffee portfolio"}
-              </a>
+            <div className="chapter-photo">
+              <img
+                src={currentLine.image}
+                width={800}
+                height={600}
+                loading="lazy"
+                decoding="async"
+                alt={currentLine.title[lang]}
+              />
             </div>
           </div>
-
-          <div className="photo-frame aspect-[16/10] w-full border-t border-[var(--line)] lg:col-span-5 lg:aspect-auto lg:border-l lg:border-t-0">
-            <img
-              src={currentLine.image}
-              width={1100}
-              height={733}
-              loading="lazy"
-              decoding="async"
-              alt={currentLine.title[lang]}
-              className="h-full w-full object-cover"
-            />
-          </div>
-        </div>
+        </ChapterTabs>
 
         {/* PART B: Visual B2B Wholesale Matrix (Proportional Bean Ratio Bars, Mobile-Friendly) */}
         <div className="scroll-reveal mt-16 border-t border-[var(--line)] pt-14">

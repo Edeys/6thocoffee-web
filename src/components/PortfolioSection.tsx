@@ -16,24 +16,25 @@ interface PortfolioSectionProps {
 }
 
 const FILTERS: { key: ProductCategory; vi: string; en: string }[] = [
-  { key: "all", vi: "Tất cả", en: "All Lots" },
-  { key: "roasted", vi: "Cà phê rang mộc", en: "Pure Roasted" },
-  { key: "coldbrew", vi: "Cold Brew túi lọc", en: "Cold Brew Packs" },
-  { key: "special", vi: "Lô đặc sản và phối riêng", en: "Micro-lots & Custom" },
+  { key: "all", vi: "Tất cả", en: "All coffees" },
+  { key: "roasted", vi: "Cà phê rang mộc", en: "Roasted coffee" },
+  { key: "coldbrew", vi: "Cold Brew túi lọc", en: "Cold brew packs" },
+  { key: "special", vi: "Lô nhỏ và phối riêng", en: "Lots and blends" },
 ];
 
 function MiniMeter({ label, val }: { label: string; val: number }) {
   return (
     <div className="flex items-center justify-between gap-1.5 text-[11.5px] sm:gap-3">
-      <span className="whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.02em] text-[var(--ink-3)] sm:text-[10.5px] sm:tracking-[0.06em]">
+      <span className="text-[14px] text-[var(--ink-2)]">
         {label}
       </span>
-      <div className="flex items-center gap-[2px] sm:gap-1" aria-label={`${label}: ${val}/5`}>
+      <div className="flex items-center gap-1">
+        <span className="sr-only">{val}/5</span>
         {[1, 2, 3, 4, 5].map((n) => (
           <span
             key={n}
-            className={`h-1.5 w-2.5 sm:w-3.5 ${
-              n <= val ? "bg-[var(--ink)]" : "bg-[var(--line)]"
+            className={`h-[3px] w-3.5 ${
+              n <= val ? "bg-[var(--brand)]" : "bg-[var(--line)]"
             }`}
           />
         ))}
@@ -91,134 +92,102 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
       id="portfolio"
       className="cv-auto border-b border-[var(--line)] bg-[var(--surface)]"
     >
-      <div className="mx-auto max-w-[1320px] px-5 py-20 sm:px-8 sm:py-28">
-        {/* Heading + Filter Row */}
-        <div className="flex flex-col justify-between gap-6 pb-10 lg:flex-row lg:items-end">
+      <div className="chapter-inner">
+        <div className="chapter-heading">
           <div>
             <p className="eyebrow-mono">
               {lang === "vi"
                 ? "06 · Chọn gu cà phê"
                 : "06 · Find your coffee"}
             </p>
-            <h2 className="display-section mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium text-[var(--ink)]">
-              {lang === "vi"
-                ? "Bạn thường uống cà phê thế nào?"
-                : "How do you take your coffee?"}
+            <h2>
+              {lang === "vi" ? "Bạn thích gu nào?" : "Find your flavour"}
             </h2>
-            <p className="mt-4 max-w-[56ch] text-[15px] leading-relaxed text-[var(--ink-2)]">
-              {lang === "vi"
-                ? "Chọn một gói để xem vị, cách pha và quy cách. Nếu bạn chưa biết bắt đầu từ đâu, hãy thử trả lời ba câu hỏi về ly cà phê mình thích."
-                : "Open a coffee for its flavour, brewing notes and pack sizes, or answer three questions about your favourite cup."}
-            </p>
-            <a className="farm-link mt-2 text-[var(--brand)]" href="#chon-gu">
+          </div>
+          <p>
+            {lang === "vi"
+              ? "Chọn một gói để xem hương vị, cách pha và quy cách đóng gói."
+              : "Select a coffee to explore its flavour, brewing tips and pack sizes."}
+            <br />
+            <a className="farm-link" href="#chon-gu">
               {lang === "vi" ? "Tìm gu qua 3 câu hỏi ↓" : "Take the coffee quiz ↓"}
             </a>
-          </div>
-
-          <div
-            className="flex flex-wrap items-center gap-2"
-            role="group"
-            aria-label={lang === "vi" ? "Lọc danh mục cà phê" : "Filter coffee portfolio"}
-          >
-            {FILTERS.map((f) => {
-              const active = filter === f.key;
-              return (
-                <button
-                  key={f.key}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => setFilter(f.key)}
-                  className={`cursor-pointer rounded-full px-4 py-2 text-[12.5px] font-medium transition-colors ${
-                    active
-                      ? "bg-[var(--ink)] text-white"
-                      : "border border-[var(--line)] bg-white text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)]"
-                  }`}
-                >
-                  {f[lang]}
-                </button>
-              );
-            })}
-          </div>
+          </p>
+        </div>
+        <div
+          className="chapter-tabs"
+          role="group"
+          aria-label={lang === "vi" ? "Lọc danh mục cà phê" : "Filter coffee portfolio"}
+        >
+          {FILTERS.map((f) => (
+            <button
+              key={f.key}
+              type="button"
+              aria-pressed={filter === f.key}
+              onClick={() => setFilter(f.key)}
+            >
+              {f[lang]}
+            </button>
+          ))}
         </div>
 
-        {/* Architectural Portfolio Grid (Zero discount noise, pure Specialty Tasting Cards) */}
-        <div className="scroll-reveal grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="catalog-grid grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {visibleLots.map((lot) => (
             <article
               key={lot.id}
-              className="group flex flex-col overflow-hidden rounded-[4px] border border-[var(--line)] bg-white transition-colors hover:border-[var(--ink)]"
+              className="group relative flex flex-col border border-[var(--line)] bg-white transition-colors hover:border-[var(--brand)]"
             >
-              <button
-                type="button"
-                onClick={() => setSelectedLot(lot)}
-                className="flex h-full w-full cursor-pointer flex-col text-left"
-              >
-                <div className="photo-frame relative aspect-[4/3] w-full border-b border-[var(--line)]">
-                  <img
-                    src={lot.image}
-                    style={{ objectPosition: lot.imagePosition }}
-                    width={800}
-                    height={600}
-                    loading="lazy"
-                    decoding="async"
-                    alt={lot.name[lang]}
-                    className="h-full w-full object-cover"
+              <div className="photo-frame aspect-square w-full">
+                <img
+                  src={lot.image}
+                  style={{ objectPosition: lot.imagePosition }}
+                  width={800}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                  alt={lot.name[lang]}
+                  className="h-full w-full object-cover motion-safe:group-hover:scale-[1.03]"
+                />
+              </div>
+
+              <div className="flex flex-1 flex-col justify-between p-5 w-full">
+                <div>
+                  <div className="flex flex-wrap justify-between gap-1 text-[12px] font-medium uppercase tracking-[.06em] text-[var(--brand)]">
+                    <span>{lot.code}</span>
+                    {lot.badge && <span>{lot.badge[lang]}</span>}
+                  </div>
+                  <h3 className="mt-2 text-[22px] font-medium leading-tight group-hover:text-[var(--brand)]">
+                    {lot.name[lang]}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-snug">
+                    {lot.subtitle[lang]}
+                  </p>
+                  <p className="mt-3 text-[14px] text-[var(--ink-2)]">{lot.process[lang]}</p>
+                  <p className="text-[14px] text-[var(--ink-2)]">{lot.notes.map(n => n[lang]).join(" · ")}</p>
+                </div>
+
+                <div className="mt-5 space-y-1.5 border-t border-[var(--line)] pt-4">
+                  <MiniMeter
+                    label={lang === "vi" ? "Đậm đắng" : "Body"}
+                    val={lot.sensory.bitterness}
                   />
-                  <div className="absolute left-3 top-3 flex items-center gap-1.5">
-                    <span className="rounded-full bg-white/95 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[var(--ink)]">
-                      {lot.code}
+                  <MiniMeter
+                    label={lang === "vi" ? "Chua thanh" : "Acidity"}
+                    val={lot.sensory.acidity}
+                  />
+                  <button
+                    type="button"
+                    aria-haspopup="dialog"
+                    onClick={() => setSelectedLot(lot)}
+                    className="flex w-full items-center justify-between pt-2.5 text-[15px] font-medium text-[var(--brand)] after:absolute after:inset-0"
+                  >
+                    <span>{lang === "vi" ? "Xem hồ sơ hạt" : "View tasting sheet"}<span className="sr-only"> {lot.name[lang]}</span></span>
+                    <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+                      →
                     </span>
-                    {lot.badge && (
-                      <span className="rounded-full bg-[var(--brand)] px-2.5 py-0.5 font-mono text-[10px] font-medium text-white">
-                        {lot.badge[lang]}
-                      </span>
-                    )}
-                  </div>
+                  </button>
                 </div>
-
-                <div className="flex flex-1 flex-col justify-between p-5 w-full">
-                  <div>
-                    <p className="font-mono text-[10.5px] uppercase tracking-[0.1em] text-[var(--ink-3)]">
-                      {lot.process[lang]}
-                    </p>
-                    <h3 className="mt-1.5 text-[17px] font-semibold tracking-[-0.02em] text-[var(--ink)] group-hover:text-[var(--brand)] transition-colors">
-                      {lot.name[lang]}
-                    </h3>
-                    <p className="mt-1 text-[13px] text-[var(--ink-2)]">
-                      {lot.subtitle[lang]}
-                    </p>
-
-                    {/* Flavor Notes */}
-                    <div className="mt-3.5 flex flex-wrap gap-1.5">
-                      {lot.notes.map((n, idx) => (
-                        <span
-                          key={idx}
-                          className="rounded-[3px] border border-[var(--line)] bg-[var(--surface)] px-2 py-0.5 text-[11px] text-[var(--ink-2)]"
-                        >
-                          {n[lang]}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-5 space-y-1.5 border-t border-[var(--line)] pt-4">
-                    <MiniMeter
-                      label={lang === "vi" ? "Đậm đắng" : "Body"}
-                      val={lot.sensory.bitterness}
-                    />
-                    <MiniMeter
-                      label={lang === "vi" ? "Chua thanh" : "Acidity"}
-                      val={lot.sensory.acidity}
-                    />
-                    <div className="flex items-center justify-between pt-2.5 font-mono text-[11px] text-[var(--ink)]">
-                      <span>{lang === "vi" ? "Xem hồ sơ hạt" : "View tasting sheet"}</span>
-                      <span className="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
-                        →
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </button>
+              </div>
             </article>
           ))}
         </div>

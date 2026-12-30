@@ -168,9 +168,9 @@ export default async function ProductDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
       />
 
-      <article className="mx-auto max-w-[1320px] px-5 py-6 sm:px-8 sm:py-10 lg:py-16">
-        <div className="grid gap-x-12 gap-y-5 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-7 lg:col-start-6 lg:row-start-1">
+      <article className="mx-auto max-w-[1320px] px-5 py-4 sm:px-8 sm:py-10 lg:py-16">
+        <div className="grid gap-x-7 gap-y-3 md:grid-cols-12 md:items-start md:gap-y-5 lg:gap-x-12">
+          <div className="md:col-span-7 md:col-start-6 md:row-start-1">
             <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em]">
               <span className="rounded-full bg-[var(--brand-soft)] px-3 py-1 font-semibold text-[var(--brand)]">
                 {lot.code}
@@ -180,18 +180,18 @@ export default async function ProductDetailPage({
                   {lot.badge.vi}
                 </span>
               )}
-              <span className="text-[var(--ink-3)]">{lot.process.vi}</span>
+              <span className="hidden text-[var(--ink-2)] md:inline">{lot.process.vi}</span>
             </div>
 
-            <h1 className="display-section mt-3 text-[clamp(2rem,4vw,3.1rem)] font-medium text-[var(--ink)]">
+            <h1 className="display-section mt-2 md:mt-3 text-[clamp(2rem,4vw,3.1rem)] font-medium text-[var(--ink)]">
               {lot.name.vi}
             </h1>
-            <p className="mt-2 text-[16px] text-[var(--ink-2)]">
+            <p className="mt-1 text-[16px] text-[var(--ink-2)] md:mt-2">
               {lot.subtitle.vi}
             </p>
           </div>
-          <div className="lg:sticky lg:top-24 lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-            <div className="overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--surface)]">
+          <div className="mx-auto w-full max-w-[clamp(260px,47svh,440px)] md:sticky md:top-32 md:col-span-5 md:col-start-1 md:row-span-2 md:row-start-1 md:max-w-none lg:top-24">
+            <div className="overflow-hidden bg-[var(--surface)]">
               <img
                 src={lot.image}
                 style={{ objectPosition: lot.imagePosition }}
@@ -199,21 +199,21 @@ export default async function ProductDetailPage({
                 height={900}
                 fetchPriority="high"
                 alt={`${lot.name.vi} — ${lot.subtitle.vi}`}
-                className="aspect-[1.5] w-full object-cover sm:aspect-[2] lg:aspect-[4/5]"
+                className="aspect-square w-full object-cover"
               />
             </div>
           </div>
-          <div className="lg:col-span-7">
+          <div className="flex flex-col md:col-span-7">
             <p className="text-[14px] font-medium">{lot.packSizes.vi}</p>
             <p className="mt-1.5 text-[13.5px] text-[var(--ink-2)]">{lot.priceRef.vi}</p>
             {/* Direct Action Buttons */}
-            <div className="mt-4 flex flex-wrap gap-2.5">
+            <div className="order-first mb-3 flex flex-wrap gap-2 md:order-none md:mt-4 md:mb-0">
               <ShopeeClickTrackingLink
                 href={lot.shopeeUrl ?? BRAND_LINKS.shopee}
                 productId={lot.id}
                 productName={lot.name.vi}
                 clickSource="product_page"
-                className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full bg-[var(--brand)] px-4 text-[13.5px] font-medium text-white transition-colors hover:bg-[var(--brand-hover)]"
+                className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full bg-[var(--brand)] px-2.5 min-[360px]:px-4 text-[13.5px] font-medium text-white transition-colors hover:bg-[var(--brand-hover)]"
               >
                 <span>{lot.shopeeUrl ? "Xem giá trên Shopee" : "Gian hàng Shopee"}</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -224,7 +224,7 @@ export default async function ProductDetailPage({
                 clickSource="product_page"
                 productId={lot.id}
                 productName={lot.name.vi}
-                className="inline-flex h-12 items-center justify-center rounded-full border border-[var(--line-strong)] px-4 text-[13.5px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--brand)]"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-[var(--line-strong)] px-2.5 min-[360px]:px-4 text-[13.5px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--brand)]"
               >
                 Hỏi qua Zalo
               </OutboundClickTrackingLink>
@@ -381,12 +381,12 @@ export default async function ProductDetailPage({
                 href={`/san-pham/${item.id}/`}
                 className="group flex flex-col overflow-hidden rounded-[4px] border border-[var(--line)] bg-white transition-colors hover:border-[var(--ink)]"
               >
-                <div className="photo-frame aspect-[16/10] w-full border-b border-[var(--line)]">
+                <div className="photo-frame aspect-square w-full">
                   <img
                     src={item.image}
                     style={{ objectPosition: item.imagePosition }}
                     width={640}
-                    height={400}
+                    height={640}
                     loading="lazy"
                     decoding="async"
                     alt={item.name.vi}

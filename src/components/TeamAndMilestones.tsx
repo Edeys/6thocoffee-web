@@ -8,48 +8,49 @@ interface TeamAndMilestonesProps {
 export default function TeamAndMilestones({ lang }: TeamAndMilestonesProps) {
   return (
     <section id="dau-an" className="cv-auto border-b border-[var(--line)] bg-white">
-      <div className="mx-auto max-w-[1320px] px-5 py-16 sm:px-8 sm:py-20">
+      <div className="chapter-inner">
         <div className="scroll-reveal">
-          <div className="flex flex-col justify-between gap-3 pb-8 sm:flex-row sm:items-end">
+          <div className="chapter-heading">
             <div>
               <p className="eyebrow-mono">
                 {lang === "vi"
                   ? "05 · Dấu mốc và sự kiện"
                   : "05 · Milestones and events"}
               </p>
-              <h2 className="display-section mt-3 text-[clamp(2rem,4vw,3.25rem)] font-medium tracking-[-0.025em] text-[var(--ink)]">
+              <h2>
                 {lang === "vi"
-                  ? "Những lần cà phê rời vườn."
-                  : "Taking Di Linh coffee beyond the farm."}
+                  ? "Cà phê rời vườn"
+                  : "Beyond the farm"}
               </h2>
             </div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-3)]">
-              2025 — 2026
-            </span>
+            <p>{lang === "vi"
+              ? "Những lần nhà 6 Thọ mang cà phê Di Linh đến triển lãm, gặp khách hàng và đối tác trong hai năm 2025 và 2026."
+              : "In 2025 and 2026 our family brought Di Linh coffee to exhibitions, tastings and meetings with trade partners."}</p>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
             {EVENT_GALLERY.map((ev) => (
               <figure
                 key={ev.image}
-                className="overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--surface)]"
+                className="overflow-hidden"
               >
-                <div className="photo-frame aspect-[16/10] w-full">
+                <div className="photo-frame aspect-[3/2] w-full">
                   <img
                     src={ev.image}
                     width={1100}
-                    height={688}
+                    height={733}
                     loading="lazy"
                     decoding="async"
                     alt={ev.caption[lang]}
-                    className="h-full w-full object-cover object-top"
+                    className="h-full w-full object-cover"
+                    style={{ objectPosition: ev.imagePosition }}
                   />
                 </div>
-                <figcaption className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] bg-white px-4 py-3">
-                  <span className="text-[13px] font-medium text-[var(--ink)]">
+                <figcaption className="mt-4 flex flex-col gap-2">
+                  <span className="text-[17px] font-medium leading-snug text-[var(--ink)]">
                     {ev.caption[lang]}
                   </span>
-                  <span className="shrink-0 font-mono text-[10.5px] text-[var(--ink-3)]">
+                  <span className="order-first text-[12px] uppercase tracking-[.1em] text-[var(--brand)]">
                     {ev.tag[lang]}
                   </span>
                 </figcaption>
