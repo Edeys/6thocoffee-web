@@ -430,16 +430,26 @@ export default function PortfolioSection({ lang }: PortfolioSectionProps) {
               >
                 {lang === "vi" ? "Đặt / Xin mẫu qua Zalo" : "Order / Sample via Zalo"}
               </OutboundClickTrackingLink>
-              <ShopeeClickTrackingLink
-                href={selectedLot.shopeeUrl ?? BRAND_LINKS.shopee}
-                productId={selectedLot.id}
-                productName={selectedLot.name.vi}
-                clickSource="portfolio_modal"
-                className="tasting-sheet__btn flex items-center justify-center gap-1 rounded-full border border-[var(--line)] px-2 font-medium leading-tight text-[var(--ink)] transition-colors hover:border-[var(--ink)] sm:gap-1.5 sm:px-5"
-              >
-                {lang === "vi" ? "Mua lẻ trên Shopee" : "Buy Retail on Shopee"}
-                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
-              </ShopeeClickTrackingLink>
+              {selectedLot.shopeeUrl ? (
+                <ShopeeClickTrackingLink
+                  href={selectedLot.shopeeUrl}
+                  productId={selectedLot.id}
+                  productName={selectedLot.name.vi}
+                  clickSource="portfolio_modal"
+                  className="tasting-sheet__btn flex items-center justify-center gap-1 rounded-full border border-[var(--line)] px-2 font-medium leading-tight text-[var(--ink)] transition-colors hover:border-[var(--ink)] sm:gap-1.5 sm:px-5"
+                >
+                  {lang === "vi" ? "Mua lẻ trên Shopee" : "Buy on Shopee"}
+                  <ArrowUpRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden="true" />
+                </ShopeeClickTrackingLink>
+              ) : (
+                <a
+                  href="#phieu-yeu-cau-lo-nho"
+                  onClick={() => drawerRef.current?.close()}
+                  className="tasting-sheet__btn flex items-center justify-center rounded-full border border-[var(--line)] px-2 text-center font-medium leading-tight hover:border-[var(--ink)]"
+                >
+                  {lang === "vi" ? "Xin mẫu và báo giá" : "Samples and pricing"}
+                </a>
+              )}
               <Link
                 href={`/san-pham/${selectedLot.id}/`}
                 className="tasting-sheet__link flex items-center justify-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 font-mono font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)] sm:px-5"

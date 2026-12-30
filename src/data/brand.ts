@@ -779,6 +779,11 @@ export const MILESTONES: { year: string; title: LocalizedText; place: LocalizedT
 
 export type ProductCategory = "all" | "roasted" | "coldbrew" | "special";
 
+// Keep the shop and item IDs from the listing, without preselecting a pack or grind.
+function shopeeProduct(itemId: `${bigint}`, slug: string) {
+  return `https://shopee.vn/${encodeURIComponent(slug)}-i.573276615.${itemId}` as const;
+}
+
 export interface PortfolioLot {
   id: string;
   code: string;
@@ -803,16 +808,16 @@ export interface PortfolioLot {
   brewTip: LocalizedText;
   image: string;
   imagePosition?: string;
-  shopeeUrl?: string;
+  shopeeUrl: ReturnType<typeof shopeeProduct> | null;
 }
 
 export const PORTFOLIO_LOTS: PortfolioLot[] = [
   {
     id: "gu-nguyen-ban",
+    shopeeUrl: shopeeProduct("12046686445", "-GU-NGUYÊN-BẢN-PHIN-NGON-Cà-Phê-Robusta-Natural-Trái-Chín-Đậm-Đà-Hậu-Ngọt-Không-Chua-6-THỌ-COFFEE"),
     code: "ST-01",
     category: "roasted",
     badge: { vi: "OCOP 3★ · 2024", en: "OCOP 3★ · 2024" },
-    shopeeUrl: "https://shopee.vn/GU-NGUY%C3%8AN-B%E1%BA%A2N-PHIN-NGON-C%C3%A0-Ph%C3%AA-Robusta-Natural-Tr%C3%A1i-Ch%C3%ADn-%C4%90%E1%BA%ADm-%C4%90%C3%A0-H%E1%BA%ADu-Ng%E1%BB%8Dt-Kh%C3%B4ng-Chua-6-TH%E1%BB%8C-COFFEE-i.573276615.12046686445",
     name: { vi: "Gu Nguyên Bản", en: "Gu Nguyen Ban · Original" },
     subtitle: { vi: "Phin truyền thống · 100% Robusta Blah Yằng", en: "Traditional Phin · 100% Blah Yang Robusta" },
     origin: { vi: "Nông trại 6 Thọ · Núi Blah Yằng, Di Linh", en: "6 Tho Farm · Blah Yang Mountain, Di Linh" },
@@ -840,6 +845,7 @@ export const PORTFOLIO_LOTS: PortfolioLot[] = [
   },
   {
     id: "gu-sanh-dieu",
+    shopeeUrl: shopeeProduct("24574043252", "Cà-Phê-Nguyên-Chất-Rang-Mộc-DI-LINH-BLEND-Robusta-Arabica-Cầu-Đất-–-Đắng-Dịu-Thơm-Hậu-Ngọt-OCOP-6-Thọ-Coffee"),
     code: "ST-02",
     category: "roasted",
     badge: { vi: "Phối 70/30", en: "70/30 blend" },
@@ -870,6 +876,7 @@ export const PORTFOLIO_LOTS: PortfolioLot[] = [
   },
   {
     id: "gu-phe-manh",
+    shopeeUrl: shopeeProduct("24921955372", "-GU-MẠNH-Cà-Phê-Nguyên-Chất-Robusta-Culi-82-BlahYằng-–-Chín98-Phơi-Giàn-–-Gu-Siêu-Đậm-–-6ThọCoffee"),
     code: "ST-03",
     category: "roasted",
     badge: { vi: "Phối 80/20", en: "80/20 blend" },
@@ -900,6 +907,7 @@ export const PORTFOLIO_LOTS: PortfolioLot[] = [
   },
   {
     id: "gu-hoan-hao",
+    shopeeUrl: shopeeProduct("25921951082", "-GU-HOÀN-HẢO-Cà-phê-Arabica-Cầu-Đất-Xuân-Trường-hương-trái-cây-thảo-mộc-cam-gỗ-thông-canh-tác-hữu-cơ-6-Thọ-Coffee"),
     code: "ST-04",
     category: "roasted",
     name: { vi: "Gu Hoàn Hảo", en: "Gu Hoan Hao · 100% Arabica" },
@@ -929,6 +937,7 @@ export const PORTFOLIO_LOTS: PortfolioLot[] = [
   },
   {
     id: "cold-brew-hoa-dat",
+    shopeeUrl: shopeeProduct("26356135165", "Cà-Phê-Ủ-Lạnh-Cold-Brew-Hoa-Đất-Túi-Lọc-6-Thọ-–-Blend-Robusta-Anaerobic-Arabica-Cầu-Đất-Liberica-Đặc-sản"),
     code: "ST-05",
     category: "coldbrew",
     badge: { vi: "Anaerobic", en: "Anaerobic" },
@@ -958,6 +967,7 @@ export const PORTFOLIO_LOTS: PortfolioLot[] = [
   },
   {
     id: "cold-brew-huong-rung",
+    shopeeUrl: shopeeProduct("28756129794", "Cà-phê-Ủ-Lạnh-Cold-Brew-6-Thọ-Coffee-Hương-Rừng-Arabica-Cầu-Đất-Hộp-10Túi-x-20g"),
     code: "ST-06",
     category: "coldbrew",
     badge: { vi: "80/20 Blend", en: "80/20 Blend" },
@@ -987,6 +997,7 @@ export const PORTFOLIO_LOTS: PortfolioLot[] = [
   },
   {
     id: "gu-ca-tinh",
+    shopeeUrl: shopeeProduct("24173369770", "-GU-CÁ-TÍNH-Cà-phê-Thủ-Công-500g-Blend-Robusta-Arabica-Culi-Moka-Liberica-theo-gu-riêng-6-Thọ-Coffee-OCOP-3-SAO"),
     code: "ST-07",
     category: "special",
     badge: { vi: "Custom Blend", en: "Custom Blend" },
@@ -1017,6 +1028,7 @@ export const PORTFOLIO_LOTS: PortfolioLot[] = [
   },
   {
     id: "micro-lot-farm",
+    shopeeUrl: null,
     code: "ST-08",
     category: "special",
     badge: { vi: "Theo vụ mùa", en: "Seasonal" },

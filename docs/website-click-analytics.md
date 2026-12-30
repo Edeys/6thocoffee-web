@@ -15,8 +15,8 @@ Hệ thống đo lường ẩn danh (không lưu PII, không yêu cầu cookie b
 - Trình duyệt chỉ dùng `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (`sb_publishable_...`), tuyệt đối không dùng `secret` / `service_role`.
 - Bảng `public.website_analytics_events` bật RLS, thu hồi toàn bộ quyền từ `public`, `anon`, `authenticated`, chỉ cấp duy nhất quyền `INSERT` cho `anon` đối với 4 loại sự kiện hợp lệ:
   - `page_view`: lượt xem từng trang (tự động nhận diện `product_slug` khi xem `/san-pham/[slug]/` và lưu domain nguồn ngoài `referrer_host`).
-  - `shopee_product_click`: lượt khách bấm mua sản phẩm sang Shopee từ trang sản phẩm (`/san-pham/[slug]/`), bảng hồ sơ hạt trên trang chủ (`portfolio_modal`), hoặc bài trắc nghiệm chọn gu (`taste_quiz`).
-  - `shopee_store_click`: lượt bấm sang gian hàng Shopee chung từ Navbar, Footer hoặc thanh điều hướng trang con.
+  - `shopee_product_click` ghi nhận lượt mở sản phẩm từ phần nổi bật, hồ sơ hạt, kết quả chọn gu và mọi nút Shopee trên trang sản phẩm, kể cả đầu và cuối trang.
+  - `shopee_store_click` ghi nhận lượt mở gian hàng chung từ đầu và cuối trang chủ, nhật ký và trang sỉ.
   - `zalo_click`: lượt bấm nút đặt hàng / xin mẫu qua Zalo (có đính kèm `product_slug` khi bấm từ sản phẩm cụ thể).
 - Không có policy `SELECT`/`UPDATE`/`DELETE` cho `anon` hoặc `authenticated`, nên khách truy cập hoặc bên ngoài không thể đọc ngược số liệu.
 
@@ -40,9 +40,11 @@ Gắn tham số `?ref=...` (hoặc `?referral=...`) và tùy chọn UTM vào b�
 
 Khi khách bấm link có `?ref=` hoặc UTM mới, mã mới sẽ được lưu vào `localStorage` trong **30 ngày** (last-touch wins khi có tham số mới, giữ nguyên mã suốt 30 ngày cho các lần quay lại trực tiếp sau đó) và tự động gắn kèm vào mọi lượt xem trang và lượt click Shopee/Zalo. `session_id` sinh theo từng phiên tab (`sessionStorage`), dùng để phân biệt phiên trình duyệt chứ không định danh cá nhân.
 
-## Gắn link Shopee trực tiếp từng sản phẩm (tùy chọn)
+## Gắn link Shopee cho từng sản phẩm
 
-Hiện tại mặc định các nút Shopee trỏ về gian hàng chính `https://shopee.vn/6thocoffee`. Khi có link listing Shopee đã xác minh cho từng dòng cà phê, chỉ cần thêm trường `shopeeUrl: "https://shopee.vn/..."` vào từng sản phẩm trong `PORTFOLIO_LOTS` tại `src/data/brand.ts` — tất cả nút mua ở trang chi tiết, modal trang chủ và quiz sẽ tự mở thẳng link đó và ghi `target_url` vào Supabase.
+Trong `PORTFOLIO_LOTS` tại [brand.ts](../src/data/brand.ts), điền `shopeeUrl` bằng hàm `shopeeProduct(mãSảnPhẩm, tênTrongĐườngDẫn)`. Dùng mã của đúng sản phẩm thuộc gian hàng 6 Thọ Coffee & Farm (`573276615`). Ví dụ, Gu Phê Mạnh có tên Gu Mạnh trên Shopee và mã `24921955372`. Bỏ các tham số sau dấu `?` để khách tự chọn quy cách.
+
+Với lô theo vụ chưa có trang bán riêng, đặt `shopeeUrl: null`. Khách có thể xin mẫu hoặc hỏi qua Zalo. Khi thêm sản phẩm hoặc đổi mã, cập nhật mã đối chiếu trong [check-shopee-links.py](../scripts/check-shopee-links.py) và chạy `python scripts/check-shopee-links.py` sau `npm run build`.
 
 ## Xem báo cáo số liệu (SQL Editor hoặc hỏi trực tiếp qua Supabase MCP)
 

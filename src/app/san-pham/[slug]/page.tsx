@@ -93,6 +93,7 @@ export default async function ProductDetailPage({
 
   const wholesaleMatch = WHOLESALE_MATRIX.find((w) => w.code === lot.code);
   const related = PORTFOLIO_LOTS.filter((l) => l.id !== lot.id).slice(0, 3);
+  const purchaseClass = "inline-flex h-12 items-center justify-center gap-1.5 rounded-full bg-[var(--brand)] px-2.5 min-[360px]:px-4 text-[13.5px] font-medium text-white transition-colors hover:bg-[var(--brand-hover)]";
 
   const productSchema = {
     "@context": "https://schema.org",
@@ -158,6 +159,7 @@ export default async function ProductDetailPage({
 
   return (
     <SubpageShell
+      product={lot}
       breadcrumb={[
         { label: "Cà phê", href: "/#portfolio" },
         { label: lot.name.vi },
@@ -208,16 +210,23 @@ export default async function ProductDetailPage({
             <p className="mt-1.5 text-[13.5px] text-[var(--ink-2)]">{lot.priceRef.vi}</p>
             {/* Direct Action Buttons */}
             <div className="order-first mb-3 flex flex-wrap gap-2 md:order-none md:mt-4 md:mb-0">
-              <ShopeeClickTrackingLink
-                href={lot.shopeeUrl ?? BRAND_LINKS.shopee}
-                productId={lot.id}
-                productName={lot.name.vi}
-                clickSource="product_page"
-                className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full bg-[var(--brand)] px-2.5 min-[360px]:px-4 text-[13.5px] font-medium text-white transition-colors hover:bg-[var(--brand-hover)]"
-              >
-                <span>{lot.shopeeUrl ? "Xem giá trên Shopee" : "Gian hàng Shopee"}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </ShopeeClickTrackingLink>
+              {lot.shopeeUrl ? (
+                <ShopeeClickTrackingLink
+                  href={lot.shopeeUrl}
+                  productId={lot.id}
+                  productName={lot.name.vi}
+                  clickSource="product_page"
+                  className={purchaseClass}
+                >
+                  Mua trên Shopee
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </ShopeeClickTrackingLink>
+              ) : (
+                <a href="/#phieu-yeu-cau-lo-nho" className={purchaseClass}>
+                  Xin mẫu và báo giá
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              )}
               <OutboundClickTrackingLink
                 href={BRAND_LINKS.zaloUrl}
                 eventType="zalo_click"

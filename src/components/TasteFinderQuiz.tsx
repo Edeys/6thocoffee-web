@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, RotateCcw, Sparkles } from "lucide-react";
 import type { Lang, PortfolioLot } from "@/data/brand";
-import { BRAND_LINKS, PORTFOLIO_LOTS } from "@/data/brand";
+import { PORTFOLIO_LOTS } from "@/data/brand";
 import { ShopeeClickTrackingLink } from "@/components/ShopeeClickTracking";
 
 interface TasteFinderQuizProps {
@@ -103,7 +103,7 @@ export default function TasteFinderQuiz({
   const isDone = brew !== null && taste !== null && strength !== null;
   const rec = isDone ? recommendLot(brew, taste, strength) : null;
   const matchedLot = rec
-    ? PORTFOLIO_LOTS.find((l) => l.id === rec.lotId) ?? PORTFOLIO_LOTS[0]
+    ? PORTFOLIO_LOTS.find((l) => l.id === rec.lotId)
     : null;
 
   const reset = () => {
@@ -294,7 +294,7 @@ export default function TasteFinderQuiz({
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
                 <ShopeeClickTrackingLink
-                  href={matchedLot.shopeeUrl ?? BRAND_LINKS.shopee}
+                  href={matchedLot.shopeeUrl}
                   productId={matchedLot.id}
                   productName={matchedLot.name.vi}
                   clickSource="taste_quiz"

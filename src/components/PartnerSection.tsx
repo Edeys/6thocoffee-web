@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowUpRight, Check, Copy, MapPin, Phone, Mail } from "lucide-react";
 import type { Lang } from "@/data/brand";
 import { OutboundClickTrackingLink, trackAnalyticsEvent } from "./ShopeeClickTracking";
@@ -62,6 +62,18 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
   const [submittedOnce, setSubmittedOnce] = useState(false);
   const [submittedText, setSubmittedText] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    function selectSeasonalLot() {
+      if (window.location.hash !== "#phieu-yeu-cau-lo-nho") return;
+      setSelectedTopics(["microlot"]);
+      setSubmittedText(null);
+    }
+
+    selectSeasonalLot();
+    window.addEventListener("hashchange", selectSeasonalLot);
+    return () => window.removeEventListener("hashchange", selectSeasonalLot);
+  }, []);
 
   const nameInvalid = name.trim().length < 2;
   const phoneInvalid = !PHONE_REGEX.test(phone.trim());
@@ -235,10 +247,11 @@ export default function PartnerSection({ lang }: PartnerSectionProps) {
           {/* Right Column: Interactive Minimal Form (Post-Interaction Validation + WebMCP Ready) */}
           <div id="phieu-yeu-cau" className="rounded-[4px] border border-[var(--line)] bg-white p-6 sm:p-9 lg:col-span-7">
             <form
+              id="phieu-yeu-cau-lo-nho"
               onSubmit={handleSubmit}
               onChange={() => setSubmittedText(null)}
               noValidate
-              className="space-y-6"
+              className="scroll-mt-[calc(var(--bar)+1.5rem)] space-y-6 sm:scroll-mt-[calc(var(--bar)+2.25rem)]"
               {...webMcpFormAttrs}
             >
               <fieldset>

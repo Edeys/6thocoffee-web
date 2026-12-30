@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
+import type { PortfolioLot } from "@/data/brand";
 
 const ATTRIBUTION_STORAGE_KEY = "6tho-click-attribution-v1";
 const SESSION_STORAGE_KEY = "6tho-click-session-v1";
@@ -33,7 +34,7 @@ type AnalyticsPayload = {
 };
 
 type ShopeeClickTrackingProps = {
-  href: string;
+  href: PortfolioLot["shopeeUrl"];
   productId: string;
   productName: string;
   clickSource?: string;
@@ -244,6 +245,7 @@ export function ShopeeClickTrackingLink({
   className,
   children,
 }: ShopeeClickTrackingProps) {
+  if (!href) return null;
   return (
     <a
       href={href}
