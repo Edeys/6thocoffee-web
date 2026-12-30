@@ -1,17 +1,51 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { BRAND_LINKS, CERTIFICATE_NOTE, COMPANY_META } from "@/data/brand";
-import { OutboundClickTrackingLink } from "@/components/ShopeeClickTracking";
+import { BRAND_LINKS, CERTIFICATE_NOTE, COMPANY_META, type PortfolioLot } from "@/data/brand";
+import { OutboundClickTrackingLink, ShopeeClickTrackingLink } from "@/components/ShopeeClickTracking";
 
 interface SubpageShellProps {
   children: React.ReactNode;
   breadcrumb: { label: string; href?: string }[];
+  product?: PortfolioLot;
 }
 
 export default function SubpageShell({
   children,
   breadcrumb,
+  product,
 }: SubpageShellProps) {
+  function shopeeLink(clickSource: string, className: string, iconSize?: string) {
+    const label = (
+      <>
+        Shopee
+        {iconSize && <ArrowUpRight className={iconSize} aria-hidden="true" />}
+      </>
+    );
+    if (product) {
+      return (
+        <ShopeeClickTrackingLink
+          href={product.shopeeUrl}
+          productId={product.id}
+          productName={product.name.vi}
+          clickSource={clickSource}
+          className={className}
+        >
+          {label}
+        </ShopeeClickTrackingLink>
+      );
+    }
+    return (
+      <OutboundClickTrackingLink
+        href={BRAND_LINKS.shopee}
+        eventType="shopee_store_click"
+        clickSource={clickSource}
+        className={className}
+      >
+        {label}
+      </OutboundClickTrackingLink>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-white text-[var(--ink)] [--bar:104px] lg:[--bar:65px]">
       {/* Pure CSS Scroll-Driven Reading Progress Indicator */}
@@ -62,15 +96,11 @@ export default function SubpageShell({
             >
               Nhật ký Nông trại
             </Link>
-            <OutboundClickTrackingLink
-              href={BRAND_LINKS.shopee}
-              eventType="shopee_store_click"
-              clickSource="subpage_header"
-              className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--ink-2)] hover:text-[var(--ink)]"
-            >
-              Shopee
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </OutboundClickTrackingLink>
+            {shopeeLink(
+              "subpage_header",
+              "inline-flex items-center gap-1 text-[13px] font-medium text-[var(--ink-2)] hover:text-[var(--ink)]",
+              "h-3.5 w-3.5"
+            )}
           </nav>
 
           <div className="flex items-center gap-2.5">
@@ -106,15 +136,11 @@ export default function SubpageShell({
           <Link href="/nhat-ky-nong-trai/" className="shrink-0 whitespace-nowrap hover:text-[var(--ink)]">
             Nhật ký<span className="max-[390px]:hidden"> nông trại</span>
           </Link>
-          <OutboundClickTrackingLink
-            href={BRAND_LINKS.shopee}
-            eventType="shopee_store_click"
-            clickSource="subpage_mobile_strip"
-            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[var(--brand)]"
-          >
-            Shopee
-            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-          </OutboundClickTrackingLink>
+          {shopeeLink(
+            "subpage_mobile_strip",
+            "inline-flex shrink-0 items-center gap-1 whitespace-nowrap text-[var(--brand)]",
+            "h-3 w-3"
+          )}
         </nav>
       </header>
 
@@ -170,14 +196,10 @@ export default function SubpageShell({
             >
               Nhật ký Nông trại
             </Link>
-            <OutboundClickTrackingLink
-              href={BRAND_LINKS.shopee}
-              eventType="shopee_store_click"
-              clickSource="subpage_footer"
-              className="rounded-full border border-white/20 px-4 py-1.5 font-mono text-[11px] text-white/85 hover:border-white"
-            >
-              Shopee
-            </OutboundClickTrackingLink>
+            {shopeeLink(
+              "subpage_footer",
+              "rounded-full border border-white/20 px-4 py-1.5 font-mono text-[11px] text-white/85 hover:border-white"
+            )}
           </div>
         </div>
       </footer>

@@ -36,7 +36,7 @@ export default function FeaturedCoffee({ lang }: { lang: Lang }) {
               <div className="farm-actions">
                 <ShopeeClickTrackingLink
                   className="farm-button"
-                  href={lot.shopeeUrl ?? BRAND_LINKS.shopee}
+                  href={lot.shopeeUrl}
                   productId={lot.id}
                   productName={lot.name.vi}
                   clickSource="home_feature"
